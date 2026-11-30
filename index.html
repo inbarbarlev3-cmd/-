@@ -42,7 +42,6 @@
             padding-bottom: 30px;
         }
 
-        /* Fullscreen App-Wide Mode */
         html:fullscreen body,
         body.app-fullscreen {
             padding-bottom: 0;
@@ -537,7 +536,7 @@
             border-radius: 10px;
             border: 2px solid var(--ink);
             font-size: 0.88rem;
-            line-height: 1.4;
+            line-height: 1.45;
             max-width: 85%;
             font-weight: 600;
         }
@@ -851,23 +850,23 @@
                     </svg>
                 </div>
                 <div>
-                    <div style="font-weight:900; font-size:1rem;">ד"ר קאי (יועץ רפואי חכם)</div>
-                    <div style="font-size:0.78rem; color:var(--text-muted);">מכיר את רשימת התרופות של היום ועונה על שאלות בריאות כלליות</div>
+                    <div style="font-weight:900; font-size:1rem;">ד"ר קאי (יועץ AI אישי)</div>
+                    <div style="font-size:0.78rem; color:var(--text-muted);">מחובר לבינה מלאכותית ומכיר את התרופות והשעות שלך</div>
                 </div>
             </div>
 
             <div class="chat-history" id="docChatHistory">
-                <div class="chat-msg doc">שלום! אני ד"ר קאי. בדקתי את התיק הרפואי להיום ואני כאן לכל שאלה על התרופות, השעות או הרגלים בריאים. במה אוכל לעזור?</div>
+                <div class="chat-msg doc">היי! אני ד"ר קאי. אפשר לדבר איתי על כל דבר — על התרופות של היום, על הכוח של ברבר, או סתם לפטפט. מה נשמע?</div>
             </div>
 
             <div class="quick-prompts">
                 <button class="prompt-chip" onclick="askDoctorQuick('מה התרופות שלי להיום?')">מה התרופות להיום?</button>
-                <button class="prompt-chip" onclick="askDoctorQuick('למה חשוב לקחת תרופות בזמן?')">למה חשוב להקפיד על שעות?</button>
-                <button class="prompt-chip" onclick="askDoctorQuick('איך לעזור לברבר לנצח בקרב?')">איך מחזקים את ברבר?</button>
+                <button class="prompt-chip" onclick="askDoctorQuick('איך המלאי של התרופות שלי?')">בדיקת מלאי</button>
+                <button class="prompt-chip" onclick="askDoctorQuick('ספר לי טיפ בריאות קצר')">טיפ בריאות</button>
             </div>
 
             <div class="chat-input-row">
-                <input type="text" id="docInput" placeholder="שאל את ד״ר קאי שאלה..." onkeydown="if(event.key==='Enter') sendDocMessage()">
+                <input type="text" id="docInput" placeholder="כתוב הודעה לד״ר קאי..." onkeydown="if(event.key==='Enter') sendDocMessage()">
                 <button class="chat-send-btn" onclick="sendDocMessage()">שלח</button>
             </div>
         </div>
@@ -996,7 +995,7 @@
     };
 
     function loadState() {
-        const saved = localStorage.getItem('barbarPixelWorldV4');
+        const saved = localStorage.getItem('barbarPixelWorldV5');
         if (saved) {
             state = JSON.parse(saved);
             if (!state.barbar) state.barbar = { hair: '#5c2e16', shirt: '#ff6b2b', hat: 'headband' };
@@ -1018,7 +1017,7 @@
     }
 
     function saveState() {
-        localStorage.setItem('barbarPixelWorldV4', JSON.stringify(state));
+        localStorage.setItem('barbarPixelWorldV5', JSON.stringify(state));
         updateUI();
     }
 
@@ -1029,7 +1028,6 @@
         setTimeout(() => t.classList.remove('show'), 2200);
     }
 
-    // --- True App-Wide Fullscreen Mode ---
     function toggleAppFullscreen() {
         const docEl = document.documentElement;
         if (!document.fullscreenElement && !document.body.classList.contains('app-fullscreen')) {
@@ -1065,7 +1063,6 @@
     window.addEventListener('resize', resizeCanvasesToFit);
     document.addEventListener('fullscreenchange', () => setTimeout(resizeCanvasesToFit, 80));
 
-    // Prevent Arrow Keys & Space from scrolling when not typing in an input
     window.addEventListener('keydown', e => {
         const tag = document.activeElement ? document.activeElement.tagName : '';
         if (tag !== 'INPUT' && tag !== 'TEXTAREA') {
@@ -1321,53 +1318,113 @@
         closeModal();
     }
 
-    // --- AI DOCTOR BOT LOGIC ---
-    function appendChatMsg(text, sender) {
+    // --- UPGRADED AI DOCTOR CHATBOT (REAL LLM + VARIED SMART FALLBACK) ---
+    let chatMemory = [];
+    let lastFallbackIndex = -1;
+
+    function appendChatMsg(text, sender, isTemp = false) {
         const box = document.getElementById('docChatHistory');
         const div = document.createElement('div');
         div.className = `chat-msg ${sender}`;
+        if (isTemp) div.id = 'docTypingBubble';
         div.textContent = text;
         box.appendChild(div);
         box.scrollTop = box.scrollHeight;
+        return div;
     }
 
-    function generateDoctorReply(question) {
-        const q = question.toLowerCase();
+    function getVariedFallbackReply(question) {
+        const q = question.trim().toLowerCase();
         const pending = state.meds.filter(m => !m.taken);
         const lowStock = state.meds.filter(m => m.stock <= 5);
 
         if (q.includes('תרופות') || q.includes('היום') || q.includes('רשימה') || q.includes('לקחת')) {
-            if (state.meds.length === 0) return 'כרגע אין תרופות רשומות בתיק. אפשר להיכנס לבית המרקחת ולהוסיף את התרופות והשעות.';
-            if (pending.length === 0) return 'כל הכבוד! לפי התיק הרפואי, כל התרופות להיום כבר נלקחו בהצלחה.';
-            const listStr = pending.map(m => `${m.name} בשעה ${m.time}`).join(', ');
-            return `נותרו להיום ${pending.length} תרופות: ${listStr}. מומלץ לקחת אותן עם כוס מים מלאה.`;
-        }
-
-        if (q.includes('זמן') || q.includes('שעות') || q.includes('למה')) {
-            return 'נטילת תרופות בשעות קבועות שומרת על רמה יציבה של החומר הפעיל בגוף, מונעת שכחה ועוזרת לטיפול לעבוד בצורה היעילה ביותר.';
+            if (state.meds.length === 0) return 'עדיין לא הוזנו תרופות בבית המרקחת. תוכל להוסיף אותן שם ואעקוב אחריהן איתך.';
+            if (pending.length === 0) return 'כל התרופות להיום כבר סומנו כנלקחו! עבודה מצוינת.';
+            return `להיום נותרו ${pending.length} תרופות: ${pending.map(m => `${m.name} (${m.time})`).join(', ')}.`;
         }
 
         if (q.includes('מלאי') || q.includes('חסר') || q.includes('כדורים')) {
-            if (lowStock.length === 0) return 'המלאי של כל התרופות תקין כרגע (מעל 5 יחידות בכל תרופה).';
-            return `שים לב: המלאי נמוך בתרופות הבאות: ${lowStock.map(m => `${m.name} (${m.stock} נותרו)`).join(', ')}. כדאי לחדש מרשם בקרוב.`;
+            if (lowStock.length === 0) return 'המלאי בכל התרופות נראה מצוין כרגע.';
+            return `כדאי לשים לב למלאי נמוך ב: ${lowStock.map(m => `${m.name} (${m.stock} נותרו)`).join(', ')}.`;
         }
 
-        if (q.includes('ברבר') || q.includes('קרב') || q.includes('משחק') || q.includes('כוח')) {
-            return 'בכל פעם שמסמנים תרופה שנלקחה בזמן, ברבר צובר +1 כוח ריפוי. בזירת הקרב לחיצה על רווח או על כפתור מתקפת-העל משחררת אנרגיה שמחסלת גל שלם של חיידקים!';
+        if (q.includes('טיפ') || q.includes('בריאות') || q.includes('זמן') || q.includes('שעות')) {
+            const tips = [
+                'שתיית כוס מים מלאה יחד עם נטילת תרופות עוזרת לספיגה טובה ומונעת אי-נוחות בקיבה.',
+                'הצמדת נטילת תרופה להרגל קבוע כמו צחצוח שיניים או ארוחת בוקר עוזרת לזכור בלי מאמץ.',
+                'שינה סדירה ותנועה קלה במהלך היום מחזקות את המערכת החיסונית בדיוק כמו באימונים של ברבר.'
+            ];
+            return tips[Math.floor(Math.random() * tips.length)];
         }
 
-        if (q.includes('שלום') || q.includes('היי') || q.includes('בוקר') || q.includes('ערב')) {
-            return 'שלום רב! אני ד"ר קאי. אשמח לעדכן אותך לגבי התרופות של היום, המלאי או לתת טיפים לשמירה על הבריאות.';
+        if (q.length <= 3) {
+            const shortReplies = [
+                'אני כאן! כתוב לי שאלה מלאה על התרופות, המלאי או בריאות כללית ואשמח לעזור.',
+                'נראה שנשלחה הודעה קצרה מדי — על מה תרצה שנדבר היום? התרופות, השעות או הקרב של ברבר?',
+                'מקשיב לך! אפשר לשאול אותי מה נשאר לקחת היום או לבקש טיפ לבריאות.'
+            ];
+            return shortReplies[Math.floor(Math.random() * shortReplies.length)];
         }
 
-        return 'זוהי שאלה חשובה. כעוזר הרפואי של הכפר אני ממליץ להקפיד על השעות שרשומות בבית המרקחת, לשתות מים, ובכל שינוי במינון להתייעץ עם הרופא המטפל.';
+        const variedGeneral = [
+            'שאלה מעניינת! מבחינה רפואית, עקביות היא המפתח. אם יש תרופה שלא בטוחים לגביה, כדאי לבדוק את ההנחיות שרשמת בבית המרקחת או לשאול רופא.',
+            'אני תמיד ממליץ לעקוב אחרי השעות שהגדרת ביומן ולהקפיד על שתייה מספקת לאורך היום. רוצה שנבדוק יחד מה נשאר להיום?',
+            'כל צעד קטן של התמדה מחזק גם את הגוף וגם את ברבר בזירה! ספר לי אם יש משהו ספציפי בתרופות שתרצה לבדוק.',
+            'כרופא של הכפר, אני כאן כדי לעשות סדר בלוח הזמנים הרפואי. תוכל לשאול אותי על מלאי הכדורים, שעות הנטילה או הרגלים בריאים.'
+        ];
+
+        let idx = Math.floor(Math.random() * variedGeneral.length);
+        if (idx === lastFallbackIndex) idx = (idx + 1) % variedGeneral.length;
+        lastFallbackIndex = idx;
+        return variedGeneral[idx];
+    }
+
+    async function askDoctorAI(userText) {
+        appendChatMsg(userText, 'user');
+        const typingBubble = appendChatMsg('ד"ר קאי חושב...', 'doc', true);
+
+        const medsSummary = state.meds.length > 0
+            ? state.meds.map(m => `${m.name} בשעה ${m.time} (${m.taken ? 'נלקח' : 'טרם נלקח'}, מלאי: ${m.stock})`).join('; ')
+            : 'אין תרופות רשומות כרגע';
+
+        const systemPrompt = `אתה ד"ר קאי, רופא אנימה חכם, ידידותי ותומך בכפר של ברבר. ענה תמיד בעברית טבעית, מגוונת וקצרה (2-3 משפטים). אל תחזור על עצמך. הנתונים הרפואיים להיום: ${medsSummary}. כוח הריפוי של ברבר: ${state.power}. אם שואלים שאלה רפואית רצינית, הזכר בעדינות להתייעץ עם רופא מטפל.`;
+
+        chatMemory.push({ role: 'user', content: userText });
+        if (chatMemory.length > 6) chatMemory = chatMemory.slice(-6);
+
+        try {
+            const response = await fetch('https://text.pollinations.ai/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    messages: [
+                        { role: 'system', content: systemPrompt },
+                        ...chatMemory
+                    ],
+                    model: 'openai',
+                    seed: Math.floor(Math.random() * 100000)
+                })
+            });
+
+            if (!response.ok) throw new Error('Network error');
+            const replyText = (await response.text()).trim();
+            typingBubble.remove();
+
+            if (replyText && replyText.length > 1) {
+                chatMemory.push({ role: 'assistant', content: replyText });
+                appendChatMsg(replyText, 'doc');
+            } else {
+                appendChatMsg(getVariedFallbackReply(userText), 'doc');
+            }
+        } catch (err) {
+            typingBubble.remove();
+            appendChatMsg(getVariedFallbackReply(userText), 'doc');
+        }
     }
 
     function askDoctorQuick(text) {
-        appendChatMsg(text, 'user');
-        setTimeout(() => {
-            appendChatMsg(generateDoctorReply(text), 'doc');
-        }, 300);
+        askDoctorAI(text);
     }
 
     function sendDocMessage() {
@@ -1375,7 +1432,7 @@
         const text = input.value.trim();
         if (!text) return;
         input.value = '';
-        askDoctorQuick(text);
+        askDoctorAI(text);
     }
 
     // --- 1. PIXELATED OPEN WORLD ---
