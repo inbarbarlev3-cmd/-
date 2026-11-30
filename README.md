@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>RETRO MED // 1994</title>
+    <title>ברבר - תזכורת תרופות ומשחק אנימה</title>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -14,7 +14,6 @@
             --retro-green: #63c74d;
             --retro-gold: #fee761;
             --retro-red: #e43b44;
-            --retro-purple: #b55088;
             --text-light: #ffffff;
             --text-dim: #8b9bb4;
             --border-light: #c0cbdc;
@@ -39,7 +38,6 @@
             min-height: 100vh;
         }
 
-        /* 90s Pixel Frame Box */
         .retro-box {
             background: var(--bg-box);
             border: 3px solid var(--border-light);
@@ -66,18 +64,11 @@
             align-items: center;
         }
 
-        .logo-area {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
         .pixel-title {
             font-family: 'Press Start 2P', monospace;
             font-size: 0.85rem;
             color: var(--retro-gold);
             text-shadow: 2px 2px 0 #000;
-            letter-spacing: 1px;
         }
 
         .sub-date {
@@ -94,6 +85,71 @@
             font-size: 0.85rem;
             color: var(--retro-gold);
             box-shadow: 2px 2px 0 #000;
+        }
+
+        /* Barbar Anime Companion Box */
+        .barbar-dialogue-box {
+            max-width: 568px;
+            margin: 14px auto 0;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .barbar-dialogue-box:active {
+            transform: translateY(2px);
+        }
+
+        .barbar-portrait {
+            width: 76px;
+            height: 76px;
+            background: #141824;
+            border: 3px solid var(--retro-gold);
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+        }
+
+        .barbar-speech {
+            flex: 1;
+        }
+
+        .barbar-name-tag {
+            display: inline-block;
+            background: var(--retro-red);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 900;
+            padding: 2px 8px;
+            border: 1px solid #fff;
+            margin-bottom: 6px;
+        }
+
+        .barbar-text {
+            font-size: 0.92rem;
+            line-height: 1.4;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .next-arrow {
+            position: absolute;
+            bottom: 8px;
+            left: 10px;
+            color: var(--retro-gold);
+            font-size: 0.75rem;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
         }
 
         /* Tabs */
@@ -355,7 +411,7 @@
             z-index: 90;
         }
 
-        /* 90s Ninja Action Game */
+        /* 90s Barbar Runner Game */
         .game-wrapper {
             padding: 12px;
             text-align: center;
@@ -506,22 +562,87 @@
 
 <header>
     <div class="header-inner">
-        <div class="logo-area">
-            <span style="font-size:1.6rem;">🥷</span>
-            <div>
-                <div class="pixel-title">NINJA MED 94</div>
-                <div class="sub-date" id="dateDisplay"></div>
-            </div>
+        <div>
+            <div class="pixel-title">BARBAR MED 94</div>
+            <div class="sub-date" id="dateDisplay"></div>
         </div>
-        <div class="scroll-badge" title="מגילות כוח שנצברו מנטילת תרופות">
+        <div class="scroll-badge" title="מגילות כוח שברבר אסף">
             📜 <span id="scrollsDisplay">2</span>
         </div>
     </div>
 </header>
 
+<div style="padding: 0 16px;">
+    <!-- 90s Anime Companion Dialogue Box: BARBAR -->
+    <div class="retro-box barbar-dialogue-box" onclick="barbarSpeakRandom()">
+        <div class="barbar-portrait" id="barbarPortrait">
+            <!-- Classic 90s Anime Illustration of Barbar (Chubby boy, curly hair, freckles) -->
+            <svg width="72" height="72" viewBox="0 0 80 80">
+                <!-- Background sky -->
+                <rect width="80" height="80" fill="#1d243b"/>
+                <!-- Chubby Shoulders & Anime Tunic -->
+                <path d="M12 80 C12 62, 68 62, 68 80 Z" fill="#2563eb" stroke="#0f172a" stroke-width="2.5"/>
+                <path d="M30 63 L40 73 L50 63" fill="#fee761" stroke="#0f172a" stroke-width="2"/>
+                
+                <!-- Curly Hair Back Volume -->
+                <circle cx="20" cy="34" r="11" fill="#4a2511" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="60" cy="34" r="11" fill="#4a2511" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="24" cy="20" r="11" fill="#4a2511" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="56" cy="20" r="11" fill="#4a2511" stroke="#0f172a" stroke-width="2"/>
+
+                <!-- Chubby Round Anime Face -->
+                <path d="M22 32 C20 50, 26 62, 40 62 C54 62, 60 50, 58 32 C58 20, 22 20, 22 32 Z" fill="#ffdbac" stroke="#0f172a" stroke-width="2.5"/>
+                <!-- Chubby Cheeks Highlight -->
+                <ellipse cx="27" cy="47" rx="4.5" ry="2.5" fill="#fca5a5" opacity="0.75"/>
+                <ellipse cx="53" cy="47" rx="4.5" ry="2.5" fill="#fca5a5" opacity="0.75"/>
+
+                <!-- Freckles (נמשים) -->
+                <circle cx="26" cy="44" r="1.2" fill="#9a3412"/>
+                <circle cx="29" cy="46" r="1.2" fill="#9a3412"/>
+                <circle cx="25" cy="47" r="1.2" fill="#9a3412"/>
+                <circle cx="54" cy="44" r="1.2" fill="#9a3412"/>
+                <circle cx="51" cy="46" r="1.2" fill="#9a3412"/>
+                <circle cx="55" cy="47" r="1.2" fill="#9a3412"/>
+
+                <!-- Classic 90s Big Anime Eyes -->
+                <ellipse cx="32" cy="38" rx="4" ry="5" fill="#0f172a"/>
+                <circle cx="30.8" cy="36" r="1.8" fill="#ffffff"/>
+                <circle cx="33" cy="40" r="0.9" fill="#ffffff"/>
+
+                <ellipse cx="48" cy="38" rx="4" ry="5" fill="#0f172a"/>
+                <circle cx="46.8" cy="36" r="1.8" fill="#ffffff"/>
+                <circle cx="49" cy="40" r="0.9" fill="#ffffff"/>
+
+                <!-- Eyebrows -->
+                <path d="M27 31 Q32 29 36 31" stroke="#3b1d0e" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M44 31 Q48 29 53 31" stroke="#3b1d0e" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+                <!-- Cute Nose & Cheerful Anime Mouth -->
+                <path d="M39 42 L41 44 L39 45" stroke="#b45309" stroke-width="1.5" fill="none"/>
+                <path id="barbarMouth" d="M33 50 Q40 57 47 50 Z" fill="#e11d48" stroke="#0f172a" stroke-width="1.8"/>
+
+                <!-- Red Anime Headband -->
+                <path d="M21 25 Q40 22 59 25 L59 29 Q40 26 21 29 Z" fill="#e43b44" stroke="#0f172a" stroke-width="1.8"/>
+
+                <!-- Curly Hair Bangs (תלתלים מקדימה) -->
+                <circle cx="24" cy="21" r="7.5" fill="#5c2e16" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="34" cy="17" r="8" fill="#5c2e16" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="46" cy="17" r="8" fill="#5c2e16" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="56" cy="21" r="7.5" fill="#5c2e16" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="40" cy="12" r="7" fill="#5c2e16" stroke="#0f172a" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="barbar-speech">
+            <span class="barbar-name-tag">ברבר (Barbar)</span>
+            <div class="barbar-text" id="barbarMessage">היי! אני ברבר! בוא נבדוק איזו תרופה צריך לקחת עכשיו.</div>
+        </div>
+        <span class="next-arrow">▼</span>
+    </div>
+</div>
+
 <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('meds')">💊 תרופות וגרף</button>
-    <button class="tab-btn" onclick="switchTab('game')">⚔️ מרוץ הנינג'ה</button>
+    <button class="tab-btn" onclick="switchTab('game')">🏃‍♂️ הריצה של ברבר</button>
 </div>
 
 <div class="container">
@@ -545,7 +666,7 @@
         <button class="fab-add" onclick="openModal()">+ הוסף תרופה</button>
     </div>
 
-    <!-- 90s Ninja Action Runner Game -->
+    <!-- 90s Barbar Rooftop Runner Game -->
     <div id="gameView" class="view">
         <div class="retro-box game-wrapper">
             <div class="hud-bar">
@@ -557,7 +678,7 @@
             <canvas id="ninjaCanvas" width="420" height="260"></canvas>
 
             <button id="startBtn" class="arcade-btn btn-jump" style="width:100%; margin-top:10px; padding:12px;" onclick="startGame()">
-                ▶ התחל ריצה (Start)
+                ▶ רוץ עם ברבר! (Start)
             </button>
 
             <div id="playControls" class="controls-row" style="display:none;">
@@ -566,7 +687,7 @@
             </div>
 
             <button id="useScrollBtn" class="shield-btn" onclick="activateShield()">
-                📜 הפעל מגן עשן (עלות: 1 מגילה | מציל מפגיעה!)
+                📜 הפעל מגן לברבר (עלות: 1 מגילה | מציל מפגיעה!)
             </button>
         </div>
     </div>
@@ -611,7 +732,7 @@
     };
 
     function loadState() {
-        const saved = localStorage.getItem('ninjaMed94');
+        const saved = localStorage.getItem('barbarMed94');
         if (saved) {
             state = JSON.parse(saved);
         } else {
@@ -632,7 +753,7 @@
     }
 
     function saveState() {
-        localStorage.setItem('ninjaMed94', JSON.stringify(state));
+        localStorage.setItem('barbarMed94', JSON.stringify(state));
         updateUI();
     }
 
@@ -641,6 +762,40 @@
         t.textContent = msg;
         t.classList.add('show');
         setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // --- Barbar Reminder Dialogue System ---
+    function updateBarbarReminder() {
+        const msgEl = document.getElementById('barbarMessage');
+        const sorted = [...state.meds].sort((a, b) => (a.time || '00:00').localeCompare(b.time || '00:00'));
+        const pending = sorted.filter(m => !m.taken);
+
+        if (sorted.length === 0) {
+            msgEl.textContent = 'היי! אני ברבר! תוסיף לי תרופות למטה ואני אדאג להזכיר לך בזמן!';
+        } else if (pending.length === 0) {
+            msgEl.textContent = 'יש!! סיימנו את כל התרופות להיום! אני גאה בך, בוא נשחק קצת!';
+        } else {
+            const nextMed = pending[0];
+            msgEl.innerHTML = `תזכורת מברבר: אל תשכח לקחת <strong style="color:var(--retro-gold)">${nextMed.name}</strong> בשעה <strong style="color:var(--retro-teal)">${nextMed.time}</strong>!`;
+        }
+    }
+
+    function barbarSpeakRandom() {
+        const sorted = [...state.meds].sort((a, b) => (a.time || '00:00').localeCompare(b.time || '00:00'));
+        const pending = sorted.filter(m => !m.taken);
+        const msgEl = document.getElementById('barbarMessage');
+
+        if (pending.length > 0) {
+            const m = pending[Math.floor(Math.random() * pending.length)];
+            const quotes = [
+                `הלו! ברבר מזכיר: מחכה לך "${m.name}" של שעה ${m.time}!`,
+                `אל תיתן לי לחכות סתם – בוא ניקח את "${m.name}" (${m.time}) ונקבל מגילת כוח!`,
+                `בריאות זה כוח! קח את "${m.name}" של ${m.time} ונעלה שלב!`
+            ];
+            msgEl.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+        } else {
+            msgEl.textContent = 'הכל נלקח להיום! התלתלים שלי קופצים מרוב שמחה!';
+        }
     }
 
     function renderChart() {
@@ -691,6 +846,7 @@
         document.getElementById('highScoreVal').textContent = state.highScore;
         document.getElementById('useScrollBtn').disabled = state.scrolls < 1 || hasShield;
 
+        updateBarbarReminder();
         renderChart();
 
         const sorted = [...state.meds].sort((a, b) => (a.time || '00:00').localeCompare(b.time || '00:00'));
@@ -728,7 +884,7 @@
             m.taken = true;
             if (m.stock > 0) m.stock--;
             state.scrolls++;
-            showToast('קיבלת +1 📜 מגילת נינג\'ה!');
+            showToast('ברבר שמח! קיבלת +1 📜 מגילת כוח!');
         } else {
             m.taken = false;
             m.stock++;
@@ -801,7 +957,7 @@
         }
     }
 
-    // --- 90s Ninja Rooftop Runner Game ---
+    // --- 90s Barbar Rooftop Runner Game ---
     const canvas = document.getElementById('ninjaCanvas');
     const ctx = canvas.getContext('2d');
     const GROUND_Y = 215;
@@ -827,7 +983,7 @@
         hasShield = true;
         document.getElementById('shieldStatus').textContent = 'פעיל!';
         saveState();
-        showToast('📜 מגן עשן הופעל!');
+        showToast('📜 מגן עשן הופעל לברבר!');
     }
 
     function startGame() {
@@ -854,7 +1010,7 @@
     function throwShuriken() {
         if (!running) return;
         if (shurikens.length < 3) {
-            shurikens.push({ x: ninja.x + 20, y: ninja.y - 16, rot: 0 });
+            shurikens.push({ x: ninja.x + 22, y: ninja.y - 18 });
         }
     }
 
@@ -864,65 +1020,80 @@
         if (e.code === 'KeyZ' || e.code === 'ArrowRight') throwShuriken();
     });
 
-    function drawPixelNinja(x, y, frame) {
-        // Scarf flowing
-        ctx.fillStyle = '#e43b44';
-        const wave = Math.sin(frame * 0.3) * 3;
-        ctx.fillRect(x - 16, y - 24 + wave, 14, 5);
+    // Draw Barbar in Pixel Art (Chubby body, curly hair, freckles)
+    function drawPixelBarbar(x, y, frame) {
+        // Chubby Blue Tunic Body
+        ctx.fillStyle = '#2563eb';
+        ctx.fillRect(x - 11, y - 27, 22, 19);
+        // Gold Belt
+        ctx.fillStyle = '#fee761';
+        ctx.fillRect(x - 11, y - 14, 22, 3);
 
-        // Body
-        ctx.fillStyle = '#262b44';
-        ctx.fillRect(x - 8, y - 26, 16, 18);
         // Legs running
-        ctx.fillStyle = '#181425';
+        ctx.fillStyle = '#1e293b';
         if (ninja.y < GROUND_Y) {
-            ctx.fillRect(x - 8, y - 8, 6, 8);
-            ctx.fillRect(x + 2, y - 10, 6, 8);
+            ctx.fillRect(x - 9, y - 8, 7, 8);
+            ctx.fillRect(x + 2, y - 10, 7, 8);
         } else {
             const step = Math.floor(frame / 5) % 2 === 0;
-            ctx.fillRect(step ? x - 8 : x - 2, y - 8, 6, 8);
-            ctx.fillRect(step ? x + 2 : x - 6, y - 8, 6, 8);
+            ctx.fillRect(step ? x - 9 : x - 2, y - 8, 7, 8);
+            ctx.fillRect(step ? x + 2 : x - 7, y - 8, 7, 8);
         }
 
-        // Head & Headband
-        ctx.fillStyle = '#262b44';
-        ctx.fillRect(x - 9, y - 38, 18, 13);
-        ctx.fillStyle = '#e43b44';
-        ctx.fillRect(x - 9, y - 35, 18, 3);
+        // Round Chubby Head
+        ctx.fillStyle = '#ffdbac';
+        ctx.fillRect(x - 10, y - 41, 20, 15);
+
+        // Freckles
+        ctx.fillStyle = '#9a3412';
+        ctx.fillRect(x - 7, y - 32, 2, 2);
+        ctx.fillRect(x + 4, y - 32, 2, 2);
+
         // Eyes
-        ctx.fillStyle = '#fee761';
-        ctx.fillRect(x - 2, y - 32, 9, 4);
-        ctx.fillStyle = '#000';
-        ctx.fillRect(x + 2, y - 32, 2, 4);
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(x - 2, y - 36, 3, 4);
+        ctx.fillRect(x + 5, y - 36, 3, 4);
+
+        // Red Headband
+        ctx.fillStyle = '#e43b44';
+        ctx.fillRect(x - 11, y - 40, 22, 3);
+
+        // Fluffy Curly Hair (Brown puffs)
+        ctx.fillStyle = '#5c2e16';
+        const bounce = Math.sin(frame * 0.4) * 1.5;
+        ctx.beginPath();
+        ctx.arc(x - 9, y - 42 + bounce, 5, 0, Math.PI * 2);
+        ctx.arc(x - 2, y - 45 + bounce, 6, 0, Math.PI * 2);
+        ctx.arc(x + 6, y - 43 + bounce, 5, 0, Math.PI * 2);
+        ctx.arc(x - 12, y - 36 + bounce, 4.5, 0, Math.PI * 2);
+        ctx.fill();
 
         // Shield aura
         if (hasShield) {
             ctx.strokeStyle = '#2ce8f5';
             ctx.lineWidth = 2;
-            ctx.strokeRect(x - 14, y - 42, 28, 44);
+            ctx.strokeRect(x - 16, y - 50, 32, 52);
         }
     }
 
     function drawTitleScreen() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        // Moon
         ctx.fillStyle = '#fee761';
         ctx.beginPath();
         ctx.arc(340, 55, 24, 0, Math.PI * 2);
         ctx.fill();
 
-        // Rooftop
         ctx.fillStyle = '#262b44';
         ctx.fillRect(0, GROUND_Y, 420, 45);
         ctx.fillStyle = '#5a6988';
         ctx.fillRect(0, GROUND_Y, 420, 4);
 
-        drawPixelNinja(70, GROUND_Y, 0);
+        drawPixelBarbar(70, GROUND_Y, 0);
 
         ctx.fillStyle = '#ffffff';
         ctx.font = 'bold 18px Rubik';
         ctx.textAlign = 'center';
-        ctx.fillText('קפוץ מעל מלכודות וחסל שדים!', 210, 115);
+        ctx.fillText('עזור לברבר לקפוץ ולחסל שדים!', 210, 115);
     }
 
     function loop() {
@@ -930,7 +1101,6 @@
         frameCount++;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // Night sky & Retro Moon
         ctx.fillStyle = '#fee761';
         ctx.beginPath();
         ctx.arc(345, 50, 22, 0, Math.PI * 2);
@@ -943,7 +1113,6 @@
             ctx.fillRect(st.x, st.y, st.s, st.s);
         });
 
-        // Rooftop tiles scrolling
         ctx.fillStyle = '#262b44';
         ctx.fillRect(0, GROUND_Y, 420, 45);
         ctx.fillStyle = '#5a6988';
@@ -953,7 +1122,6 @@
             ctx.fillRect(i, GROUND_Y + 4, 3, 41);
         }
 
-        // Ninja Physics
         ninja.y += ninja.vy;
         if (ninja.y < GROUND_Y) {
             ninja.vy += 0.55;
@@ -962,9 +1130,8 @@
             ninja.vy = 0;
             ninja.jumps = 0;
         }
-        drawPixelNinja(ninja.x, ninja.y, frameCount);
+        drawPixelBarbar(ninja.x, ninja.y, frameCount);
 
-        // Shurikens
         for (let i = shurikens.length - 1; i >= 0; i--) {
             let s = shurikens[i];
             s.x += 9;
@@ -974,7 +1141,6 @@
             if (s.x > 430) shurikens.splice(i, 1);
         }
 
-        // Spawn Enemies & Spikes
         spawnTimer--;
         if (spawnTimer <= 0) {
             const isDemon = Math.random() > 0.45;
@@ -993,7 +1159,6 @@
             o.x -= speed;
 
             if (o.type === 'spike') {
-                // Pixel Spike Trap
                 ctx.fillStyle = '#c0cbdc';
                 ctx.beginPath();
                 ctx.moveTo(o.x - 10, GROUND_Y);
@@ -1001,19 +1166,16 @@
                 ctx.lineTo(o.x + 10, GROUND_Y);
                 ctx.fill();
             } else {
-                // Retro Oni Demon
                 ctx.fillStyle = '#b55088';
                 ctx.fillRect(o.x - 11, o.y - 26, 22, 24);
                 ctx.fillStyle = '#fee761';
                 ctx.fillRect(o.x - 7, o.y - 20, 4, 4);
                 ctx.fillRect(o.x + 3, o.y - 20, 4, 4);
-                // Horns
                 ctx.fillStyle = '#fff';
                 ctx.fillRect(o.x - 9, o.y - 31, 3, 5);
                 ctx.fillRect(o.x + 6, o.y - 31, 3, 5);
             }
 
-            // Shuriken hits Demon
             if (o.type === 'demon') {
                 for (let j = shurikens.length - 1; j >= 0; j--) {
                     let s = shurikens[j];
@@ -1028,14 +1190,13 @@
 
             if (!obstacles[i]) continue;
 
-            // Collision with Ninja
             if (Math.abs(ninja.x - o.x) < 14 && ninja.y > o.y - o.h + 4) {
                 if (hasShield) {
                     hasShield = false;
                     document.getElementById('shieldStatus').textContent = 'כבוי';
                     updateUI();
                     obstacles.splice(i, 1);
-                    showToast('💨 מגן העשן הציל אותך!');
+                    showToast('💨 מגן העשן הציל את ברבר!');
                     continue;
                 } else {
                     running = false;
@@ -1051,11 +1212,11 @@
                     ctx.fillText('GAME OVER', 210, 115);
                     ctx.fillStyle = '#fee761';
                     ctx.font = 'bold 18px Rubik';
-                    ctx.fillText(`ניקוד: ${score}`, 210, 150);
+                    ctx.fillText(`הניקוד של ברבר: ${score}`, 210, 150);
 
                     document.getElementById('playControls').style.display = 'none';
                     document.getElementById('startBtn').style.display = 'block';
-                    document.getElementById('startBtn').textContent = '🔄 שחק שוב';
+                    document.getElementById('startBtn').textContent = '🔄 שחק שוב עם ברבר';
                     return;
                 }
             }
