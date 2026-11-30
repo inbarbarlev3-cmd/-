@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>העולם של ברבר - הרפתקת אנימה ותרופות</title>
+    <title>העולם של ברבר - ניהול תרופות והרפתקה</title>
     <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -13,8 +13,6 @@
             --grass-dark: #3e8e32;
             --parchment: #fffdf5;
             --parchment-dark: #f2ebd9;
-            --wood-brown: #8c5230;
-            --wood-dark: #4a2815;
             --anime-orange: #ff6b2b;
             --anime-gold: #ffcf33;
             --anime-blue: #2589bd;
@@ -38,11 +36,10 @@
             padding-bottom: 30px;
         }
 
-        /* Bright 90s Anime Frame */
         .anime-panel {
             background: var(--parchment);
             border: 3px solid var(--ink);
-            border-radius: 16px;
+            border-radius: 14px;
             box-shadow: 0 5px 0 var(--ink);
         }
 
@@ -57,7 +54,7 @@
         }
 
         .header-inner {
-            max-width: 600px;
+            max-width: 640px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
@@ -81,20 +78,19 @@
             background: var(--anime-orange);
             color: #fff;
             border: 2.5px solid var(--ink);
-            border-radius: 12px;
+            border-radius: 10px;
             padding: 5px 12px;
             font-weight: 900;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             box-shadow: 2px 2px 0 var(--ink);
         }
 
         .container {
-            max-width: 600px;
+            max-width: 640px;
             margin: 0 auto;
             padding: 12px 14px;
         }
 
-        /* Barbar Dialogue Banner */
         .barbar-banner {
             padding: 10px 12px;
             display: flex;
@@ -107,7 +103,7 @@
         .barbar-portrait-box {
             width: 72px;
             height: 72px;
-            border-radius: 14px;
+            border-radius: 12px;
             border: 3px solid var(--ink);
             background: #7dd3fc;
             flex-shrink: 0;
@@ -115,9 +111,7 @@
             box-shadow: 2px 2px 0 var(--ink);
         }
 
-        .speech-content {
-            flex: 1;
-        }
+        .speech-content { flex: 1; }
 
         .name-tag {
             display: inline-block;
@@ -125,8 +119,8 @@
             color: #fff;
             font-size: 0.72rem;
             font-weight: 900;
-            padding: 2px 9px;
-            border-radius: 8px;
+            padding: 2px 10px;
+            border-radius: 6px;
             border: 2px solid var(--ink);
             margin-bottom: 4px;
         }
@@ -138,7 +132,6 @@
             color: var(--text-dark);
         }
 
-        /* Quick Navigation Bar (in addition to walking in the world) */
         .quick-nav {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -150,8 +143,8 @@
             background: var(--parchment);
             border: 2.5px solid var(--ink);
             border-radius: 10px;
-            padding: 8px 4px;
-            font-size: 0.78rem;
+            padding: 9px 4px;
+            font-size: 0.82rem;
             font-weight: 900;
             color: var(--text-dark);
             cursor: pointer;
@@ -172,7 +165,7 @@
             to { opacity: 1; transform: scale(1); }
         }
 
-        /* Open World Pixel Canvas */
+        /* Smooth Open World Canvas */
         .world-box {
             padding: 12px;
             text-align: center;
@@ -190,20 +183,18 @@
             border: 3px solid var(--ink);
             border-radius: 12px;
             width: 100%;
-            max-width: 440px;
-            height: 360px;
+            max-width: 560px;
+            height: 380px;
             display: block;
             margin: 0 auto;
-            image-rendering: pixelated;
             background: #67c24a;
             touch-action: none;
         }
 
-        /* D-Pad for Walking */
         .dpad-area {
             display: grid;
-            grid-template-columns: repeat(3, 62px);
-            grid-template-rows: repeat(2, 52px);
+            grid-template-columns: repeat(3, 64px);
+            grid-template-rows: repeat(2, 50px);
             gap: 8px;
             justify-content: center;
             margin-top: 12px;
@@ -212,8 +203,8 @@
         .dpad-btn {
             background: var(--anime-gold);
             border: 3px solid var(--ink);
-            border-radius: 12px;
-            font-size: 1.3rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
             font-weight: 900;
             color: var(--ink);
             box-shadow: 0 4px 0 var(--ink);
@@ -226,7 +217,7 @@
             box-shadow: 0 1px 0 var(--ink);
         }
 
-        /* Pharmacy / Meds & Bar Chart Screen */
+        /* Pharmacy & Chart */
         .section-header {
             display: flex;
             justify-content: space-between;
@@ -239,7 +230,7 @@
             color: #fff;
             border: 2.5px solid var(--ink);
             border-radius: 10px;
-            padding: 6px 12px;
+            padding: 6px 14px;
             font-weight: 900;
             font-size: 0.82rem;
             cursor: pointer;
@@ -324,7 +315,7 @@
         .med-card {
             background: #fff;
             border: 3px solid var(--ink);
-            border-radius: 14px;
+            border-radius: 12px;
             padding: 12px;
             display: flex;
             align-items: center;
@@ -349,7 +340,7 @@
             font-weight: 900;
             font-size: 0.9rem;
             padding: 6px 8px;
-            border-radius: 10px;
+            border-radius: 8px;
             min-width: 60px;
             text-align: center;
         }
@@ -376,23 +367,29 @@
         .actions { display: flex; gap: 6px; align-items: center; }
 
         .btn-icon {
-            width: 34px;
+            padding: 0 10px;
             height: 34px;
             border: 2px solid var(--ink);
             border-radius: 8px;
             background: var(--parchment-dark);
             cursor: pointer;
-            font-size: 0.9rem;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        .btn-icon.del {
+            background: #fee2e2;
+            color: #991b1b;
         }
 
         .btn-check {
-            width: 40px;
-            height: 40px;
+            padding: 0 12px;
+            height: 38px;
             border: 3px solid var(--ink);
-            border-radius: 10px;
+            border-radius: 8px;
             background: #f1f5f9;
-            color: transparent;
-            font-size: 1.2rem;
+            color: var(--ink);
+            font-size: 0.82rem;
             font-weight: 900;
             cursor: pointer;
         }
@@ -416,7 +413,7 @@
             cursor: pointer;
         }
 
-        /* Barbar Customizer Studio */
+        /* Barbar Customizer Studio - Clean Swatches Only */
         .custom-box {
             padding: 16px;
             background: #fff;
@@ -428,43 +425,59 @@
             border-radius: 14px;
             padding: 16px;
             text-align: center;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
         .custom-group {
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
         .custom-group label {
             display: block;
             font-weight: 900;
-            font-size: 0.88rem;
-            margin-bottom: 6px;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
         }
 
         .swatch-row {
             display: flex;
-            gap: 8px;
+            gap: 12px;
             flex-wrap: wrap;
         }
 
-        .swatch-btn {
-            padding: 8px 12px;
+        .color-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 3px solid var(--ink);
+            cursor: pointer;
+            box-shadow: 0 3px 0 var(--ink);
+            transition: transform 0.15s;
+        }
+
+        .color-circle.selected {
+            transform: scale(1.15) translateY(-2px);
+            outline: 3px solid var(--anime-gold);
+            outline-offset: 2px;
+        }
+
+        .hat-btn {
+            padding: 8px 16px;
             border: 2.5px solid var(--ink);
             border-radius: 10px;
             font-weight: 800;
-            font-size: 0.82rem;
+            font-size: 0.85rem;
             cursor: pointer;
             background: var(--parchment);
             box-shadow: 0 2px 0 var(--ink);
         }
 
-        .swatch-btn.selected {
+        .hat-btn.selected {
             background: var(--anime-gold);
             transform: translateY(-2px);
         }
 
-        /* Disease Battle Screen */
+        /* Battle Arena */
         .battle-box {
             padding: 14px;
             background: #fff;
@@ -511,6 +524,7 @@
             font-size: 0.9rem;
             cursor: pointer;
             box-shadow: 0 3px 0 var(--ink);
+            user-select: none;
         }
 
         /* Modal */
@@ -572,11 +586,11 @@
 <header>
     <div class="header-inner">
         <div>
-            <div class="brand-title">☀️ העולם של ברבר</div>
+            <div class="brand-title">העולם של ברבר</div>
             <div class="brand-sub" id="dateDisplay"></div>
         </div>
-        <div class="power-pill" title="כוח ריפוי שנצבר מנטילת תרופות">
-            🔥 <span id="powerDisplay">2</span>
+        <div class="power-pill">
+            כוח ריפוי: <span id="powerDisplay">2</span>
         </div>
     </div>
 </header>
@@ -593,25 +607,25 @@
 
     <!-- Navigation Chips -->
     <div class="quick-nav">
-        <button class="nav-chip active" id="nav-world" onclick="goToScreen('world')">🗺️ עולם פתוח</button>
-        <button class="nav-chip" id="nav-meds" onclick="goToScreen('meds')">🏥 תרופות</button>
-        <button class="nav-chip" id="nav-battle" onclick="goToScreen('battle')">⚔️ קרב מחלה</button>
-        <button class="nav-chip" id="nav-custom" onclick="goToScreen('custom')">🪞 עיצוב ברבר</button>
+        <button class="nav-chip active" id="nav-world" onclick="goToScreen('world')">עולם פתוח</button>
+        <button class="nav-chip" id="nav-meds" onclick="goToScreen('meds')">בית מרקחת</button>
+        <button class="nav-chip" id="nav-battle" onclick="goToScreen('battle')">קרב מחלה</button>
+        <button class="nav-chip" id="nav-custom" onclick="goToScreen('custom')">עיצוב ברבר</button>
     </div>
 
-    <!-- 1. PIXEL ANIME OPEN WORLD SCREEN -->
+    <!-- 1. SMOOTH ANIME OPEN WORLD SCREEN -->
     <div id="screen-world" class="screen active">
         <div class="anime-panel world-box">
-            <div class="world-hint">הזז את ברבר בשביל אל הדלת של בית המרקחת, הזירה או חדר העיצוב!</div>
-            <canvas id="worldCanvas" width="440" height="360"></canvas>
+            <div class="world-hint">הזז את ברבר בחופשיות עם חצי המקלדת או הכפתורים אל המבנים בכפר</div>
+            <canvas id="worldCanvas" width="560" height="380"></canvas>
             
             <div class="dpad-area">
                 <div></div>
-                <button class="dpad-btn" onclick="stepWorld(0, -1)">▲</button>
+                <button class="dpad-btn" onpointerdown="setDir(0,-1)" onpointerup="setDir(0,0)" onpointerleave="setDir(0,0)">למעלה</button>
                 <div></div>
-                <button class="dpad-btn" onclick="stepWorld(1, 0)">▶</button>
-                <button class="dpad-btn" onclick="stepWorld(0, 1)">▼</button>
-                <button class="dpad-btn" onclick="stepWorld(-1, 0)">◀</button>
+                <button class="dpad-btn" onpointerdown="setDir(1,0)" onpointerup="setDir(0,0)" onpointerleave="setDir(0,0)">ימינה</button>
+                <button class="dpad-btn" onpointerdown="setDir(0,1)" onpointerup="setDir(0,0)" onpointerleave="setDir(0,0)">למטה</button>
+                <button class="dpad-btn" onpointerdown="setDir(-1,0)" onpointerup="setDir(0,0)" onpointerleave="setDir(0,0)">שמאלה</button>
             </div>
         </div>
     </div>
@@ -619,13 +633,13 @@
     <!-- 2. PHARMACY (MEDS & COLUMN BAR CHART) SCREEN -->
     <div id="screen-meds" class="screen">
         <div class="section-header">
-            <h2 style="font-size:1.1rem; font-weight:900;">🏥 בית המרקחת של הכפר</h2>
-            <button class="back-world-btn" onclick="goToScreen('world')">🗺️ חזור למפה</button>
+            <h2 style="font-size:1.1rem; font-weight:900;">בית המרקחת של הכפר</h2>
+            <button class="back-world-btn" onclick="goToScreen('world')">חזרה למפה</button>
         </div>
 
         <div class="anime-panel chart-box">
             <div style="display:flex; justify-content:space-between; align-items:center;">
-                <strong style="font-size:0.95rem;">📊 גרף עמודות יומי</strong>
+                <strong style="font-size:0.95rem;">גרף עמודות יומי</strong>
                 <span id="summaryTag" style="font-size:0.8rem; font-weight:800; color:var(--grass-dark);">0/0 הושלמו</span>
             </div>
             <div class="bars-grid" id="barsGrid"></div>
@@ -644,74 +658,76 @@
     <!-- 3. BATTLE THE DISEASE SCREEN -->
     <div id="screen-battle" class="screen">
         <div class="section-header">
-            <h2 style="font-size:1.1rem; font-weight:900;">⚔️ זירת הקרב במחלה</h2>
-            <button class="back-world-btn" onclick="goToScreen('world')">🗺️ חזור למפה</button>
+            <h2 style="font-size:1.1rem; font-weight:900;">זירת הקרב במחלה</h2>
+            <button class="back-world-btn" onclick="goToScreen('world')">חזרה למפה</button>
         </div>
 
         <div class="anime-panel battle-box">
             <div class="boss-bar-wrap">
                 <div style="display:flex; justify-content:space-between; font-weight:900; font-size:0.85rem;">
-                    <span id="bossTitle" style="color:var(--anime-red)">👹 שד הצינון (שלב 1)</span>
+                    <span id="bossTitle" style="color:var(--anime-red)">מתקפת הווירוסים (שלב 1)</span>
                     <span id="bossHpText">100/100</span>
                 </div>
                 <div class="hp-track"><div id="bossHpFill" class="hp-fill"></div></div>
             </div>
 
-            <canvas id="battleCanvas" width="400" height="300" style="background:linear-gradient(180deg, #7dd3fc 0%, #bae6fd 65%, #67c24a 65%);"></canvas>
+            <canvas id="battleCanvas" width="440" height="320" style="background:linear-gradient(180deg, #7dd3fc 0%, #bae6fd 68%, #67c24a 68%);"></canvas>
 
             <button id="startBattleBtn" class="add-med-btn" style="background:var(--grass-green);" onclick="startBattle()">
-                ⚔️ התחל להילחם במחלה!
+                התחל להילחם במחלה
             </button>
 
             <div id="battleBtns" class="battle-btns" style="display:none;">
-                <button class="b-btn" style="background:#bae6fd;" onpointerdown="moveFighter(-35)">◀ זוז שמאלה</button>
-                <button class="b-btn" style="background:#bae6fd;" onpointerdown="moveFighter(35)">זוז ימינה ▶</button>
+                <button class="b-btn" style="background:#bae6fd;" onpointerdown="battleKeys.left=true" onpointerup="battleKeys.left=false" onpointerleave="battleKeys.left=false">זוז שמאלה</button>
+                <button class="b-btn" style="background:#bae6fd;" onpointerdown="battleKeys.right=true" onpointerup="battleKeys.right=false" onpointerleave="battleKeys.right=false">זוז ימינה</button>
                 <button id="ultBtn" class="b-btn" style="background:var(--anime-gold); grid-column:span 2;" onclick="useUltimate()">
-                    🔥 מתקפת-על רפואית (עלות: 1 🔥 | מוריד 50% מהמחלה!)
+                    מתקפת-על רפואית (עלות: 1 כוח ריפוי | משמיד גל שלם!)
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- 4. CUSTOMIZE BARBAR SCREEN -->
+    <!-- 4. CUSTOMIZE BARBAR SCREEN (Clean Colors Only) -->
     <div id="screen-custom" class="screen">
         <div class="section-header">
-            <h2 style="font-size:1.1rem; font-weight:900;">🪞 עיצוב הדמות של ברבר</h2>
-            <button class="back-world-btn" onclick="goToScreen('world')">🗺️ חזור למפה</button>
+            <h2 style="font-size:1.1rem; font-weight:900;">עיצוב הדמות של ברבר</h2>
+            <button class="back-world-btn" onclick="goToScreen('world')">חזרה למפה</button>
         </div>
 
         <div class="anime-panel custom-box">
             <div class="preview-stage">
                 <div id="customPreviewSvg" style="display:inline-block;"></div>
-                <div style="font-weight:900; margin-top:6px;">ברבר המותאם אישית שלך!</div>
             </div>
 
             <div class="custom-group">
-                <label>💇‍♂️ צבע התלתלים של ברבר:</label>
+                <label>צבע התלתלים:</label>
                 <div class="swatch-row">
-                    <button class="swatch-btn" data-type="hair" data-val="#5c2e16" onclick="setBarbarStyle('hair', '#5c2e16')">חום קלאסי</button>
-                    <button class="swatch-btn" data-type="hair" data-val="#1e1b18" onclick="setBarbarStyle('hair', '#1e1b18')">שחור פחם</button>
-                    <button class="swatch-btn" data-type="hair" data-val="#c2410c" onclick="setBarbarStyle('hair', '#c2410c')">ג'ינג'י</button>
-                    <button class="swatch-btn" data-type="hair" data-val="#eab308" onclick="setBarbarStyle('hair', '#eab308')">בלונד שונן</button>
+                    <button class="color-circle" style="background:#5c2e16;" data-type="hair" data-val="#5c2e16" onclick="setBarbarStyle('hair', '#5c2e16')"></button>
+                    <button class="color-circle" style="background:#1e1b18;" data-type="hair" data-val="#1e1b18" onclick="setBarbarStyle('hair', '#1e1b18')"></button>
+                    <button class="color-circle" style="background:#c2410c;" data-type="hair" data-val="#c2410c" onclick="setBarbarStyle('hair', '#c2410c')"></button>
+                    <button class="color-circle" style="background:#eab308;" data-type="hair" data-val="#eab308" onclick="setBarbarStyle('hair', '#eab308')"></button>
+                    <button class="color-circle" style="background:#991b1b;" data-type="hair" data-val="#991b1b" onclick="setBarbarStyle('hair', '#991b1b')"></button>
                 </div>
             </div>
 
             <div class="custom-group">
-                <label>👕 צבע הז'קט / החולצה:</label>
+                <label>צבע החולצה:</label>
                 <div class="swatch-row">
-                    <button class="swatch-btn" data-type="shirt" data-val="#ff6b2b" onclick="setBarbarStyle('shirt', '#ff6b2b')">כתום הרפתקן</button>
-                    <button class="swatch-btn" data-type="shirt" data-val="#2563eb" onclick="setBarbarStyle('shirt', '#2563eb')">כחול ים</button>
-                    <button class="swatch-btn" data-type="shirt" data-val="#16a34a" onclick="setBarbarStyle('shirt', '#16a34a')">ירוק יער</button>
-                    <button class="swatch-btn" data-type="shirt" data-val="#dc2626" onclick="setBarbarStyle('shirt', '#dc2626')">אדום קפטן</button>
+                    <button class="color-circle" style="background:#ff6b2b;" data-type="shirt" data-val="#ff6b2b" onclick="setBarbarStyle('shirt', '#ff6b2b')"></button>
+                    <button class="color-circle" style="background:#2563eb;" data-type="shirt" data-val="#2563eb" onclick="setBarbarStyle('shirt', '#2563eb')"></button>
+                    <button class="color-circle" style="background:#16a34a;" data-type="shirt" data-val="#16a34a" onclick="setBarbarStyle('shirt', '#16a34a')"></button>
+                    <button class="color-circle" style="background:#dc2626;" data-type="shirt" data-val="#dc2626" onclick="setBarbarStyle('shirt', '#dc2626')"></button>
+                    <button class="color-circle" style="background:#7c3aed;" data-type="shirt" data-val="#7c3aed" onclick="setBarbarStyle('shirt', '#7c3aed')"></button>
+                    <button class="color-circle" style="background:#1e293b;" data-type="shirt" data-val="#1e293b" onclick="setBarbarStyle('shirt', '#1e293b')"></button>
                 </div>
             </div>
 
             <div class="custom-group">
-                <label>👑 אביזר על הראש:</label>
+                <label>אביזר ראש:</label>
                 <div class="swatch-row">
-                    <button class="swatch-btn" data-type="hat" data-val="headband" onclick="setBarbarStyle('hat', 'headband')">סרט נינג'ה</button>
-                    <button class="swatch-btn" data-type="hat" data-val="straw" onclick="setBarbarStyle('hat', 'straw')">כובע קש</button>
-                    <button class="swatch-btn" data-type="hat" data-val="none" onclick="setBarbarStyle('hat', 'none')">רק תלתלים</button>
+                    <button class="hat-btn" data-type="hat" data-val="headband" onclick="setBarbarStyle('hat', 'headband')">סרט מצח</button>
+                    <button class="hat-btn" data-type="hat" data-val="straw" onclick="setBarbarStyle('hat', 'straw')">כובע קש</button>
+                    <button class="hat-btn" data-type="hat" data-val="none" onclick="setBarbarStyle('hat', 'none')">ללא</button>
                 </div>
             </div>
         </div>
@@ -725,7 +741,7 @@
         <input type="hidden" id="editId">
         <div class="form-group">
             <label>שם התרופה</label>
-            <input type="text" id="medName" placeholder="לדוגמה: ויטמין D, אספירין...">
+            <input type="text" id="medName" placeholder="לדוגמה: ויטמין D, אספירין">
         </div>
         <div class="form-group">
             <label>שעת נטילה</label>
@@ -762,7 +778,7 @@
     };
 
     function loadState() {
-        const saved = localStorage.getItem('barbarOpenWorldData');
+        const saved = localStorage.getItem('barbarOpenWorldDataV2');
         if (saved) {
             state = JSON.parse(saved);
             if (!state.barbar) state.barbar = { hair: '#5c2e16', shirt: '#ff6b2b', hat: 'headband' };
@@ -784,7 +800,7 @@
     }
 
     function saveState() {
-        localStorage.setItem('barbarOpenWorldData', JSON.stringify(state));
+        localStorage.setItem('barbarOpenWorldDataV2', JSON.stringify(state));
         updateUI();
     }
 
@@ -795,7 +811,6 @@
         setTimeout(() => t.classList.remove('show'), 2200);
     }
 
-    // Generate Dynamic SVG of Chubby Curly Freckled Barbar
     function buildBarbarSVG(size = 70) {
         const { hair, shirt, hat } = state.barbar;
         let hatSvg = '';
@@ -811,20 +826,16 @@
 
         return `
         <svg width="${size}" height="${size}" viewBox="0 0 100 100">
-            <!-- Chubby Shoulders & Custom Shirt -->
             <path d="M10 100 C10 72, 90 72, 90 100 Z" fill="${shirt}" stroke="#1e1b18" stroke-width="3.5"/>
             <path d="M36 74 L50 90 L64 74" fill="#ffffff" stroke="#1e1b18" stroke-width="2.5"/>
 
-            <!-- Fluffy Curly Hair Back -->
             <circle cx="21" cy="40" r="14" fill="${hair}" stroke="#1e1b18" stroke-width="3"/>
             <circle cx="79" cy="40" r="14" fill="${hair}" stroke="#1e1b18" stroke-width="3"/>
             <circle cx="27" cy="23" r="13" fill="${hair}" stroke="#1e1b18" stroke-width="3"/>
             <circle cx="73" cy="23" r="13" fill="${hair}" stroke="#1e1b18" stroke-width="3"/>
 
-            <!-- Chubby Round Face -->
             <path d="M24 36 C21 59, 29 74, 50 74 C71 74, 79 59, 76 36 C76 20, 24 20, 24 36 Z" fill="#ffdbac" stroke="#1e1b18" stroke-width="3.5"/>
             
-            <!-- Rosy Chubby Cheeks & Freckles (נמשים) -->
             <ellipse cx="31" cy="54" rx="5" ry="3" fill="#fca5a5" opacity="0.7"/>
             <ellipse cx="69" cy="54" rx="5" ry="3" fill="#fca5a5" opacity="0.7"/>
             <circle cx="30" cy="52" r="1.6" fill="#7c2d12"/>
@@ -834,16 +845,13 @@
             <circle cx="66" cy="54" r="1.6" fill="#7c2d12"/>
             <circle cx="71" cy="56" r="1.6" fill="#7c2d12"/>
 
-            <!-- Classic 90s Big Anime Eyes -->
             <ellipse cx="38" cy="44" rx="4.5" ry="5.5" fill="#1e1b18"/>
             <circle cx="36.5" cy="42" r="2" fill="#ffffff"/>
             <ellipse cx="62" cy="44" rx="4.5" ry="5.5" fill="#1e1b18"/>
             <circle cx="60.5" cy="42" r="2" fill="#ffffff"/>
 
-            <!-- Happy Shonen Grin -->
             <path d="M38 57 Q50 67 62 57 Z" fill="#ffffff" stroke="#1e1b18" stroke-width="2.5"/>
 
-            <!-- Curly Hair Bangs -->
             <circle cx="28" cy="25" r="9" fill="${hair}" stroke="#1e1b18" stroke-width="2.8"/>
             <circle cx="42" cy="20" r="10" fill="${hair}" stroke="#1e1b18" stroke-width="2.8"/>
             <circle cx="58" cy="20" r="10" fill="${hair}" stroke="#1e1b18" stroke-width="2.8"/>
@@ -856,14 +864,13 @@
     function setBarbarStyle(key, val) {
         state.barbar[key] = val;
         saveState();
-        drawWorld();
     }
 
     function updateCustomizerUI() {
         document.getElementById('headerBarbarSvg').innerHTML = buildBarbarSVG(68);
         document.getElementById('customPreviewSvg').innerHTML = buildBarbarSVG(115);
 
-        document.querySelectorAll('.swatch-btn').forEach(btn => {
+        document.querySelectorAll('.color-circle, .hat-btn').forEach(btn => {
             const t = btn.getAttribute('data-type');
             const v = btn.getAttribute('data-val');
             btn.classList.toggle('selected', state.barbar[t] === v);
@@ -878,21 +885,19 @@
         document.getElementById('screen-' + name).classList.add('active');
         document.getElementById('nav-' + name).classList.add('active');
 
-        if (name === 'world') drawWorld();
         if (name === 'battle') { setupBossUI(); drawIdleArena(); }
     }
 
-    // --- Update Reminders, Chart & Meds ---
     function updateBarbarSpeech() {
         const el = document.getElementById('barbarSpeech');
         const sorted = [...state.meds].sort((a, b) => (a.time || '00:00').localeCompare(b.time || '00:00'));
         const pending = sorted.filter(m => !m.taken);
 
         if (pending.length === 0 && sorted.length > 0) {
-            el.textContent = 'יש!! סיימנו את כל התרופות להיום! בוא נלך לזירה להביס את המחלה!';
+            el.textContent = 'סיימנו את כל התרופות להיום! אני בשיא הכוח, בוא נלך לזירה להביס את המחלה!';
         } else if (pending.length > 0) {
             const next = pending[0];
-            el.innerHTML = `תזכורת מברבר: לך לבית המרקחת לקחת <strong style="color:#d97706">${next.name}</strong> (${next.time})!`;
+            el.innerHTML = `תזכורת מברבר: לך לבית המרקחת לקחת <strong style="color:#d97706">${next.name}</strong> בשעה ${next.time}!`;
         } else {
             el.textContent = 'טייל איתי בעולם! לך לבית המרקחת כדי להוסיף תרופות.';
         }
@@ -953,12 +958,12 @@
                     <div class="med-info">
                         <div class="med-name">${m.name}</div>
                         <div class="med-notes">${m.notes || ''}</div>
-                        <span class="stock-tag ${low ? 'low' : ''}">${low ? '⚠️ מלאי: ' : 'מלאי: '}${m.stock}</span>
+                        <span class="stock-tag ${low ? 'low' : ''}">${low ? 'מלאי נמוך: ' : 'מלאי: '}${m.stock}</span>
                     </div>
                     <div class="actions">
-                        <button class="btn-icon" onclick="openModal(${m.id})">✏️</button>
-                        <button class="btn-icon" onclick="delMed(${m.id})">🗑️</button>
-                        <button class="btn-check" onclick="toggleMed(${m.id})">✓</button>
+                        <button class="btn-icon" onclick="openModal(${m.id})">עריכה</button>
+                        <button class="btn-icon del" onclick="delMed(${m.id})">מחק</button>
+                        <button class="btn-check" onclick="toggleMed(${m.id})">${m.taken ? 'נלקח' : 'סמן'}</button>
                     </div>
                 </div>`;
         });
@@ -971,7 +976,7 @@
             m.taken = true;
             if (m.stock > 0) m.stock--;
             state.power++;
-            showToast('ברבר התחזק! +1 🔥 לקרב במחלה!');
+            showToast('ברבר התחזק! נוסף +1 לכוח הריפוי');
         } else {
             m.taken = false;
             m.stock++;
@@ -1028,308 +1033,564 @@
         closeModal();
     }
 
-    // --- 1. PIXEL ANIME OPEN WORLD MAP ---
+    // --- 1. SMOOTH, LARGE ANIME OPEN WORLD (NO GRID, CAMERA FOLLOW) ---
     const wCanvas = document.getElementById('worldCanvas');
     const wCtx = wCanvas.getContext('2d');
-    const COLS = 11;
-    const ROWS = 9;
-    const TILE = 40;
 
-    // 0: Grass, 1: Stone Path, 2: Tree, 3: Water, 4: Pharmacy Door, 5: Battle Arena Door, 6: Customizer House Door
-    const worldMap = [
-        [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
-        [2, 0, 4, 0, 0, 0, 0, 0, 5, 0, 2],
-        [2, 0, 1, 0, 0, 0, 0, 0, 1, 0, 2],
-        [2, 0, 1, 1, 1, 1, 1, 1, 1, 0, 2],
-        [2, 0, 0, 0, 0, 1, 0, 0, 0, 0, 2],
-        [2, 3, 3, 0, 0, 1, 0, 0, 6, 0, 2],
-        [2, 3, 3, 0, 0, 1, 1, 1, 1, 0, 2],
-        [2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2],
-        [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
-    ];
+    const WORLD_W = 1400;
+    const WORLD_H = 1100;
 
-    let playerPos = { x: 5, y: 4 };
-    let walkStep = 0;
+    let player = {
+        x: 700,
+        y: 620,
+        speed: 3.4,
+        vx: 0,
+        vy: 0,
+        walkCycle: 0
+    };
 
-    function stepWorld(dx, dy) {
-        if (!document.getElementById('screen-world').classList.contains('active')) return;
-        const nx = playerPos.x + dx;
-        const ny = playerPos.y + dy;
-        if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) return;
+    const keysHeld = {};
+    let dpadDir = { x: 0, y: 0 };
 
-        const tile = worldMap[ny][nx];
-        if (tile === 2 || tile === 3) return; // Tree or Water blocks
-
-        playerPos.x = nx;
-        playerPos.y = ny;
-        walkStep++;
-        drawWorld();
-
-        // Enter Doors!
-        if (tile === 4) {
-            showToast('🏥 נכנסת לבית המרקחת!');
-            playerPos.y += 1; // Step back outside door for return
-            setTimeout(() => goToScreen('meds'), 250);
-        } else if (tile === 5) {
-            showToast('⚔️ נכנסת לזירת הקרב במחלה!');
-            playerPos.y += 1;
-            setTimeout(() => goToScreen('battle'), 250);
-        } else if (tile === 6) {
-            showToast('🪞 נכנסת לחדר העיצוב של ברבר!');
-            playerPos.y += 1;
-            setTimeout(() => goToScreen('custom'), 250);
-        }
+    function setDir(x, y) {
+        dpadDir.x = x;
+        dpadDir.y = y;
     }
 
     window.addEventListener('keydown', e => {
-        if (document.getElementById('screen-world').classList.contains('active')) {
-            if (e.key === 'ArrowUp') stepWorld(0, -1);
-            if (e.key === 'ArrowDown') stepWorld(0, 1);
-            if (e.key === 'ArrowRight') stepWorld(1, 0);
-            if (e.key === 'ArrowLeft') stepWorld(-1, 0);
+        keysHeld[e.code] = true;
+        if (inBattle && e.code === 'Space') {
+            e.preventDefault();
+            useUltimate();
         }
     });
 
-    function drawPixelBuilding(x, y, roofColor, wallColor, label, icon) {
-        // Roof
-        wCtx.fillStyle = roofColor;
-        wCtx.fillRect(x - 22, y - 28, 84, 24);
-        wCtx.strokeStyle = '#1e1b18';
-        wCtx.lineWidth = 2.5;
-        wCtx.strokeRect(x - 22, y - 28, 84, 24);
+    window.addEventListener('keyup', e => {
+        keysHeld[e.code] = false;
+    });
 
-        // Walls
-        wCtx.fillStyle = wallColor;
-        wCtx.fillRect(x - 16, y - 4, 72, 36);
-        wCtx.strokeRect(x - 16, y - 4, 72, 36);
+    // Buildings & Doors in Smooth World Coordinates
+    const buildings = [
+        { id: 'meds', label: 'בית מרקחת', x: 320, y: 260, w: 170, h: 120, roof: '#2589bd', wall: '#fffdf5', doorX: 405, doorY: 385 },
+        { id: 'battle', label: 'זירת הקרב', x: 920, y: 260, w: 180, h: 120, roof: '#e63946', wall: '#fde68a', doorX: 1010, doorY: 385 },
+        { id: 'custom', label: 'עיצוב ברבר', x: 920, y: 740, w: 170, h: 120, roof: '#7c3aed', wall: '#f3e8ff', doorX: 1005, doorY: 865 }
+    ];
 
-        // Door
-        wCtx.fillStyle = '#4a2815';
-        wCtx.fillRect(x + 10, y + 10, 20, 22);
-        wCtx.strokeRect(x + 10, y + 10, 20, 22);
+    // Scenic Trees around the large map
+    const worldTrees = [
+        {x: 140, y: 180}, {x: 180, y: 450}, {x: 150, y: 780}, {x: 220, y: 950},
+        {x: 680, y: 170}, {x: 730, y: 310}, {x: 1240, y: 220}, {x: 1260, y: 540},
+        {x: 1220, y: 920}, {x: 660, y: 940}, {x: 520, y: 500}, {x: 840, y: 520}
+    ];
 
-        // Sign Badge
-        wCtx.fillStyle = '#fffdf5';
-        wCtx.fillRect(x - 18, y - 44, 76, 16);
-        wCtx.strokeRect(x - 18, y - 44, 76, 16);
-        wCtx.fillStyle = '#1e1b18';
-        wCtx.font = 'bold 10px Rubik';
-        wCtx.textAlign = 'center';
-        wCtx.fillText(`${icon} ${label}`, x + 20, y - 33);
+    function checkBuildingCollision(nx, ny) {
+        for (let b of buildings) {
+            if (nx > b.x - 16 && nx < b.x + b.w + 16 && ny > b.y - 10 && ny < b.y + b.h + 12) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    function drawPixelBarbarSprite(px, py) {
-        const { hair, shirt, hat } = state.barbar;
-        const bob = (walkStep % 2) * 2;
+    function drawSmoothBuilding(b, camX, camY) {
+        const sx = b.x - camX;
+        const sy = b.y - camY;
 
         // Shadow
-        wCtx.fillStyle = 'rgba(0,0,0,0.25)';
+        wCtx.fillStyle = 'rgba(0,0,0,0.18)';
         wCtx.beginPath();
-        wCtx.ellipse(px + 20, py + 34, 12, 5, 0, 0, Math.PI * 2);
+        wCtx.roundRect(sx - 6, sy + 10, b.w + 12, b.h + 6, 12);
         wCtx.fill();
+
+        // Walls
+        wCtx.fillStyle = b.wall;
+        wCtx.strokeStyle = '#1e1b18';
+        wCtx.lineWidth = 3;
+        wCtx.beginPath();
+        wCtx.roundRect(sx, sy + 30, b.w, b.h - 30, 8);
+        wCtx.fill();
+        wCtx.stroke();
+
+        // Sloped Anime Roof
+        wCtx.fillStyle = b.roof;
+        wCtx.beginPath();
+        wCtx.moveTo(sx - 14, sy + 36);
+        wCtx.lineTo(sx + 16, sy - 12);
+        wCtx.lineTo(sx + b.w - 16, sy - 12);
+        wCtx.lineTo(sx + b.w + 14, sy + 36);
+        wCtx.closePath();
+        wCtx.fill();
+        wCtx.stroke();
+
+        // Door
+        const dx = (b.doorX - 18) - camX;
+        const dy = (b.y + b.h - 46) - camY;
+        wCtx.fillStyle = '#5c2e16';
+        wCtx.beginPath();
+        wCtx.roundRect(dx, dy, 36, 46, [16, 16, 0, 0]);
+        wCtx.fill();
+        wCtx.stroke();
+
+        // Welcome Mat
+        wCtx.fillStyle = '#ffcf33';
+        wCtx.fillRect(dx - 4, dy + 48, 44, 12);
+        wCtx.strokeRect(dx - 4, dy + 48, 44, 12);
+
+        // Wooden Signboard
+        wCtx.fillStyle = '#fffdf5';
+        wCtx.beginPath();
+        wCtx.roundRect(sx + b.w / 2 - 56, sy - 38, 112, 24, 8);
+        wCtx.fill();
+        wCtx.stroke();
+
+        wCtx.fillStyle = '#1e1b18';
+        wCtx.font = '900 13px Rubik';
+        wCtx.textAlign = 'center';
+        wCtx.fillText(b.label, sx + b.w / 2, sy - 21);
+    }
+
+    function drawSmoothBarbar(x, y) {
+        const { hair, shirt, hat } = state.barbar;
+        const bob = Math.sin(player.walkCycle * 0.35) * 3;
+
+        // Ground shadow
+        wCtx.fillStyle = 'rgba(0,0,0,0.22)';
+        wCtx.beginPath();
+        wCtx.ellipse(x, y + 20, 15, 6, 0, 0, Math.PI * 2);
+        wCtx.fill();
+
+        // Legs
+        const legSwing = Math.sin(player.walkCycle * 0.35) * 4;
+        wCtx.fillStyle = '#1e293b';
+        wCtx.strokeStyle = '#1e1b18';
+        wCtx.lineWidth = 2.5;
+        wCtx.beginPath();
+        wCtx.roundRect(x - 10, y + 8 + legSwing, 8, 11, 3);
+        wCtx.roundRect(x + 2, y + 8 - legSwing, 8, 11, 3);
+        wCtx.fill();
+        wCtx.stroke();
 
         // Chubby Body
         wCtx.fillStyle = shirt;
-        wCtx.fillRect(px + 10, py + 16 - bob, 20, 14);
-        wCtx.strokeStyle = '#1e1b18';
-        wCtx.lineWidth = 2;
-        wCtx.strokeRect(px + 10, py + 16 - bob, 20, 14);
-
-        // Feet
-        wCtx.fillStyle = '#1e1b18';
-        wCtx.fillRect(px + 11, py + 30, 6, 4);
-        wCtx.fillRect(px + 23, py + 30, 6, 4);
+        wCtx.beginPath();
+        wCtx.roundRect(x - 14, y - 10 + bob, 28, 20, 8);
+        wCtx.fill();
+        wCtx.stroke();
 
         // Round Head
         wCtx.fillStyle = '#ffdbac';
-        wCtx.fillRect(px + 10, py + 2 - bob, 20, 15);
-        wCtx.strokeRect(px + 10, py + 2 - bob, 20, 15);
+        wCtx.beginPath();
+        wCtx.arc(x, y - 22 + bob, 14, 0, Math.PI * 2);
+        wCtx.fill();
+        wCtx.stroke();
 
-        // Freckles & Eyes
+        // Eyes & Freckles
         wCtx.fillStyle = '#1e1b18';
-        wCtx.fillRect(px + 14, py + 8 - bob, 3, 3);
-        wCtx.fillRect(px + 23, py + 8 - bob, 3, 3);
+        wCtx.beginPath();
+        wCtx.arc(x - 5, y - 22 + bob, 2.2, 0, Math.PI * 2);
+        wCtx.arc(x + 5, y - 22 + bob, 2.2, 0, Math.PI * 2);
+        wCtx.fill();
+
         wCtx.fillStyle = '#9a3412';
-        wCtx.fillRect(px + 12, py + 12 - bob, 2, 2);
-        wCtx.fillRect(px + 26, py + 12 - bob, 2, 2);
+        wCtx.fillRect(x - 9, y - 18 + bob, 2, 2);
+        wCtx.fillRect(x + 7, y - 18 + bob, 2, 2);
 
         // Curly Hair
         wCtx.fillStyle = hair;
-        wCtx.fillRect(px + 8, py - 3 - bob, 24, 6);
-        wCtx.fillRect(px + 7, py + 2 - bob, 4, 7);
-        wCtx.fillRect(px + 29, py + 2 - bob, 4, 7);
+        [[-12, -28], [-5, -35], [5, -35], [12, -28], [0, -37]].forEach(([ox, oy]) => {
+            wCtx.beginPath();
+            wCtx.arc(x + ox, y + oy + bob, 6.2, 0, Math.PI * 2);
+            wCtx.fill();
+            wCtx.stroke();
+        });
 
         if (hat === 'headband') {
             wCtx.fillStyle = '#e63946';
-            wCtx.fillRect(px + 9, py + 3 - bob, 22, 3);
+            wCtx.fillRect(x - 13, y - 28 + bob, 26, 4);
         } else if (hat === 'straw') {
             wCtx.fillStyle = '#facc15';
-            wCtx.fillRect(px + 5, py - 3 - bob, 30, 4);
-            wCtx.fillRect(px + 11, py - 8 - bob, 18, 5);
+            wCtx.beginPath();
+            wCtx.ellipse(x, y - 32 + bob, 20, 5, 0, 0, Math.PI * 2);
+            wCtx.fill();
+            wCtx.stroke();
         }
     }
 
-    function drawWorld() {
-        wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
+    function updateAndDrawWorld() {
+        if (document.getElementById('screen-world').classList.contains('active')) {
+            let mx = dpadDir.x;
+            let my = dpadDir.y;
 
-        // Draw Ground Tiles
-        for (let r = 0; r < ROWS; r++) {
-            for (let c = 0; c < COLS; c++) {
-                const t = worldMap[r][c];
-                const x = c * TILE;
-                const y = r * TILE;
+            if (keysHeld['ArrowLeft'] || keysHeld['KeyA']) mx = -1;
+            if (keysHeld['ArrowRight'] || keysHeld['KeyD']) mx = 1;
+            if (keysHeld['ArrowUp'] || keysHeld['KeyW']) my = -1;
+            if (keysHeld['ArrowDown'] || keysHeld['KeyS']) my = 1;
 
-                // Base sunny grass
-                wCtx.fillStyle = (r + c) % 2 === 0 ? '#67c24a' : '#5cb640';
-                wCtx.fillRect(x, y, TILE, TILE);
+            if (mx !== 0 || my !== 0) {
+                const len = Math.hypot(mx, my);
+                const nx = player.x + (mx / len) * player.speed;
+                const ny = player.y + (my / len) * player.speed;
 
-                if (t === 1 || t === 4 || t === 5 || t === 6) {
-                    // Cobblestone Path
-                    wCtx.fillStyle = '#e6d5b8';
-                    wCtx.fillRect(x + 2, y + 2, TILE - 4, TILE - 4);
-                    wCtx.strokeStyle = '#bfa67a';
-                    wCtx.strokeRect(x + 2, y + 2, TILE - 4, TILE - 4);
-                } else if (t === 2) {
-                    // Pixel Anime Tree
-                    wCtx.fillStyle = '#6d4c3d';
-                    wCtx.fillRect(x + 15, y + 22, 10, 14);
-                    wCtx.fillStyle = '#2d6a4f';
-                    wCtx.beginPath();
-                    wCtx.arc(x + 20, y + 16, 15, 0, Math.PI * 2);
-                    wCtx.fill();
-                    wCtx.fillStyle = '#40916c';
-                    wCtx.beginPath();
-                    wCtx.arc(x + 17, y + 13, 10, 0, Math.PI * 2);
-                    wCtx.fill();
-                } else if (t === 3) {
-                    // Sparkling Pond Water
-                    wCtx.fillStyle = '#38bdf8';
-                    wCtx.fillRect(x, y, TILE, TILE);
-                    wCtx.fillStyle = '#bae6fd';
-                    wCtx.fillRect(x + 8, y + 10, 12, 3);
+                if (nx > 40 && nx < WORLD_W - 40 && ny > 40 && ny < WORLD_H - 40 && !checkBuildingCollision(nx, ny)) {
+                    player.x = nx;
+                    player.y = ny;
+                    player.walkCycle++;
+                }
+
+                // Check smooth door triggers
+                for (let b of buildings) {
+                    if (Math.hypot(player.x - b.doorX, player.y - (b.doorY + 18)) < 26) {
+                        player.y += 42;
+                        dpadDir = { x: 0, y: 0 };
+                        Object.keys(keysHeld).forEach(k => keysHeld[k] = false);
+                        showToast('נכנסת אל: ' + b.label);
+                        goToScreen(b.id);
+                        break;
+                    }
                 }
             }
+
+            // Camera centers smoothly on Barbar
+            const camX = Math.max(0, Math.min(WORLD_W - wCanvas.width, player.x - wCanvas.width / 2));
+            const camY = Math.max(0, Math.min(WORLD_H - wCanvas.height, player.y - wCanvas.height / 2));
+
+            wCtx.clearRect(0, 0, wCanvas.width, wCanvas.height);
+
+            // Lush Continuous Grass Field
+            wCtx.fillStyle = '#68c149';
+            wCtx.fillRect(0, 0, wCanvas.width, wCanvas.height);
+
+            // Soft Decorative Grass Tufts
+            wCtx.fillStyle = '#53a638';
+            for (let gx = 60; gx < WORLD_W; gx += 140) {
+                for (let gy = 60; gy < WORLD_H; gy += 140) {
+                    wCtx.beginPath();
+                    wCtx.arc(gx - camX, gy - camY, 18, 0, Math.PI * 2);
+                    wCtx.fill();
+                }
+            }
+
+            // Sparkling River on the Left Side
+            wCtx.fillStyle = '#38bdf8';
+            wCtx.beginPath();
+            wCtx.roundRect(240 - camX, 520 - camY, 240, 170, 40);
+            wCtx.fill();
+            wCtx.strokeStyle = '#0284c7';
+            wCtx.lineWidth = 4;
+            wCtx.stroke();
+
+            // Smooth Winding Village Dirt/Stone Roads (No Squares!)
+            wCtx.strokeStyle = '#e8d5b5';
+            wCtx.lineCap = 'round';
+            wCtx.lineJoin = 'round';
+            wCtx.lineWidth = 54;
+            wCtx.beginPath();
+            wCtx.moveTo(405 - camX, 390 - camY);
+            wCtx.lineTo(405 - camX, 470 - camY);
+            wCtx.lineTo(1010 - camX, 470 - camY);
+            wCtx.lineTo(1010 - camX, 390 - camY);
+            wCtx.moveTo(700 - camX, 470 - camY);
+            wCtx.lineTo(700 - camX, 900 - camY);
+            wCtx.lineTo(1005 - camX, 900 - camY);
+            wCtx.lineTo(1005 - camX, 870 - camY);
+            wCtx.stroke();
+
+            // Inner Road Highlight
+            wCtx.strokeStyle = '#f5ead6';
+            wCtx.lineWidth = 42;
+            wCtx.stroke();
+
+            // Draw Buildings
+            buildings.forEach(b => drawSmoothBuilding(b, camX, camY));
+
+            // Draw Scenic Trees
+            worldTrees.forEach(t => {
+                const tx = t.x - camX;
+                const ty = t.y - camY;
+                wCtx.fillStyle = '#6d4c3d';
+                wCtx.fillRect(tx - 7, ty + 8, 14, 22);
+                wCtx.fillStyle = '#2d6a4f';
+                wCtx.beginPath();
+                wCtx.arc(tx, ty, 26, 0, Math.PI * 2);
+                wCtx.fill();
+                wCtx.strokeStyle = '#1e1b18';
+                wCtx.lineWidth = 2.5;
+                wCtx.stroke();
+                wCtx.fillStyle = '#40916c';
+                wCtx.beginPath();
+                wCtx.arc(tx - 6, ty - 6, 15, 0, Math.PI * 2);
+                wCtx.fill();
+            });
+
+            // Draw Barbar
+            drawSmoothBarbar(player.x - camX, player.y - camY);
         }
-
-        // Draw Buildings over doors
-        drawPixelBuilding(2 * TILE, 1 * TILE, '#2589bd', '#fffdf5', 'תרופות', '🏥');
-        drawPixelBuilding(8 * TILE, 1 * TILE, '#e63946', '#fde68a', 'זירת קרב', '⚔️');
-        drawPixelBuilding(8 * TILE, 5 * TILE, '#9333ea', '#f3e8ff', 'עיצוב ברבר', '🪞');
-
-        // Draw Player Barbar
-        drawPixelBarbarSprite(playerPos.x * TILE, playerPos.y * TILE);
+        requestAnimationFrame(updateAndDrawWorld);
     }
 
-    // --- 3. BATTLE VS DISEASE ---
+    // --- 3. BATTLE VS VARIED GERMS & VIRUSES (WITH KEYBOARD SUPPORT) ---
     const bCanvas = document.getElementById('battleCanvas');
     const bCtx = bCanvas.getContext('2d');
     let inBattle = false;
-    let fighterX = 200;
-    let boss = { x: 200, dir: 2.3, hp: 100, maxHp: 100 };
+    let fighterX = 220;
+    const battleKeys = { left: false, right: false };
+
+    let monsters = [];
+    let waveHp = 100;
+    let waveMaxHp = 100;
     let shots = [];
     let germBalls = [];
+    let particles = [];
     let tick = 0;
 
     function setupBossUI() {
-        boss.maxHp = 100 + (state.stage - 1) * 40;
-        boss.hp = boss.maxHp;
-        document.getElementById('bossTitle').textContent = `👹 מפלצת המחלה (שלב ${state.stage})`;
-        document.getElementById('bossHpText').textContent = `${boss.hp}/${boss.maxHp}`;
-        document.getElementById('bossHpFill').style.width = '100%';
+        waveMaxHp = 100 + (state.stage - 1) * 40;
+        waveHp = waveMaxHp;
+        document.getElementById('bossTitle').textContent = `נחיל המחלה (שלב ${state.stage})`;
+        updateWaveHpBar();
     }
 
-    function moveFighter(dx) {
-        if (!inBattle) return;
-        fighterX = Math.max(30, Math.min(370, fighterX + dx));
+    function updateWaveHpBar() {
+        const pct = Math.max(0, (waveHp / waveMaxHp) * 100);
+        document.getElementById('bossHpFill').style.width = pct + '%';
+        document.getElementById('bossHpText').textContent = `${Math.max(0, Math.round(waveHp))}/${waveMaxHp}`;
+    }
+
+    function spawnDiseaseWave() {
+        monsters = [];
+        const types = ['spiky_virus', 'bacteria_rod', 'toxic_amoeba', 'boss_corona'];
+        const count = Math.min(7, 4 + Math.floor(state.stage / 2));
+        for (let i = 0; i < count; i++) {
+            const type = types[(i + state.stage) % types.length];
+            monsters.push({
+                x: 65 + (i * (310 / Math.max(1, count - 1))),
+                y: 55 + (i % 2) * 38,
+                vx: (i % 2 === 0 ? 1.5 : -1.5) * (1 + state.stage * 0.08),
+                type,
+                hp: type === 'boss_corona' ? 35 : 20,
+                pulse: i * 1.2
+            });
+        }
     }
 
     function useUltimate() {
         if (!inBattle || state.power < 1) return;
         state.power--;
         saveState();
-        const dmg = Math.round(boss.maxHp * 0.5);
-        boss.hp -= dmg;
-        document.getElementById('bossHpFill').style.width = Math.max(0, (boss.hp / boss.maxHp) * 100) + '%';
-        document.getElementById('bossHpText').textContent = `${Math.max(0, boss.hp)}/${boss.maxHp}`;
-        showToast(`🔥 פגיעת-על! הורדת ${dmg} נזק למחלה!`);
+        const dmg = Math.round(waveMaxHp * 0.55);
+        waveHp -= dmg;
+        monsters.forEach(m => {
+            m.hp -= 25;
+            createExplosion(m.x, m.y, '#ffcf33', 12);
+        });
+        monsters = monsters.filter(m => m.hp > 0);
+        if (monsters.length === 0 && waveHp > 0) spawnDiseaseWave();
+        updateWaveHpBar();
+        showToast(`מתקפת-על רפואית! הורדת ${dmg} נזק למחלה`);
     }
 
     function startBattle() {
         inBattle = true;
-        fighterX = 200;
+        fighterX = 220;
         shots = [];
         germBalls = [];
+        particles = [];
         setupBossUI();
+        spawnDiseaseWave();
         document.getElementById('startBattleBtn').style.display = 'none';
         document.getElementById('battleBtns').style.display = 'grid';
         requestAnimationFrame(battleLoop);
     }
 
+    function createExplosion(x, y, color, count = 8) {
+        for (let i = 0; i < count; i++) {
+            particles.push({
+                x, y,
+                vx: (Math.random() - 0.5) * 7,
+                vy: (Math.random() - 0.5) * 7,
+                life: 18,
+                color
+            });
+        }
+    }
+
+    function drawMonsterShape(m) {
+        m.pulse += 0.08;
+        bCtx.save();
+        bCtx.translate(m.x, m.y);
+        bCtx.strokeStyle = '#1e1b18';
+        bCtx.lineWidth = 2.5;
+
+        if (m.type === 'spiky_virus') {
+            // Spiky Purple Virus
+            bCtx.fillStyle = '#9333ea';
+            bCtx.beginPath();
+            for (let i = 0; i < 12; i++) {
+                const a = (i / 12) * Math.PI * 2;
+                const r = i % 2 === 0 ? 22 : 14;
+                const px = Math.cos(a) * r;
+                const py = Math.sin(a) * r;
+                if (i === 0) bCtx.moveTo(px, py);
+                else bCtx.lineTo(px, py);
+            }
+            bCtx.closePath();
+            bCtx.fill();
+            bCtx.stroke();
+        } else if (m.type === 'bacteria_rod') {
+            // Green Capsule Bacterium with Flagella
+            bCtx.rotate(Math.sin(m.pulse * 0.5) * 0.25);
+            bCtx.fillStyle = '#10b981';
+            bCtx.beginPath();
+            bCtx.roundRect(-22, -11, 44, 22, 11);
+            bCtx.fill();
+            bCtx.stroke();
+        } else if (m.type === 'toxic_amoeba') {
+            // Wobbly Orange Amoeba Blob
+            bCtx.fillStyle = '#f97316';
+            bCtx.beginPath();
+            for (let i = 0; i <= 16; i++) {
+                const a = (i / 16) * Math.PI * 2;
+                const r = 18 + Math.sin(a * 3 + m.pulse) * 4;
+                const px = Math.cos(a) * r;
+                const py = Math.sin(a) * r;
+                if (i === 0) bCtx.moveTo(px, py);
+                else bCtx.lineTo(px, py);
+            }
+            bCtx.closePath();
+            bCtx.fill();
+            bCtx.stroke();
+        } else {
+            // Red Crowned Boss Pathogen
+            bCtx.fillStyle = '#e63946';
+            bCtx.beginPath();
+            bCtx.arc(0, 0, 24, 0, Math.PI * 2);
+            bCtx.fill();
+            bCtx.stroke();
+            for (let i = 0; i < 8; i++) {
+                const a = (i / 8) * Math.PI * 2;
+                bCtx.beginPath();
+                bCtx.moveTo(Math.cos(a) * 24, Math.sin(a) * 24);
+                bCtx.lineTo(Math.cos(a) * 31, Math.sin(a) * 31);
+                bCtx.stroke();
+            }
+        }
+
+        // Angry Eyes on all Germs
+        bCtx.fillStyle = '#fde047';
+        bCtx.beginPath();
+        bCtx.arc(-6, -3, 3.5, 0, Math.PI * 2);
+        bCtx.arc(6, -3, 3.5, 0, Math.PI * 2);
+        bCtx.fill();
+        bCtx.fillStyle = '#1e1b18';
+        bCtx.fillRect(-7, -4, 2, 3);
+        bCtx.fillRect(5, -4, 2, 3);
+        bCtx.restore();
+    }
+
     function drawIdleArena() {
-        bCtx.clearRect(0, 0, 400, 300);
+        bCtx.clearRect(0, 0, 440, 320);
         bCtx.fillStyle = '#1e1b18';
         bCtx.font = '900 18px Rubik';
         bCtx.textAlign = 'center';
-        bCtx.fillText('לחץ למטה כדי להילחם במחלה!', 200, 150);
+        bCtx.fillText('שלוט בברבר עם החצים במקלדת וחסל את הווירוסים', 220, 160);
     }
 
     function battleLoop() {
         if (!inBattle) return;
         tick++;
-        bCtx.clearRect(0, 0, 400, 300);
+        bCtx.clearRect(0, 0, 440, 320);
 
-        // Move Boss
-        boss.x += boss.dir;
-        if (boss.x > 350 || boss.x < 50) boss.dir *= -1;
+        // Keyboard + Touch Movement
+        if (keysHeld['ArrowLeft'] || keysHeld['KeyA'] || battleKeys.left) fighterX -= 5;
+        if (keysHeld['ArrowRight'] || keysHeld['KeyD'] || battleKeys.right) fighterX += 5;
+        fighterX = Math.max(28, Math.min(412, fighterX));
 
-        // Draw Germ Boss
-        bCtx.fillStyle = '#9333ea';
-        bCtx.beginPath();
-        bCtx.arc(boss.x, 60, 28, 0, Math.PI * 2);
-        bCtx.fill();
-        bCtx.strokeStyle = '#1e1b18';
-        bCtx.lineWidth = 3;
-        bCtx.stroke();
-        bCtx.fillStyle = '#fde047';
-        bCtx.fillRect(boss.x - 12, 52, 8, 8);
-        bCtx.fillRect(boss.x + 4, 52, 8, 8);
+        // Update & Draw Varied Monsters
+        monsters.forEach(m => {
+            m.x += m.vx;
+            if (m.x > 405 || m.x < 35) m.vx *= -1;
+            drawMonsterShape(m);
+        });
 
         // Auto-shoot Medicine Orbs
-        if (tick % 18 === 0) shots.push({ x: fighterX, y: 245 });
-        if (tick % 45 === 0) germBalls.push({ x: boss.x, y: 85, vy: 3.5 });
+        if (tick % 16 === 0) shots.push({ x: fighterX, y: 260 });
 
-        // Draw Barbar in Battle (with custom colors)
-        bCtx.fillStyle = state.barbar.shirt;
-        bCtx.fillRect(fighterX - 15, 255, 30, 25);
-        bCtx.strokeRect(fighterX - 15, 255, 30, 25);
-        bCtx.fillStyle = '#ffdbac';
+        // Random Monster Fires Toxin
+        const fireInterval = Math.max(26, 52 - state.stage * 3);
+        if (tick % fireInterval === 0 && monsters.length > 0) {
+            const shooter = monsters[Math.floor(Math.random() * monsters.length)];
+            germBalls.push({ x: shooter.x, y: shooter.y + 18, vy: 3.3 + state.stage * 0.2 });
+        }
+
+        // Draw Barbar in Battle (with custom colors & hat)
+        const { hair, shirt, hat } = state.barbar;
+        bCtx.strokeStyle = '#1e1b18';
+        bCtx.lineWidth = 2.5;
+        bCtx.fillStyle = shirt;
         bCtx.beginPath();
-        bCtx.arc(fighterX, 242, 13, 0, Math.PI * 2);
+        bCtx.roundRect(fighterX - 16, 272, 32, 26, 8);
         bCtx.fill();
         bCtx.stroke();
-        bCtx.fillStyle = state.barbar.hair;
-        bCtx.beginPath();
-        bCtx.arc(fighterX, 232, 13, Math.PI, 0);
-        bCtx.fill();
 
-        // Shots
+        bCtx.fillStyle = '#ffdbac';
+        bCtx.beginPath();
+        bCtx.arc(fighterX, 258, 14, 0, Math.PI * 2);
+        bCtx.fill();
+        bCtx.stroke();
+
+        bCtx.fillStyle = hair;
+        [[-11, 251], [-4, 244], [4, 244], [11, 251]].forEach(([ox, oy]) => {
+            bCtx.beginPath();
+            bCtx.arc(fighterX + ox, oy, 6, 0, Math.PI * 2);
+            bCtx.fill();
+            bCtx.stroke();
+        });
+
+        if (hat === 'headband') {
+            bCtx.fillStyle = '#e63946';
+            bCtx.fillRect(fighterX - 13, 251, 26, 4);
+        } else if (hat === 'straw') {
+            bCtx.fillStyle = '#facc15';
+            bCtx.beginPath();
+            bCtx.ellipse(fighterX, 246, 20, 5, 0, 0, Math.PI * 2);
+            bCtx.fill();
+            bCtx.stroke();
+        }
+
+        // Shots Hit Monsters
         for (let i = shots.length - 1; i >= 0; i--) {
             let s = shots[i];
-            s.y -= 7;
+            s.y -= 7.5;
             bCtx.fillStyle = '#ffcf33';
             bCtx.beginPath();
             bCtx.arc(s.x, s.y, 6, 0, Math.PI * 2);
             bCtx.fill();
             bCtx.stroke();
 
-            if (Math.hypot(s.x - boss.x, s.y - 60) < 30) {
-                boss.hp -= 10;
-                document.getElementById('bossHpFill').style.width = Math.max(0, (boss.hp / boss.maxHp) * 100) + '%';
-                document.getElementById('bossHpText').textContent = `${Math.max(0, boss.hp)}/${boss.maxHp}`;
-                shots.splice(i, 1);
-            } else if (s.y < 0) shots.splice(i, 1);
+            let hit = false;
+            for (let j = monsters.length - 1; j >= 0; j--) {
+                let m = monsters[j];
+                if (Math.hypot(s.x - m.x, s.y - m.y) < 24) {
+                    m.hp -= 10;
+                    waveHp -= 10;
+                    updateWaveHpBar();
+                    createExplosion(s.x, s.y, '#2589bd', 6);
+                    if (m.hp <= 0) {
+                        createExplosion(m.x, m.y, '#ff6b2b', 14);
+                        monsters.splice(j, 1);
+                    }
+                    hit = true;
+                    break;
+                }
+            }
+            if (hit || s.y < 0) shots.splice(i, 1);
         }
 
+        if (monsters.length === 0 && waveHp > 0) {
+            spawnDiseaseWave();
+        }
+
+        // Germ Attacks
         for (let i = germBalls.length - 1; i >= 0; i--) {
             let g = germBalls[i];
             g.y += g.vy;
@@ -1338,20 +1599,31 @@
             bCtx.arc(g.x, g.y, 7, 0, Math.PI * 2);
             bCtx.fill();
 
-            if (Math.hypot(g.x - fighterX, g.y - 255) < 20) {
+            if (Math.hypot(g.x - fighterX, g.y - 270) < 20) {
                 inBattle = false;
-                alert('המחלה פגעה בברבר! נסה שוב או קח תרופות לכוח!');
+                alert('המחלה פגעה בברבר! נסה שוב או קח תרופות לחיזוק');
                 document.getElementById('battleBtns').style.display = 'none';
                 document.getElementById('startBattleBtn').style.display = 'block';
                 return;
-            } else if (g.y > 300) germBalls.splice(i, 1);
+            } else if (g.y > 320) germBalls.splice(i, 1);
         }
 
-        if (boss.hp <= 0) {
+        // Explosions
+        for (let i = particles.length - 1; i >= 0; i--) {
+            let p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.life--;
+            bCtx.fillStyle = p.color;
+            bCtx.fillRect(p.x, p.y, 4, 4);
+            if (p.life <= 0) particles.splice(i, 1);
+        }
+
+        if (waveHp <= 0) {
             inBattle = false;
             state.stage++;
             saveState();
-            alert(`🏆 כל הכבוד! ברבר הביס את המחלה ועלה לשלב ${state.stage}!`);
+            alert(`כל הכבוד! ברבר חיסל את המחלה ועלה לשלב ${state.stage}`);
             document.getElementById('battleBtns').style.display = 'none';
             document.getElementById('startBattleBtn').style.display = 'block';
             setupBossUI();
@@ -1363,7 +1635,7 @@
 
     loadState();
     updateUI();
-    drawWorld();
+    requestAnimationFrame(updateAndDrawWorld);
 </script>
 </body>
 </html>
