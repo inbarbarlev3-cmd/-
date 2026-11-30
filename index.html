@@ -850,13 +850,13 @@
                     </svg>
                 </div>
                 <div>
-                    <div style="font-weight:900; font-size:1rem;">ד"ר קאי (יועץ AI אישי)</div>
+                    <div style="font-weight:900; font-size:1rem;">ד"ר קאי (יועץ AI אישי - V6)</div>
                     <div style="font-size:0.78rem; color:var(--text-muted);">מחובר לבינה מלאכותית ומכיר את התרופות והשעות שלך</div>
                 </div>
             </div>
 
             <div class="chat-history" id="docChatHistory">
-                <div class="chat-msg doc">היי! אני ד"ר קאי. אפשר לדבר איתי על כל דבר — על התרופות של היום, על הכוח של ברבר, או סתם לפטפט. מה נשמע?</div>
+                <div class="chat-msg doc">היי! אני ד"ר קאי. אפשר לדבר איתי על התרופות של היום, על הכוח של ברבר, או לשאול אותי מה נשמע. במה נעזור?</div>
             </div>
 
             <div class="quick-prompts">
@@ -995,7 +995,7 @@
     };
 
     function loadState() {
-        const saved = localStorage.getItem('barbarPixelWorldV5');
+        const saved = localStorage.getItem('barbarPixelWorldV6');
         if (saved) {
             state = JSON.parse(saved);
             if (!state.barbar) state.barbar = { hair: '#5c2e16', shirt: '#ff6b2b', hat: 'headband' };
@@ -1017,7 +1017,7 @@
     }
 
     function saveState() {
-        localStorage.setItem('barbarPixelWorldV5', JSON.stringify(state));
+        localStorage.setItem('barbarPixelWorldV6', JSON.stringify(state));
         updateUI();
     }
 
@@ -1318,9 +1318,9 @@
         closeModal();
     }
 
-    // --- UPGRADED AI DOCTOR CHATBOT (REAL LLM + VARIED SMART FALLBACK) ---
+    // --- UPGRADED AI DOCTOR CHATBOT (V6) ---
     let chatMemory = [];
-    let lastFallbackIndex = -1;
+    let replyCounter = 0;
 
     function appendChatMsg(text, sender, isTemp = false) {
         const box = document.getElementById('docChatHistory');
@@ -1334,9 +1334,23 @@
     }
 
     function getVariedFallbackReply(question) {
+        replyCounter++;
         const q = question.trim().toLowerCase();
         const pending = state.meds.filter(m => !m.taken);
         const lowStock = state.meds.filter(m => m.stock <= 5);
+
+        if (q.includes('איתך') || q.includes('שלומך') || q.includes('נשמע') || q.includes('מה קורה')) {
+            const statusList = [
+                'אצלי הכל מצוין במרפאה! ברבר מתאמן לקרב ויש לו כרגע ' + state.power + ' כוח ריפוי. מה שלומך?',
+                'שמח ששאלת! התיק הרפואי מעודכן להיום, ואני מוכן לעזור עם התרופות או כל שאלה.',
+                'אני במרץ מלא בכפר של ברבר! רוצה שנבדוק יחד מה נשאר לקחת היום?'
+            ];
+            return statusList[replyCounter % statusList.length];
+        }
+
+        if (q.includes('סוף') || q.includes('סום') || q.includes('ביי') || q.includes('להתראות')) {
+            return 'תודה על השיחה! שמור על עצמך ועל השעות של התרופות, ותמיד אפשר לחזור למרפאה כשתצטרך.';
+        }
 
         if (q.includes('תרופות') || q.includes('היום') || q.includes('רשימה') || q.includes('לקחת')) {
             if (state.meds.length === 0) return 'עדיין לא הוזנו תרופות בבית המרקחת. תוכל להוסיף אותן שם ואעקוב אחריהן איתך.';
@@ -1355,29 +1369,16 @@
                 'הצמדת נטילת תרופה להרגל קבוע כמו צחצוח שיניים או ארוחת בוקר עוזרת לזכור בלי מאמץ.',
                 'שינה סדירה ותנועה קלה במהלך היום מחזקות את המערכת החיסונית בדיוק כמו באימונים של ברבר.'
             ];
-            return tips[Math.floor(Math.random() * tips.length)];
+            return tips[replyCounter % tips.length];
         }
 
-        if (q.length <= 3) {
-            const shortReplies = [
-                'אני כאן! כתוב לי שאלה מלאה על התרופות, המלאי או בריאות כללית ואשמח לעזור.',
-                'נראה שנשלחה הודעה קצרה מדי — על מה תרצה שנדבר היום? התרופות, השעות או הקרב של ברבר?',
-                'מקשיב לך! אפשר לשאול אותי מה נשאר לקחת היום או לבקש טיפ לבריאות.'
-            ];
-            return shortReplies[Math.floor(Math.random() * shortReplies.length)];
-        }
-
-        const variedGeneral = [
-            'שאלה מעניינת! מבחינה רפואית, עקביות היא המפתח. אם יש תרופה שלא בטוחים לגביה, כדאי לבדוק את ההנחיות שרשמת בבית המרקחת או לשאול רופא.',
-            'אני תמיד ממליץ לעקוב אחרי השעות שהגדרת ביומן ולהקפיד על שתייה מספקת לאורך היום. רוצה שנבדוק יחד מה נשאר להיום?',
-            'כל צעד קטן של התמדה מחזק גם את הגוף וגם את ברבר בזירה! ספר לי אם יש משהו ספציפי בתרופות שתרצה לבדוק.',
-            'כרופא של הכפר, אני כאן כדי לעשות סדר בלוח הזמנים הרפואי. תוכל לשאול אותי על מלאי הכדורים, שעות הנטילה או הרגלים בריאים.'
+        const rotatingPool = [
+            'כתבת "' + question + '" — אני כאן לעזור! תוכל לשאול אותי מה התרופות של היום, לבדוק מלאי או לבקש טיפ בריאות.',
+            'נחמד לשוחח! לברבר יש כרגע ' + state.power + ' כוח ריפוי ושלב ' + state.stage + ' בזירה. על מה תרצה שנדבר?',
+            'אני עוקב אחרי התרופות שלך בבית המרקחת. ספר לי אם תרצה לבדוק אילו תרופות נשארו להיום או לשנות סדר.',
+            'תזכורת ידידותית מד"ר קאי: הקפדה על שעות קבועות ושתייה מספקת עוזרות לשמור על שגרה בריאה.'
         ];
-
-        let idx = Math.floor(Math.random() * variedGeneral.length);
-        if (idx === lastFallbackIndex) idx = (idx + 1) % variedGeneral.length;
-        lastFallbackIndex = idx;
-        return variedGeneral[idx];
+        return rotatingPool[replyCounter % rotatingPool.length];
     }
 
     async function askDoctorAI(userText) {
@@ -1388,24 +1389,28 @@
             ? state.meds.map(m => `${m.name} בשעה ${m.time} (${m.taken ? 'נלקח' : 'טרם נלקח'}, מלאי: ${m.stock})`).join('; ')
             : 'אין תרופות רשומות כרגע';
 
-        const systemPrompt = `אתה ד"ר קאי, רופא אנימה חכם, ידידותי ותומך בכפר של ברבר. ענה תמיד בעברית טבעית, מגוונת וקצרה (2-3 משפטים). אל תחזור על עצמך. הנתונים הרפואיים להיום: ${medsSummary}. כוח הריפוי של ברבר: ${state.power}. אם שואלים שאלה רפואית רצינית, הזכר בעדינות להתייעץ עם רופא מטפל.`;
+        const systemPrompt = `אתה ד"ר קאי, רופא אנימה חכם, ידידותי ותומך בכפר של ברבר. ענה תמיד בעברית טבעית, מגוונת וקצרה (1-3 משפטים). אל תחזור על עצמך. הנתונים הרפואיים להיום: ${medsSummary}. כוח הריפוי של ברבר: ${state.power}. אם שואלים שאלה רפואית רצינית, הזכר בעדינות להתייעץ עם רופא מטפל.`;
 
         chatMemory.push({ role: 'user', content: userText });
         if (chatMemory.length > 6) chatMemory = chatMemory.slice(-6);
 
         try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 3500);
             const response = await fetch('https://text.pollinations.ai/', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
+                signal: controller.signal,
                 body: JSON.stringify({
                     messages: [
                         { role: 'system', content: systemPrompt },
                         ...chatMemory
                     ],
                     model: 'openai',
-                    seed: Math.floor(Math.random() * 100000)
+                    seed: Date.now() + replyCounter
                 })
             });
+            clearTimeout(timer);
 
             if (!response.ok) throw new Error('Network error');
             const replyText = (await response.text()).trim();
