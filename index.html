@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MedGuard - ניהול תרופות ומחסל החיידקים</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 80px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary), #3b82f6);
+            color: white;
+            padding: 16px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-title h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .header-title p {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .energy-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(4px);
+        }
+
+        .tabs {
+            display: flex;
+            background: white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            margin-bottom: 16px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            background: none;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-light);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        /* Medications View */
+        .time-section {
+            margin-bottom: 20px;
+        }
+
+        .time-header {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .med-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 10px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.1s, opacity 0.2s;
+            border-right: 4px solid var(--primary);
+        }
+
+        .med-card.taken {
+            opacity: 0.65;
+            border-right-color: var(--success);
+            background: #f8fafc;
+        }
+
+        .med-card.taken .med-name {
+            text-decoration: line-through;
+        }
+
+        .med-info {
+            flex: 1;
+        }
+
+        .med-name {
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 2px;
+        }
+
+        .med-details {
+            font-size: 0.85rem;
+            color: var(--text-light);
+        }
+
+        .stock-badge {
+            display: inline-block;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: #e2e8f0;
+            color: var(--text);
+            margin-top: 6px;
+        }
+
+        .stock-badge.low {
+            background: #fee2e2;
+            color: var(--danger);
+            font-weight: 700;
+        }
+
+        .med-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .check-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 2px solid #cbd5e1;
+            background: white;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .med-card.taken .check-btn {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 6px;
+            font-size: 1rem;
+        }
+
+        .delete-btn:hover {
+            color: var(--danger);
+        }
+
+        /* Add Button & Modal */
+        .fab-add {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 14px 22px;
+            font-size: 1rem;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 90;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 16px;
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-secondary { background: #e2e8f0; color: var(--text); }
+
+        /* Game View */
+        .game-panel {
+            background: #0f172a;
+            border-radius: 16px;
+            padding: 16px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 14px;
+            border-radius: 10px;
+        }
+
+        canvas {
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            border-radius: 10px;
+            width: 100%;
+            max-width: 400px;
+            height: 420px;
+            display: block;
+            margin: 0 auto;
+            touch-action: none;
+            border: 2px solid #334155;
+        }
+
+        .upgrades-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .upgrade-btn {
+            background: #1e293b;
+            border: 1px solid #334155;
+            color: white;
+            padding: 10px 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .upgrade-btn:hover:not(:disabled) {
+            background: #334155;
+            border-color: var(--primary);
+        }
+
+        .upgrade-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .toast {
+            position: fixed;
+            top: 75px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            z-index: 300;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-title">
+        <h1>💊 MedGuard</h1>
+        <p id="currentDate"></p>
+    </div>
+    <div class="energy-badge" title="אנרגיה שנצברה מנטילת תרופות">
+        ⚡ <span id="energyDisplay">100</span>
+    </div>
+</header>
+
+<div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('meds')">התרופות שלי</button>
+    <button class="tab-btn" onclick="switchTab('game')">🦠 מחסל החיידקים</button>
+</div>
+
+<div class="container">
+    <!-- Medications View -->
+    <div id="medsView" class="view active">
+        <div id="medsContainer"></div>
+        <button class="fab-add" onclick="openModal()">+ הוסף תרופה</button>
+    </div>
+
+    <!-- Game View -->
+    <div id="gameView" class="view">
+        <div class="game-panel">
+            <div class="game-stats">
+                <span>ניקוד: <strong id="scoreDisplay">0</strong></span>
+                <span>גל: <strong id="waveDisplay">1</strong></span>
+                <span>בריאות: <strong id="hpDisplay">100%</strong></span>
+            </div>
+            
+            <canvas id="gameCanvas" width="360" height="420"></canvas>
+            
+            <div style="margin-top: 10px;">
+                <button id="startGameBtn" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 1rem;" onclick="startGame()">
+                    ▶ התחל קרב בחיידקים
+                </button>
+            </div>
+
+            <div class="upgrades-bar">
+                <button class="upgrade-btn" id="upgPowerBtn" onclick="buyUpgrade('power')">
+                    🔫 שדרוג ירייה (רמה <span id="powerLvl">1</span>)<br>
+                    <small>עלות: <span id="powerCost">50</span> ⚡</small>
+                </button>
+                <button class="upgrade-btn" id="upgSpeedBtn" onclick="buyUpgrade('speed')">
+                    🔥 קצב אש (רמה <span id="speedLvl">1</span>)<br>
+                    <small>עלות: <span id="speedCost">50</span> ⚡</small>
+                </button>
+            </div>
+            <p style="font-size: 0.75rem; color: #94a3b8; margin-top: 10px;">
+                טיפ: כל נטילת תרופה מזכה ב-50 ⚡ לשדרוג הנשק! הזז עם האצבע או העכבר.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Add Medication Modal -->
+<div id="addModal" class="modal">
+    <div class="modal-content">
+        <h2>הוספת תרופה חדשה</h2>
+        <div class="form-group">
+            <label>שם התרופה</label>
+            <input type="text" id="medName" placeholder="לדוגמה: ויטמין D, אספירין...">
+        </div>
+        <div class="form-group">
+            <label>זמן נטילה</label>
+            <select id="medTime">
+                <option value="morning">☀️ בוקר</option>
+                <option value="noon">🌤️ צהריים</option>
+                <option value="evening">🌆 ערב</option>
+                <option value="night">🌙 לילה</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>מינון והוראות (אופציונלי)</label>
+            <input type="text" id="medNotes" placeholder="לדוגמה: כדור 1 אחרי האוכל">
+        </div>
+        <div class="form-group">
+            <label>כמות כדורים בחפיסה (למעקב מלאי)</label>
+            <input type="number" id="medStock" value="30" min="1">
+        </div>
+        <div class="modal-buttons">
+            <button class="btn btn-secondary" onclick="closeModal()">ביטול</button>
+            <button class="btn btn-primary" onclick="saveMed()">שמור תרופה</button>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+    // --- State Management ---
+    let state = {
+        meds: [],
+        energy: 100,
+        lastDate: new Date().toDateString(),
+        upgrades: {
+            power: 1,
+            speed: 1
+        }
+    };
+
+    const timeLabels = {
+        morning: '☀️ בוקר',
+        noon: '🌤️ צהריים',
+        evening: '🌆 ערב',
+        night: '🌙 לילה'
+    };
+
+    // Load data from localStorage
+    function loadState() {
+        const saved = localStorage.getItem('medGuardData');
+        if (saved) {
+            state = JSON.parse(saved);
+        } else {
+            // Default sample medications for first-time experience
+            state.meds = [
+                { id: 1, name: 'ויטמין C', time: 'morning', notes: 'כדור 1 עם ארוחת בוקר', stock: 25, taken: false },
+                { id: 2, name: 'אומגה 3', time: 'evening', notes: 'קפסולה 1 אחרי אוכל', stock: 12, taken: false }
+            ];
+            saveState();
+        }
+
+        // Daily Reset Check
+        const today = new Date().toDateString();
+        if (state.lastDate !== today) {
+            state.meds.forEach(m => m.taken = false);
+            state.lastDate = today;
+            saveState();
+        }
+    }
+
+    function saveState() {
+        localStorage.setItem('medGuardData', JSON.stringify(state));
+        updateUI();
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // --- UI Rendering ---
+    function updateUI() {
+        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('he-IL', {
+            weekday: 'long', day: 'numeric', month: 'long'
+        });
+        document.getElementById('energyDisplay').textContent = state.energy;
+
+        // Render Meds
+        const container = document.getElementById('medsContainer');
+        container.innerHTML = '';
+
+        if (state.meds.length === 0) {
+            container.innerHTML = `<div class="empty-state">אין תרופות ברשימה עדיין.<br>לחץ על "+ הוסף תרופה" כדי להתחיל.</div>`;
+        } else {
+            ['morning', 'noon', 'evening', 'night'].forEach(timeKey => {
+                const group = state.meds.filter(m => m.time === timeKey);
+                if (group.length > 0) {
+                    const section = document.createElement('div');
+                    section.className = 'time-section';
+                    section.innerHTML = `<div class="time-header">${timeLabels[timeKey]}</div>`;
+
+                    group.forEach(med => {
+                        const isLow = med.stock <= 5;
+                        const card = document.createElement('div');
+                        card.className = `med-card ${med.taken ? 'taken' : ''}`;
+                        card.innerHTML = `
+                            <div class="med-info">
+                                <div class="med-name">${med.name}</div>
+                                <div class="med-details">${med.notes || 'ללא הערות מיוחדות'}</div>
+                                <span class="stock-badge ${isLow ? 'low' : ''}">
+                                    ${isLow ? '⚠️ מלאי נמוך: ' : 'במלאי: '}${med.stock} כדורים
+                                </span>
+                            </div>
+                            <div class="med-actions">
+                                <button class="check-btn" onclick="toggleMed(${med.id})" title="סמן כנלקח">✓</button>
+                                <button class="delete-btn" onclick="deleteMed(${med.id})" title="מחק">🗑️</button>
+                            </div>
+                        `;
+                        section.appendChild(card);
+                    });
+                    container.appendChild(section);
+                }
+            });
+        }
+
+        // Update Upgrade Buttons
+        const powerCost = state.upgrades.power * 50;
+        const speedCost = state.upgrades.speed * 50;
+        document.getElementById('powerLvl').textContent = state.upgrades.power;
+        document.getElementById('powerCost').textContent = powerCost;
+        document.getElementById('speedLvl').textContent = state.upgrades.speed;
+        document.getElementById('speedCost').textContent = speedCost;
+
+        document.getElementById('upgPowerBtn').disabled = state.energy < powerCost || state.upgrades.power >= 4;
+        document.getElementById('upgSpeedBtn').disabled = state.energy < speedCost || state.upgrades.speed >= 5;
+    }
+
+    function toggleMed(id) {
+        const med = state.meds.find(m => m.id === id);
+        if (!med) return;
+
+        if (!med.taken) {
+            med.taken = true;
+            if (med.stock > 0) med.stock--;
+            state.energy += 50;
+            showToast('כל הכבוד! +50 ⚡ אנרגיה נוספו למשחק');
+        } else {
+            med.taken = false;
+            med.stock++;
+            state.energy = Math.max(0, state.energy - 50);
+        }
+        saveState();
+    }
+
+    function deleteMed(id) {
+        if (confirm('למחוק תרופה זו מהרשימה?')) {
+            state.meds = state.meds.filter(m => m.id !== id);
+            saveState();
+        }
+    }
+
+    // Modal Functions
+    function openModal() {
+        document.getElementById('addModal').classList.add('open');
+        document.getElementById('medName').focus();
+    }
+
+    function closeModal() {
+        document.getElementById('addModal').classList.remove('open');
+        document.getElementById('medName').value = '';
+        document.getElementById('medNotes').value = '';
+        document.getElementById('medStock').value = '30';
+    }
+
+    function saveMed() {
+        const name = document.getElementById('medName').value.trim();
+        const time = document.getElementById('medTime').value;
+        const notes = document.getElementById('medNotes').value.trim();
+        const stock = parseInt(document.getElementById('medStock').value) || 30;
+
+        if (!name) {
+            alert('נא להזין את שם התרופה');
+            return;
+        }
+
+        state.meds.push({
+            id: Date.now(),
+            name,
+            time,
+            notes,
+            stock,
+            taken: false
+        });
+
+        saveState();
+        closeModal();
+        showToast('התרופה נוספה בהצלחה!');
+    }
+
+    function switchTab(tab) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+
+        if (tab === 'meds') {
+            document.querySelectorAll('.tab-btn')[0].classList.add('active');
+            document.getElementById('medsView').classList.add('active');
+            gameRunning = false;
+        } else {
+            document.querySelectorAll('.tab-btn')[1].classList.add('active');
+            document.getElementById('gameView').classList.add('active');
+            drawIdleScreen();
+        }
+    }
+
+    // --- Mini-Game: Germ Blaster ---
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let gameRunning = false;
+    let score = 0;
+    let wave = 1;
+    let hp = 100;
+    let player = { x: 180, y: 375, width: 34, height: 34 };
+    let bullets = [];
+    let germs = [];
+    let particles = [];
+    let lastShot = 0;
+    let spawnTimer = 0;
+
+    function buyUpgrade(type) {
+        const cost = state.upgrades[type] * 50;
+        if (state.energy >= cost) {
+            state.energy -= cost;
+            state.upgrades[type]++;
+            saveState();
+            showToast('הנשק שודרג בהצלחה!');
+        }
+    }
+
+    // Controls (Mouse & Touch)
+    function movePlayer(clientX) {
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        let x = (clientX - rect.left) * scaleX;
+        player.x = Math.max(20, Math.min(canvas.width - 20, x));
+    }
+
+    canvas.addEventListener('mousemove', e => { if (gameRunning) movePlayer(e.clientX); });
+    canvas.addEventListener('touchmove', e => {
+        if (gameRunning) {
+            e.preventDefault();
+            movePlayer(e.touches[0].clientX);
+        }
+    }, { passive: false });
+
+    function startGame() {
+        score = 0;
+        wave = 1;
+        hp = 100;
+        bullets = [];
+        germs = [];
+        particles = [];
+        player.x = canvas.width / 2;
+        gameRunning = true;
+        document.getElementById('startGameBtn').style.display = 'none';
+        updateGameHUD();
+        requestAnimationFrame(gameLoop);
+    }
+
+    function updateGameHUD() {
+        document.getElementById('scoreDisplay').textContent = score;
+        document.getElementById('waveDisplay').textContent = wave;
+        document.getElementById('hpDisplay').textContent = hp + '%';
+    }
+
+    function shoot() {
+        const lvl = state.upgrades.power;
+        if (lvl === 1) {
+            bullets.push({ x: player.x, y: player.y - 15, vx: 0, vy: -7 });
+        } else if (lvl === 2) {
+            bullets.push({ x: player.x - 8, y: player.y - 15, vx: 0, vy: -7 });
+            bullets.push({ x: player.x + 8, y: player.y - 15, vx: 0, vy: -7 });
+        } else if (lvl === 3) {
+            bullets.push({ x: player.x, y: player.y - 18, vx: 0, vy: -7.5 });
+            bullets.push({ x: player.x - 10, y: player.y - 12, vx: -1, vy: -7 });
+            bullets.push({ x: player.x + 10, y: player.y - 12, vx: 1, vy: -7 });
+        } else {
+            bullets.push({ x: player.x - 6, y: player.y - 18, vx: 0, vy: -8 });
+            bullets.push({ x: player.x + 6, y: player.y - 18, vx: 0, vy: -8 });
+            bullets.push({ x: player.x - 14, y: player.y - 10, vx: -1.5, vy: -7 });
+            bullets.push({ x: player.x + 14, y: player.y - 10, vx: 1.5, vy: -7 });
+        }
+    }
+
+    function spawnGerm() {
+        const types = [
+            { emoji: '🦠', hp: 1 + Math.floor(wave / 2), speed: 1.2 + (wave * 0.15), radius: 16, pts: 10 },
+            { emoji: '👾', hp: 3 + wave, speed: 0.8 + (wave * 0.1), radius: 22, pts: 25 }
+        ];
+        const t = Math.random() > 0.75 ? types[1] : types[0];
+        germs.push({
+            x: Math.random() * (canvas.width - 50) + 25,
+            y: -25,
+            ...t,
+            maxHp: t.hp
+        });
+    }
+
+    function createExplosion(x, y, color) {
+        for (let i = 0; i < 8; i++) {
+            particles.push({
+                x, y,
+                vx: (Math.random() - 0.5) * 6,
+                vy: (Math.random() - 0.5) * 6,
+                life: 20,
+                color
+            });
+        }
+    }
+
+    function drawIdleScreen() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 22px system-ui';
+        ctx.textAlign = 'center';
+        ctx.fillText('🦠 מחסל החיידקים 💊', canvas.width / 2, 180);
+        ctx.font = '14px system-ui';
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillText('לחץ על "התחל קרב" כדי להגן על הגוף!', canvas.width / 2, 215);
+    }
+
+    function gameLoop(timestamp) {
+        if (!gameRunning) return;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Auto Fire
+        const fireRate = Math.max(120, 350 - (state.upgrades.speed * 45));
+        if (timestamp - lastShot > fireRate) {
+            shoot();
+            lastShot = timestamp;
+        }
+
+        // Spawn Germs
+        const spawnRate = Math.max(400, 1300 - (wave * 100));
+        if (timestamp - spawnTimer > spawnRate) {
+            spawnGerm();
+            spawnTimer = timestamp;
+        }
+
+        // Draw Player (Medicine Capsule)
+        ctx.font = '32px system-ui';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('💊', player.x, player.y);
+
+        // Update & Draw Bullets
+        ctx.fillStyle = '#38bdf8';
+        for (let i = bullets.length - 1; i >= 0; i--) {
+            let b = bullets[i];
+            b.x += b.vx;
+            b.y += b.vy;
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, 4, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (b.y < 0) bullets.splice(i, 1);
+        }
+
+        // Update & Draw Germs
+        for (let i = germs.length - 1; i >= 0; i--) {
+            let g = germs[i];
+            g.y += g.speed;
+
+            ctx.font = `${g.radius * 1.8}px system-ui`;
+            ctx.fillText(g.emoji, g.x, g.y);
+
+            // Check Bullet Collision
+            for (let j = bullets.length - 1; j >= 0; j--) {
+                let b = bullets[j];
+                let dist = Math.hypot(g.x - b.x, g.y - b.y);
+                if (dist < g.radius + 4) {
+                    g.hp--;
+                    bullets.splice(j, 1);
+                    createExplosion(b.x, b.y, '#38bdf8');
+
+                    if (g.hp <= 0) {
+                        score += g.pts;
+                        if (score >= wave * 150) wave++;
+                        createExplosion(g.x, g.y, '#10b981');
+                        germs.splice(i, 1);
+                        updateGameHUD();
+                    }
+                    break;
+                }
+            }
+
+            // Check Bottom Reach
+            if (germs[i] && g.y > canvas.height - 15) {
+                hp -= 20;
+                germs.splice(i, 1);
+                updateGameHUD();
+                if (hp <= 0) {
+                    gameRunning = false;
+                    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                    ctx.fillStyle = '#ef4444';
+                    ctx.font = 'bold 26px system-ui';
+                    ctx.fillText('החיידקים חדרו!', canvas.width / 2, 180);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.font = '18px system-ui';
+                    ctx.fillText(`ניקוד סופי: ${score}`, canvas.width / 2, 220);
+                    document.getElementById('startGameBtn').style.display = 'block';
+                    document.getElementById('startGameBtn').textContent = '🔄 שחק שוב';
+                    return;
+                }
+            }
+        }
+
+        // Particles
+        for (let i = particles.length - 1; i >= 0; i--) {
+            let p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.life--;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, 3, 3);
+            if (p.life <= 0) particles.splice(i, 1);
+        }
+
+        requestAnimationFrame(gameLoop);
+    }
+
+    // Init
+    loadState();
+    updateUI();
+</script>
+
+</body>
+</html>
