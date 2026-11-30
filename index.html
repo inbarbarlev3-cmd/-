@@ -3,48 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>יער המרפא - יומן תרופות ומשחק</title>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <title>ברבר - תזכורת תרופות ומשחק אנימה</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-night: #14191f;
-            --bg-wood: #1d242b;
-            --bg-card: #242d36;
-            --lantern-gold: #eab308;
-            --lantern-warm: #f59e0b;
-            --forest-sage: #6ee7b7;
-            --forest-moss: #34d399;
-            --spirit-blue: #93c5fd;
-            --berry-red: #fca5a5;
-            --text-cream: #f3f4f6;
-            --text-muted: #9ca3af;
-            --border-warm: #374151;
+            --bg-dark: #181425;
+            --bg-box: #262b44;
+            --bg-inner: #3a4466;
+            --retro-teal: #2ce8f5;
+            --retro-green: #63c74d;
+            --retro-gold: #fee761;
+            --retro-red: #e43b44;
+            --text-light: #ffffff;
+            --text-dim: #8b9bb4;
+            --border-light: #c0cbdc;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Rubik', system-ui, sans-serif;
+            font-family: 'Rubik', sans-serif;
+            image-rendering: pixelated;
         }
 
         body {
-            background-color: var(--bg-night);
-            background-image: radial-gradient(circle at 50% 0%, #1f2b38 0%, #14191f 70%);
-            color: var(--text-cream);
+            background-color: var(--bg-dark);
+            background-image: 
+                linear-gradient(rgba(38, 43, 68, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(38, 43, 68, 0.3) 1px, transparent 1px);
+            background-size: 16px 16px;
+            color: var(--text-light);
             padding-bottom: 90px;
             min-height: 100vh;
         }
 
-        /* Classic Anime Warm Header */
+        .retro-box {
+            background: var(--bg-box);
+            border: 3px solid var(--border-light);
+            box-shadow: 
+                inset -3px -3px 0px #121521,
+                inset 3px 3px 0px #5a6988,
+                0 4px 0 #0d0b14;
+        }
+
         header {
-            background: rgba(29, 36, 43, 0.92);
-            border-bottom: 2px solid #333e4a;
-            padding: 14px 18px;
+            background: #120f1d;
+            border-bottom: 3px solid var(--border-light);
+            padding: 12px 16px;
             position: sticky;
             top: 0;
             z-index: 100;
-            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
         }
 
         .header-inner {
@@ -55,75 +64,120 @@
             align-items: center;
         }
 
-        .spirit-header {
-            display: flex;
-            align-items: center;
-            gap: 12px;
+        .pixel-title {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.85rem;
+            color: var(--retro-gold);
+            text-shadow: 2px 2px 0 #000;
         }
 
-        .spirit-portrait {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: radial-gradient(circle, #2d3b48 0%, #1a222a 100%);
-            border: 2px solid var(--lantern-gold);
+        .sub-date {
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-top: 4px;
+        }
+
+        .scroll-badge {
+            background: var(--bg-box);
+            border: 2px solid var(--retro-gold);
+            padding: 5px 10px;
+            font-weight: 900;
+            font-size: 0.85rem;
+            color: var(--retro-gold);
+            box-shadow: 2px 2px 0 #000;
+        }
+
+        /* Barbar Anime Companion Box */
+        .barbar-dialogue-box {
+            max-width: 568px;
+            margin: 14px auto 0;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .barbar-dialogue-box:active {
+            transform: translateY(2px);
+        }
+
+        .barbar-portrait {
+            width: 76px;
+            height: 76px;
+            background: #141824;
+            border: 3px solid var(--retro-gold);
+            flex-shrink: 0;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 0 14px rgba(234, 179, 8, 0.25);
+            overflow: hidden;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
         }
 
-        .title-box h1 {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: #fef3c7;
+        .barbar-speech {
+            flex: 1;
         }
 
-        .title-box p {
-            font-size: 0.78rem;
-            color: var(--text-muted);
+        .barbar-name-tag {
+            display: inline-block;
+            background: var(--retro-red);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 900;
+            padding: 2px 8px;
+            border: 1px solid #fff;
+            margin-bottom: 6px;
         }
 
-        .dew-counter {
-            background: rgba(234, 179, 8, 0.14);
-            border: 1px solid rgba(234, 179, 8, 0.45);
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            color: #fde68a;
-            display: flex;
-            align-items: center;
-            gap: 6px;
+        .barbar-text {
+            font-size: 0.92rem;
+            line-height: 1.4;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .next-arrow {
+            position: absolute;
+            bottom: 8px;
+            left: 10px;
+            color: var(--retro-gold);
+            font-size: 0.75rem;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.2; }
         }
 
         /* Tabs */
         .tabs {
             display: flex;
             max-width: 600px;
-            margin: 14px auto 18px;
+            margin: 14px auto 16px;
             padding: 0 16px;
             gap: 10px;
         }
 
         .tab-btn {
             flex: 1;
-            padding: 12px;
-            background: var(--bg-wood);
-            border: 1px solid var(--border-warm);
-            border-radius: 14px;
-            color: var(--text-muted);
-            font-weight: 700;
+            padding: 12px 8px;
+            background: var(--bg-box);
+            border: 3px solid #5a6988;
+            color: var(--text-dim);
+            font-weight: 800;
             font-size: 0.95rem;
             cursor: pointer;
-            transition: all 0.2s;
+            box-shadow: 0 3px 0 #0d0b14;
         }
 
         .tab-btn.active {
-            background: var(--bg-card);
-            border-color: var(--lantern-gold);
-            color: #fef3c7;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            background: var(--bg-inner);
+            border-color: var(--retro-gold);
+            color: var(--retro-gold);
+            transform: translateY(-2px);
         }
 
         .container {
@@ -133,56 +187,49 @@
         }
 
         .view { display: none; }
-        .view.active { display: block; animation: fadeIn 0.3s ease; }
+        .view.active { display: block; }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(5px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Column Bar Chart */
-        .chart-card {
-            background: var(--bg-wood);
-            border: 1px solid var(--border-warm);
-            border-radius: 18px;
-            padding: 18px;
-            margin-bottom: 20px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        /* Retro Column Bar Chart */
+        .chart-panel {
+            padding: 16px;
+            margin-bottom: 18px;
         }
 
         .chart-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
+            border-bottom: 2px dashed #5a6988;
+            padding-bottom: 8px;
         }
 
         .chart-top h2 {
-            font-size: 1rem;
-            font-weight: 700;
-            color: #fef3c7;
+            font-size: 0.95rem;
+            color: var(--retro-teal);
+            text-shadow: 1px 1px 0 #000;
         }
 
-        .chart-pill {
+        .status-tag {
             font-size: 0.78rem;
-            background: rgba(110, 231, 183, 0.15);
-            color: var(--forest-sage);
-            padding: 4px 10px;
-            border-radius: 12px;
-            font-weight: 600;
+            background: #181425;
+            border: 1px solid var(--retro-green);
+            color: var(--retro-green);
+            padding: 2px 8px;
+            font-weight: 700;
         }
 
-        .columns-area {
+        .bars-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
-            height: 135px;
+            gap: 12px;
+            height: 125px;
             align-items: end;
-            border-bottom: 1px solid var(--border-warm);
-            padding-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border-light);
         }
 
-        .col-item {
+        .bar-col {
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -190,96 +237,93 @@
             justify-content: flex-end;
         }
 
-        .col-num {
-            font-size: 0.75rem;
-            color: var(--text-muted);
+        .bar-val {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.6rem;
+            color: var(--text-light);
             margin-bottom: 6px;
-            font-weight: 600;
         }
 
-        .col-bar-bg {
-            width: 36px;
-            height: 90px;
-            background: #151a20;
-            border-radius: 10px;
+        .bar-slot {
+            width: 34px;
+            height: 85px;
+            background: #141824;
+            border: 2px solid #5a6988;
             position: relative;
-            overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
-            border: 1px solid #2d3742;
         }
 
-        .col-planned {
+        .bar-plan {
             width: 100%;
-            background: rgba(234, 179, 8, 0.2);
+            background: rgba(139, 155, 180, 0.25);
             position: absolute;
             bottom: 0;
-            transition: height 0.4s ease;
         }
 
-        .col-done {
+        .bar-fill {
             width: 100%;
-            background: linear-gradient(180deg, #fde047, #eab308);
+            background: repeating-linear-gradient(
+                0deg,
+                var(--retro-green),
+                var(--retro-green) 6px,
+                #3e8948 6px,
+                #3e8948 10px
+            );
             position: relative;
             z-index: 2;
-            transition: height 0.4s ease;
-            border-radius: 6px 6px 0 0;
+            transition: height 0.3s steps(6);
         }
 
-        .col-labels {
+        .bar-names {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
+            gap: 12px;
             text-align: center;
-            margin-top: 10px;
-        }
-
-        .col-lbl {
+            margin-top: 8px;
             font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--text-muted);
+            font-weight: 700;
+            color: var(--text-dim);
         }
 
         /* Medication Cards */
         .med-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 10px;
         }
 
         .med-card {
-            background: var(--bg-wood);
-            border: 1px solid var(--border-warm);
-            border-radius: 16px;
-            padding: 14px;
+            background: var(--bg-box);
+            border: 3px solid #5a6988;
+            padding: 12px;
             display: flex;
             align-items: center;
-            gap: 12px;
-            transition: all 0.2s;
+            gap: 10px;
+            box-shadow: 0 3px 0 #0d0b14;
         }
 
         .med-card.taken {
-            opacity: 0.65;
-            background: #181e24;
-            border-color: rgba(110, 231, 183, 0.3);
+            opacity: 0.6;
+            border-color: var(--retro-green);
+            background: #1c2233;
         }
 
         .med-card.taken .med-name {
             text-decoration: line-through;
-            color: var(--text-muted);
+            color: var(--text-dim);
         }
 
-        .time-badge {
-            background: var(--bg-card);
-            border: 1px solid #3f4b59;
-            color: #fde68a;
-            font-weight: 700;
-            font-size: 0.92rem;
-            padding: 7px 11px;
-            border-radius: 12px;
-            min-width: 64px;
+        .time-tag {
+            font-family: 'Press Start 2P', monospace;
+            font-size: 0.68rem;
+            background: #141824;
+            border: 2px solid var(--retro-teal);
+            color: var(--retro-teal);
+            padding: 8px 6px;
             text-align: center;
+            min-width: 64px;
         }
 
         .med-info {
@@ -288,166 +332,152 @@
         }
 
         .med-name {
-            font-weight: 700;
-            font-size: 1.05rem;
-            margin-bottom: 3px;
+            font-weight: 800;
+            font-size: 1.02rem;
+            margin-bottom: 2px;
         }
 
         .med-notes {
-            font-size: 0.82rem;
-            color: var(--text-muted);
+            font-size: 0.8rem;
+            color: var(--text-dim);
         }
 
-        .stock-tag {
+        .stock-lbl {
             display: inline-block;
-            font-size: 0.72rem;
-            padding: 2px 8px;
-            border-radius: 8px;
-            background: var(--bg-card);
-            color: var(--text-muted);
-            margin-top: 6px;
+            font-size: 0.7rem;
+            background: #141824;
+            padding: 2px 6px;
+            margin-top: 4px;
+            color: var(--text-dim);
         }
 
-        .stock-tag.low {
-            background: rgba(252, 165, 165, 0.15);
-            color: var(--berry-red);
+        .stock-lbl.low {
+            color: var(--retro-red);
+            border: 1px solid var(--retro-red);
             font-weight: 700;
         }
 
-        .card-btns {
+        .actions {
             display: flex;
             align-items: center;
             gap: 6px;
         }
 
-        .btn-small {
+        .btn-act {
             width: 34px;
             height: 34px;
-            border-radius: 10px;
-            background: var(--bg-card);
-            border: 1px solid var(--border-warm);
-            color: var(--text-muted);
+            background: var(--bg-inner);
+            border: 2px solid var(--border-light);
+            color: #fff;
             cursor: pointer;
+            font-size: 0.9rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.9rem;
-        }
-
-        .btn-small:hover {
-            color: #fff;
-            border-color: var(--lantern-gold);
         }
 
         .btn-check {
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            border: 2px solid var(--lantern-gold);
-            background: rgba(234, 179, 8, 0.1);
+            width: 38px;
+            height: 38px;
+            border: 3px solid var(--retro-gold);
+            background: #141824;
             color: transparent;
-            font-size: 1.15rem;
-            font-weight: 800;
+            font-size: 1.1rem;
+            font-weight: 900;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.2s;
         }
 
         .med-card.taken .btn-check {
-            background: var(--forest-moss);
-            border-color: var(--forest-moss);
-            color: #064e3b;
+            background: var(--retro-green);
+            border-color: #fff;
+            color: #141824;
         }
 
         .fab-add {
             position: fixed;
-            bottom: 24px;
-            left: 24px;
-            background: linear-gradient(135deg, #f59e0b, #d97706);
-            color: #14191f;
-            border: none;
-            border-radius: 16px;
-            padding: 14px 22px;
+            bottom: 22px;
+            left: 22px;
+            background: var(--retro-red);
+            color: #fff;
+            border: 3px solid #fff;
+            padding: 12px 18px;
             font-size: 0.95rem;
-            font-weight: 800;
-            box-shadow: 0 6px 20px rgba(217, 119, 6, 0.4);
+            font-weight: 900;
+            box-shadow: 0 4px 0 #000;
             cursor: pointer;
             z-index: 90;
         }
 
-        /* Classic Anime Forest Game */
-        .game-box {
-            background: var(--bg-wood);
-            border: 1px solid var(--border-warm);
-            border-radius: 18px;
-            padding: 16px;
+        /* 90s Barbar Runner Game */
+        .game-wrapper {
+            padding: 12px;
             text-align: center;
         }
 
-        .game-top-bar {
+        .hud-bar {
             display: flex;
             justify-content: space-between;
-            background: var(--bg-night);
-            padding: 10px 14px;
-            border-radius: 12px;
-            margin-bottom: 12px;
-            font-size: 0.88rem;
-            border: 1px solid var(--border-warm);
+            background: #120f1d;
+            border: 2px solid #5a6988;
+            padding: 8px 12px;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
         }
 
         canvas {
-            background: #101715;
-            border-radius: 14px;
+            background: #120f1d;
+            border: 3px solid var(--border-light);
             width: 100%;
-            max-width: 380px;
-            height: 380px;
+            max-width: 420px;
+            height: 260px;
             display: block;
             margin: 0 auto;
-            border: 2px solid #374151;
             touch-action: none;
         }
 
-        .dpad {
+        .controls-row {
             display: grid;
-            grid-template-columns: repeat(3, 56px);
-            grid-template-rows: repeat(2, 50px);
-            gap: 6px;
-            justify-content: center;
-            margin-top: 14px;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
         }
 
-        .dpad-btn {
-            background: var(--bg-card);
-            border: 1px solid var(--border-warm);
-            color: #fef3c7;
-            border-radius: 12px;
-            font-size: 1.2rem;
-            font-weight: bold;
+        .arcade-btn {
+            padding: 16px 10px;
+            font-size: 1rem;
+            font-weight: 900;
+            border: 3px solid #fff;
+            color: #fff;
             cursor: pointer;
+            box-shadow: 0 4px 0 #000;
             user-select: none;
         }
 
-        .dpad-btn:active {
-            background: var(--lantern-gold);
-            color: #14191f;
+        .arcade-btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #000;
         }
 
-        .lantern-boost-btn {
+        .btn-jump { background: var(--retro-teal); color: #120f1d; }
+        .btn-throw { background: var(--retro-red); }
+
+        .shield-btn {
             width: 100%;
-            margin-top: 12px;
-            padding: 11px;
-            border-radius: 12px;
-            border: 1px solid var(--lantern-gold);
-            background: rgba(234, 179, 8, 0.15);
-            color: #fde68a;
-            font-weight: 700;
+            margin-top: 10px;
+            padding: 10px;
+            background: var(--bg-inner);
+            border: 2px solid var(--retro-gold);
+            color: var(--retro-gold);
+            font-weight: 800;
             cursor: pointer;
         }
 
-        .lantern-boost-btn:disabled {
-            opacity: 0.4;
+        .shield-btn:disabled {
+            opacity: 0.45;
             cursor: not-allowed;
         }
 
@@ -456,8 +486,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(10, 14, 18, 0.82);
-            backdrop-filter: blur(4px);
+            background: rgba(10, 8, 18, 0.85);
             z-index: 200;
             align-items: center;
             justify-content: center;
@@ -467,73 +496,63 @@
         .modal.open { display: flex; }
 
         .modal-content {
-            background: var(--bg-wood);
-            border: 1px solid var(--border-warm);
-            border-radius: 18px;
-            padding: 20px;
             width: 100%;
             max-width: 400px;
+            padding: 20px;
         }
 
         .modal-content h2 {
-            margin-bottom: 16px;
-            font-size: 1.15rem;
-            color: #fef3c7;
+            margin-bottom: 14px;
+            color: var(--retro-gold);
+            font-size: 1.1rem;
         }
 
         .form-group { margin-bottom: 12px; }
-
         .form-group label {
             display: block;
-            font-size: 0.82rem;
-            color: var(--text-muted);
-            margin-bottom: 5px;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-bottom: 4px;
         }
 
         .form-group input {
             width: 100%;
-            padding: 10px 12px;
-            background: var(--bg-night);
-            border: 1px solid var(--border-warm);
+            padding: 10px;
+            background: #141824;
+            border: 2px solid #5a6988;
             color: #fff;
-            border-radius: 10px;
             font-size: 0.95rem;
         }
 
-        .modal-buttons {
+        .modal-btns {
             display: flex;
             gap: 10px;
             margin-top: 16px;
         }
 
-        .btn {
+        .btn-m {
             flex: 1;
             padding: 11px;
-            border: none;
-            border-radius: 10px;
-            font-weight: 700;
+            border: 2px solid #fff;
+            font-weight: 800;
             cursor: pointer;
         }
 
-        .btn-primary { background: var(--lantern-gold); color: #14191f; }
-        .btn-secondary { background: var(--bg-card); color: var(--text-cream); }
-
         .toast {
             position: fixed;
-            top: 80px;
+            top: 75px;
             left: 50%;
             transform: translateX(-50%);
-            background: #1e293b;
-            border: 1px solid var(--lantern-gold);
-            color: #fde68a;
-            padding: 10px 18px;
-            border-radius: 12px;
-            font-size: 0.88rem;
-            font-weight: 700;
+            background: #120f1d;
+            border: 2px solid var(--retro-gold);
+            color: var(--retro-gold);
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: 800;
             z-index: 300;
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.3s;
+            transition: opacity 0.2s;
         }
 
         .toast.show { opacity: 1; }
@@ -543,90 +562,142 @@
 
 <header>
     <div class="header-inner">
-        <div class="spirit-header">
-            <div class="spirit-portrait">
-                <!-- Classic Anime Forest Spirit SVG -->
-                <svg width="32" height="32" viewBox="0 0 64 64">
-                    <path d="M22 14 L18 4 L27 11 Z" fill="#e5e7eb"/>
-                    <path d="M42 14 L46 4 L37 11 Z" fill="#e5e7eb"/>
-                    <ellipse cx="32" cy="36" rx="20" ry="22" fill="#f3f4f6"/>
-                    <ellipse cx="32" cy="40" rx="13" ry="12" fill="#d1d5db"/>
-                    <circle cx="24" cy="26" r="3" fill="#1f2937"/>
-                    <circle cx="40" cy="26" r="3" fill="#1f2937"/>
-                    <circle cx="25" cy="25" r="1" fill="#ffffff"/>
-                    <circle cx="41" cy="25" r="1" fill="#ffffff"/>
-                    <path d="M29 30 Q32 33 35 30" stroke="#1f2937" stroke-width="2" fill="none" stroke-linecap="round"/>
-                    <path d="M32 6 Q38 2 41 8 Q35 11 32 6 Z" fill="#34d399"/>
-                </svg>
-            </div>
-            <div class="title-box">
-                <h1>יער המרפא</h1>
-                <p id="dateSubtitle"></p>
-            </div>
+        <div>
+            <div class="pixel-title">BARBAR MED 94</div>
+            <div class="sub-date" id="dateDisplay"></div>
         </div>
-        <div class="dew-counter" title="טיפות אור שנאספו מנטילת תרופות">
-            🏮 <span id="dewDisplay">40</span>
+        <div class="scroll-badge" title="מגילות כוח שברבר אסף">
+            📜 <span id="scrollsDisplay">2</span>
         </div>
     </div>
 </header>
 
+<div style="padding: 0 16px;">
+    <!-- 90s Anime Companion Dialogue Box: BARBAR -->
+    <div class="retro-box barbar-dialogue-box" onclick="barbarSpeakRandom()">
+        <div class="barbar-portrait" id="barbarPortrait">
+            <!-- Classic 90s Anime Illustration of Barbar (Chubby boy, curly hair, freckles) -->
+            <svg width="72" height="72" viewBox="0 0 80 80">
+                <!-- Background sky -->
+                <rect width="80" height="80" fill="#1d243b"/>
+                <!-- Chubby Shoulders & Anime Tunic -->
+                <path d="M12 80 C12 62, 68 62, 68 80 Z" fill="#2563eb" stroke="#0f172a" stroke-width="2.5"/>
+                <path d="M30 63 L40 73 L50 63" fill="#fee761" stroke="#0f172a" stroke-width="2"/>
+                
+                <!-- Curly Hair Back Volume -->
+                <circle cx="20" cy="34" r="11" fill="#4a2511" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="60" cy="34" r="11" fill="#4a2511" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="24" cy="20" r="11" fill="#4a2511" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="56" cy="20" r="11" fill="#4a2511" stroke="#0f172a" stroke-width="2"/>
+
+                <!-- Chubby Round Anime Face -->
+                <path d="M22 32 C20 50, 26 62, 40 62 C54 62, 60 50, 58 32 C58 20, 22 20, 22 32 Z" fill="#ffdbac" stroke="#0f172a" stroke-width="2.5"/>
+                <!-- Chubby Cheeks Highlight -->
+                <ellipse cx="27" cy="47" rx="4.5" ry="2.5" fill="#fca5a5" opacity="0.75"/>
+                <ellipse cx="53" cy="47" rx="4.5" ry="2.5" fill="#fca5a5" opacity="0.75"/>
+
+                <!-- Freckles (נמשים) -->
+                <circle cx="26" cy="44" r="1.2" fill="#9a3412"/>
+                <circle cx="29" cy="46" r="1.2" fill="#9a3412"/>
+                <circle cx="25" cy="47" r="1.2" fill="#9a3412"/>
+                <circle cx="54" cy="44" r="1.2" fill="#9a3412"/>
+                <circle cx="51" cy="46" r="1.2" fill="#9a3412"/>
+                <circle cx="55" cy="47" r="1.2" fill="#9a3412"/>
+
+                <!-- Classic 90s Big Anime Eyes -->
+                <ellipse cx="32" cy="38" rx="4" ry="5" fill="#0f172a"/>
+                <circle cx="30.8" cy="36" r="1.8" fill="#ffffff"/>
+                <circle cx="33" cy="40" r="0.9" fill="#ffffff"/>
+
+                <ellipse cx="48" cy="38" rx="4" ry="5" fill="#0f172a"/>
+                <circle cx="46.8" cy="36" r="1.8" fill="#ffffff"/>
+                <circle cx="49" cy="40" r="0.9" fill="#ffffff"/>
+
+                <!-- Eyebrows -->
+                <path d="M27 31 Q32 29 36 31" stroke="#3b1d0e" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <path d="M44 31 Q48 29 53 31" stroke="#3b1d0e" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+                <!-- Cute Nose & Cheerful Anime Mouth -->
+                <path d="M39 42 L41 44 L39 45" stroke="#b45309" stroke-width="1.5" fill="none"/>
+                <path id="barbarMouth" d="M33 50 Q40 57 47 50 Z" fill="#e11d48" stroke="#0f172a" stroke-width="1.8"/>
+
+                <!-- Red Anime Headband -->
+                <path d="M21 25 Q40 22 59 25 L59 29 Q40 26 21 29 Z" fill="#e43b44" stroke="#0f172a" stroke-width="1.8"/>
+
+                <!-- Curly Hair Bangs (תלתלים מקדימה) -->
+                <circle cx="24" cy="21" r="7.5" fill="#5c2e16" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="34" cy="17" r="8" fill="#5c2e16" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="46" cy="17" r="8" fill="#5c2e16" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="56" cy="21" r="7.5" fill="#5c2e16" stroke="#0f172a" stroke-width="2"/>
+                <circle cx="40" cy="12" r="7" fill="#5c2e16" stroke="#0f172a" stroke-width="2"/>
+            </svg>
+        </div>
+        <div class="barbar-speech">
+            <span class="barbar-name-tag">ברבר (Barbar)</span>
+            <div class="barbar-text" id="barbarMessage">היי! אני ברבר! בוא נבדוק איזו תרופה צריך לקחת עכשיו.</div>
+        </div>
+        <span class="next-arrow">▼</span>
+    </div>
+</div>
+
 <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('meds')">🌿 תרופות וגרף</button>
-    <button class="tab-btn" onclick="switchTab('game')">🏮 הרפתקת היער</button>
+    <button class="tab-btn active" onclick="switchTab('meds')">💊 תרופות וגרף</button>
+    <button class="tab-btn" onclick="switchTab('game')">🏃‍♂️ הריצה של ברבר</button>
 </div>
 
 <div class="container">
     <!-- Medications & Bar Chart View -->
     <div id="medsView" class="view active">
-        <div class="chart-card">
+        <div class="retro-box chart-panel">
             <div class="chart-top">
-                <h2>📊 גרף עמודות יומי</h2>
-                <span id="progressPill" class="chart-pill">0 מתוך 0 נלקחו</span>
+                <h2>📊 מדד תרופות יומי</h2>
+                <span id="summaryTag" class="status-tag">0/0 הושלמו</span>
             </div>
-            <div class="columns-area" id="columnsArea"></div>
-            <div class="col-labels">
-                <span class="col-lbl">בוקר</span>
-                <span class="col-lbl">צהריים</span>
-                <span class="col-lbl">ערב</span>
-                <span class="col-lbl">לילה</span>
+            <div class="bars-grid" id="barsGrid"></div>
+            <div class="bar-names">
+                <span>בוקר</span>
+                <span>צהריים</span>
+                <span>ערב</span>
+                <span>לילה</span>
             </div>
         </div>
 
-        <div id="medsContainer" class="med-list"></div>
+        <div id="medsList" class="med-list"></div>
         <button class="fab-add" onclick="openModal()">+ הוסף תרופה</button>
     </div>
 
-    <!-- Classic Anime Forest Spirit Maze Game -->
+    <!-- 90s Barbar Rooftop Runner Game -->
     <div id="gameView" class="view">
-        <div class="game-box">
-            <div class="game-top-bar">
-                <span>עשבי מרפא: <strong id="herbsScore" style="color:var(--forest-sage)">0</strong></span>
-                <span>יער: <strong id="forestLevel" style="color:var(--lantern-gold)">1</strong></span>
+        <div class="retro-box game-wrapper">
+            <div class="hud-bar">
+                <span>ניקוד: <strong id="scoreVal" style="color:var(--retro-teal)">0</strong></span>
+                <span>שיא: <strong id="highScoreVal" style="color:var(--retro-gold)">0</strong></span>
+                <span>מגן: <strong id="shieldStatus" style="color:var(--retro-green)">כבוי</strong></span>
             </div>
 
-            <canvas id="forestCanvas" width="360" height="360"></canvas>
+            <canvas id="ninjaCanvas" width="420" height="260"></canvas>
 
-            <button id="lanternBtn" class="lantern-boost-btn" onclick="useLanternLight()">
-                🏮 הדלק עששית קסם (מעלים צללים ל-8 שניות | עלות: 20 🏮)
+            <button id="startBtn" class="arcade-btn btn-jump" style="width:100%; margin-top:10px; padding:12px;" onclick="startGame()">
+                ▶ רוץ עם ברבר! (Start)
             </button>
 
-            <div class="dpad">
-                <div></div>
-                <button class="dpad-btn" onclick="moveSpirit(0, -1)">▲</button>
-                <div></div>
-                <button class="dpad-btn" onclick="moveSpirit(1, 0)">▶</button>
-                <button class="dpad-btn" onclick="moveSpirit(0, 1)">▼</button>
-                <button class="dpad-btn" onclick="moveSpirit(-1, 0)">◀</button>
+            <div id="playControls" class="controls-row" style="display:none;">
+                <button class="arcade-btn btn-jump" onpointerdown="jumpNinja()">⬆️ קפוץ</button>
+                <button class="arcade-btn btn-throw" onpointerdown="throwShuriken()">✴️ זרוק כוכב</button>
             </div>
+
+            <button id="useScrollBtn" class="shield-btn" onclick="activateShield()">
+                📜 הפעל מגן לברבר (עלות: 1 מגילה | מציל מפגיעה!)
+            </button>
         </div>
     </div>
 </div>
 
-<!-- Add / Edit Modal -->
+<!-- Modal -->
 <div id="medModal" class="modal">
-    <div class="modal-content">
+    <div class="retro-box modal-content">
         <h2 id="modalTitle">הוספת תרופה</h2>
-        <input type="hidden" id="editMedId">
+        <input type="hidden" id="editId">
         <div class="form-group">
             <label>שם התרופה</label>
             <input type="text" id="medName" placeholder="לדוגמה: ויטמין D, אספירין...">
@@ -636,16 +707,16 @@
             <input type="time" id="medTime" value="08:00">
         </div>
         <div class="form-group">
-            <label>הערות ומינון</label>
-            <input type="text" id="medNotes" placeholder="לדוגמה: כדור 1 אחרי האוכל">
+            <label>הערות</label>
+            <input type="text" id="medNotes" placeholder="כדור 1 אחרי האוכל">
         </div>
         <div class="form-group">
-            <label>כמות כדורים במלאי</label>
+            <label>מלאי כדורים</label>
             <input type="number" id="medStock" value="30" min="0">
         </div>
-        <div class="modal-buttons">
-            <button class="btn btn-secondary" onclick="closeModal()">ביטול</button>
-            <button class="btn btn-primary" onclick="saveMed()">שמור</button>
+        <div class="modal-btns">
+            <button class="btn-m" style="background:#3a4466; color:#fff;" onclick="closeModal()">ביטול</button>
+            <button class="btn-m" style="background:var(--retro-green); color:#120f1d;" onclick="saveMed()">שמור</button>
         </div>
     </div>
 </div>
@@ -655,19 +726,20 @@
 <script>
     let state = {
         meds: [],
-        dew: 40,
+        scrolls: 2,
+        highScore: 0,
         lastDate: new Date().toDateString()
     };
 
     function loadState() {
-        const saved = localStorage.getItem('healingForestData');
+        const saved = localStorage.getItem('barbarMed94');
         if (saved) {
             state = JSON.parse(saved);
         } else {
             state.meds = [
-                { id: 1, name: 'ויטמין C', time: '08:00', notes: 'כדור 1 בבוקר', stock: 24, taken: false },
-                { id: 2, name: 'מגנזיום', time: '13:30', notes: 'אחרי ארוחת צהריים', stock: 16, taken: false },
-                { id: 3, name: 'אומגה 3', time: '20:00', notes: 'קפסולה 1 בערב', stock: 4, taken: false }
+                { id: 1, name: 'ויטמין C', time: '08:00', notes: 'כדור 1 בבוקר', stock: 25, taken: false },
+                { id: 2, name: 'מגנזיום', time: '14:00', notes: 'אחרי צהריים', stock: 16, taken: false },
+                { id: 3, name: 'אומגה 3', time: '20:30', notes: 'קפסולה 1 בערב', stock: 4, taken: false }
             ];
             saveState();
         }
@@ -681,148 +753,172 @@
     }
 
     function saveState() {
-        localStorage.setItem('healingForestData', JSON.stringify(state));
+        localStorage.setItem('barbarMed94', JSON.stringify(state));
         updateUI();
     }
 
     function showToast(msg) {
-        const toast = document.getElementById('toast');
-        toast.textContent = msg;
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2500);
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2200);
     }
 
-    // --- Column Bar Chart ---
-    function renderBarChart() {
+    // --- Barbar Reminder Dialogue System ---
+    function updateBarbarReminder() {
+        const msgEl = document.getElementById('barbarMessage');
+        const sorted = [...state.meds].sort((a, b) => (a.time || '00:00').localeCompare(b.time || '00:00'));
+        const pending = sorted.filter(m => !m.taken);
+
+        if (sorted.length === 0) {
+            msgEl.textContent = 'היי! אני ברבר! תוסיף לי תרופות למטה ואני אדאג להזכיר לך בזמן!';
+        } else if (pending.length === 0) {
+            msgEl.textContent = 'יש!! סיימנו את כל התרופות להיום! אני גאה בך, בוא נשחק קצת!';
+        } else {
+            const nextMed = pending[0];
+            msgEl.innerHTML = `תזכורת מברבר: אל תשכח לקחת <strong style="color:var(--retro-gold)">${nextMed.name}</strong> בשעה <strong style="color:var(--retro-teal)">${nextMed.time}</strong>!`;
+        }
+    }
+
+    function barbarSpeakRandom() {
+        const sorted = [...state.meds].sort((a, b) => (a.time || '00:00').localeCompare(b.time || '00:00'));
+        const pending = sorted.filter(m => !m.taken);
+        const msgEl = document.getElementById('barbarMessage');
+
+        if (pending.length > 0) {
+            const m = pending[Math.floor(Math.random() * pending.length)];
+            const quotes = [
+                `הלו! ברבר מזכיר: מחכה לך "${m.name}" של שעה ${m.time}!`,
+                `אל תיתן לי לחכות סתם – בוא ניקח את "${m.name}" (${m.time}) ונקבל מגילת כוח!`,
+                `בריאות זה כוח! קח את "${m.name}" של ${m.time} ונעלה שלב!`
+            ];
+            msgEl.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+        } else {
+            msgEl.textContent = 'הכל נלקח להיום! התלתלים שלי קופצים מרוב שמחה!';
+        }
+    }
+
+    function renderChart() {
         const slots = [
-            { min: 5, max: 11, planned: 0, done: 0 },   // Morning
-            { min: 12, max: 16, planned: 0, done: 0 },  // Noon
-            { min: 17, max: 20, planned: 0, done: 0 },  // Evening
-            { min: 21, max: 4, planned: 0, done: 0 }    // Night
+            { min: 5, max: 11, plan: 0, done: 0 },
+            { min: 12, max: 16, plan: 0, done: 0 },
+            { min: 17, max: 20, plan: 0, done: 0 },
+            { min: 21, max: 4, plan: 0, done: 0 }
         ];
 
         state.meds.forEach(m => {
-            const hour = parseInt((m.time || '08:00').split(':')[0], 10);
+            const h = parseInt((m.time || '08:00').split(':')[0], 10);
             let s = slots[3];
-            if (hour >= 5 && hour <= 11) s = slots[0];
-            else if (hour >= 12 && hour <= 16) s = slots[1];
-            else if (hour >= 17 && hour <= 20) s = slots[2];
-
-            s.planned++;
+            if (h >= 5 && h <= 11) s = slots[0];
+            else if (h >= 12 && h <= 16) s = slots[1];
+            else if (h >= 17 && h <= 20) s = slots[2];
+            s.plan++;
             if (m.taken) s.done++;
         });
 
-        const maxVal = Math.max(1, ...slots.map(s => s.planned));
-        const area = document.getElementById('columnsArea');
-        area.innerHTML = '';
+        const max = Math.max(1, ...slots.map(s => s.plan));
+        const grid = document.getElementById('barsGrid');
+        grid.innerHTML = '';
 
         slots.forEach(s => {
-            const pHeight = (s.planned / maxVal) * 100;
-            const dHeight = (s.done / maxVal) * 100;
-
-            area.innerHTML += `
-                <div class="col-item">
-                    <span class="col-num">${s.done}/${s.planned}</span>
-                    <div class="col-bar-bg">
-                        <div class="col-planned" style="height: ${pHeight}%"></div>
-                        <div class="col-done" style="height: ${dHeight}%"></div>
+            const pH = (s.plan / max) * 100;
+            const dH = (s.done / max) * 100;
+            grid.innerHTML += `
+                <div class="bar-col">
+                    <span class="bar-val">${s.done}/${s.plan}</span>
+                    <div class="bar-slot">
+                        <div class="bar-plan" style="height:${pH}%"></div>
+                        <div class="bar-fill" style="height:${dH}%"></div>
                     </div>
                 </div>
             `;
         });
 
-        const doneCount = state.meds.filter(m => m.taken).length;
-        document.getElementById('progressPill').textContent = `${doneCount} מתוך ${state.meds.length} נלקחו`;
+        const totalDone = state.meds.filter(m => m.taken).length;
+        document.getElementById('summaryTag').textContent = `${totalDone}/${state.meds.length} הושלמו`;
     }
 
     function updateUI() {
-        document.getElementById('dateSubtitle').textContent = new Date().toLocaleDateString('he-IL', {
-            weekday: 'long', day: 'numeric', month: 'long'
+        document.getElementById('dateDisplay').textContent = new Date().toLocaleDateString('he-IL', {
+            weekday: 'short', day: 'numeric', month: 'short'
         });
-        document.getElementById('dewDisplay').textContent = state.dew;
-        document.getElementById('lanternBtn').disabled = state.dew < 20 || lanternActive;
+        document.getElementById('scrollsDisplay').textContent = state.scrolls;
+        document.getElementById('highScoreVal').textContent = state.highScore;
+        document.getElementById('useScrollBtn').disabled = state.scrolls < 1 || hasShield;
 
-        renderBarChart();
+        updateBarbarReminder();
+        renderChart();
 
         const sorted = [...state.meds].sort((a, b) => (a.time || '00:00').localeCompare(b.time || '00:00'));
-        const container = document.getElementById('medsContainer');
-        container.innerHTML = '';
+        const list = document.getElementById('medsList');
+        list.innerHTML = '';
 
         if (sorted.length === 0) {
-            container.innerHTML = `<div style="text-align:center; padding:40px; color:var(--text-muted);">אין תרופות ברשימה.<br>לחץ על "+ הוסף תרופה" כדי להתחיל.</div>`;
+            list.innerHTML = `<div style="text-align:center; padding:30px; color:var(--text-dim);">אין תרופות. לחץ על "+ הוסף תרופה"</div>`;
         } else {
-            sorted.forEach(med => {
-                const isLow = med.stock <= 5;
-                const card = document.createElement('div');
-                card.className = `med-card ${med.taken ? 'taken' : ''}`;
-                card.innerHTML = `
-                    <div class="time-badge">${med.time || '08:00'}</div>
-                    <div class="med-info">
-                        <div class="med-name">${med.name}</div>
-                        <div class="med-notes">${med.notes || 'ללא הערות'}</div>
-                        <span class="stock-tag ${isLow ? 'low' : ''}">
-                            ${isLow ? '⚠️ מלאי נמוך: ' : 'במלאי: '}${med.stock}
-                        </span>
-                    </div>
-                    <div class="card-btns">
-                        <button class="btn-small" onclick="openModal(${med.id})" title="ערוך שם או שעה">✏️</button>
-                        <button class="btn-small" onclick="deleteMed(${med.id})" title="מחק">🗑️</button>
-                        <button class="btn-check" onclick="toggleMed(${med.id})" title="סמן כנלקח">✓</button>
+            sorted.forEach(m => {
+                const low = m.stock <= 5;
+                list.innerHTML += `
+                    <div class="med-card ${m.taken ? 'taken' : ''}">
+                        <div class="time-tag">${m.time || '08:00'}</div>
+                        <div class="med-info">
+                            <div class="med-name">${m.name}</div>
+                            <div class="med-notes">${m.notes || ''}</div>
+                            <span class="stock-lbl ${low ? 'low' : ''}">${low ? '⚠️ מלאי: ' : 'מלאי: '}${m.stock}</span>
+                        </div>
+                        <div class="actions">
+                            <button class="btn-act" onclick="openModal(${m.id})">✏️</button>
+                            <button class="btn-act" onclick="delMed(${m.id})">🗑️</button>
+                            <button class="btn-check" onclick="toggleMed(${m.id})">✓</button>
+                        </div>
                     </div>
                 `;
-                container.appendChild(card);
             });
         }
     }
 
     function toggleMed(id) {
-        const med = state.meds.find(m => m.id === id);
-        if (!med) return;
-
-        if (!med.taken) {
-            med.taken = true;
-            if (med.stock > 0) med.stock--;
-            state.dew += 20;
-            showToast('כל הכבוד! +20 🏮 אור עששית למשחק');
+        const m = state.meds.find(x => x.id === id);
+        if (!m) return;
+        if (!m.taken) {
+            m.taken = true;
+            if (m.stock > 0) m.stock--;
+            state.scrolls++;
+            showToast('ברבר שמח! קיבלת +1 📜 מגילת כוח!');
         } else {
-            med.taken = false;
-            med.stock++;
-            state.dew = Math.max(0, state.dew - 20);
+            m.taken = false;
+            m.stock++;
+            state.scrolls = Math.max(0, state.scrolls - 1);
         }
         saveState();
     }
 
-    function deleteMed(id) {
+    function delMed(id) {
         if (confirm('למחוק תרופה זו?')) {
-            state.meds = state.meds.filter(m => m.id !== id);
+            state.meds = state.meds.filter(x => x.id !== id);
             saveState();
         }
     }
 
     function openModal(id = null) {
         const modal = document.getElementById('medModal');
-        const title = document.getElementById('modalTitle');
-        const editId = document.getElementById('editMedId');
-
         if (id) {
-            const med = state.meds.find(m => m.id === id);
-            if (!med) return;
-            title.textContent = 'עריכת תרופה';
-            editId.value = med.id;
-            document.getElementById('medName').value = med.name;
-            document.getElementById('medTime').value = med.time || '08:00';
-            document.getElementById('medNotes').value = med.notes || '';
-            document.getElementById('medStock').value = med.stock;
+            const m = state.meds.find(x => x.id === id);
+            document.getElementById('modalTitle').textContent = 'עריכת תרופה';
+            document.getElementById('editId').value = m.id;
+            document.getElementById('medName').value = m.name;
+            document.getElementById('medTime').value = m.time || '08:00';
+            document.getElementById('medNotes').value = m.notes || '';
+            document.getElementById('medStock').value = m.stock;
         } else {
-            title.textContent = 'הוספת תרופה חדשה';
-            editId.value = '';
+            document.getElementById('modalTitle').textContent = 'הוספת תרופה';
+            document.getElementById('editId').value = '';
             document.getElementById('medName').value = '';
             document.getElementById('medTime').value = '08:00';
             document.getElementById('medNotes').value = '';
             document.getElementById('medStock').value = '30';
         }
         modal.classList.add('open');
-        document.getElementById('medName').focus();
     }
 
     function closeModal() {
@@ -830,36 +926,18 @@
     }
 
     function saveMed() {
-        const idVal = document.getElementById('editMedId').value;
+        const id = document.getElementById('editId').value;
         const name = document.getElementById('medName').value.trim();
         const time = document.getElementById('medTime').value || '08:00';
         const notes = document.getElementById('medNotes').value.trim();
         const stock = parseInt(document.getElementById('medStock').value) || 0;
+        if (!name) return alert('הזן שם תרופה');
 
-        if (!name) {
-            alert('נא להזין שם תרופה');
-            return;
-        }
-
-        if (idVal) {
-            const med = state.meds.find(m => m.id == idVal);
-            if (med) {
-                med.name = name;
-                med.time = time;
-                med.notes = notes;
-                med.stock = stock;
-            }
-            showToast('התרופה עודכנה!');
+        if (id) {
+            const m = state.meds.find(x => x.id == id);
+            if (m) { m.name = name; m.time = time; m.notes = notes; m.stock = stock; }
         } else {
-            state.meds.push({
-                id: Date.now(),
-                name,
-                time,
-                notes,
-                stock,
-                taken: false
-            });
-            showToast('התרופה נוספה!');
+            state.meds.push({ id: Date.now(), name, time, notes, stock, taken: false });
         }
         saveState();
         closeModal();
@@ -868,231 +946,293 @@
     function switchTab(tab) {
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-
         if (tab === 'meds') {
             document.querySelectorAll('.tab-btn')[0].classList.add('active');
             document.getElementById('medsView').classList.add('active');
-            inGame = false;
+            running = false;
         } else {
             document.querySelectorAll('.tab-btn')[1].classList.add('active');
             document.getElementById('gameView').classList.add('active');
-            inGame = true;
-            drawForest();
+            drawTitleScreen();
         }
     }
 
-    // --- Classic Anime Forest Spirit Maze Game ---
-    const canvas = document.getElementById('forestCanvas');
+    // --- 90s Barbar Rooftop Runner Game ---
+    const canvas = document.getElementById('ninjaCanvas');
     const ctx = canvas.getContext('2d');
-    const GRID = 9;
-    const TILE = canvas.width / GRID;
+    const GROUND_Y = 215;
 
-    let inGame = false;
-    let level = 1;
-    let herbsCollected = 0;
-    let spirit = { x: 4, y: 4 };
-    let trees = [];
-    let herbs = [];
-    let shadows = [];
-    let lanternActive = false;
+    let running = false;
+    let score = 0;
+    let speed = 4.2;
+    let hasShield = false;
+    let ninja = { x: 55, y: GROUND_Y, vy: 0, jumps: 0 };
+    let shurikens = [];
+    let obstacles = [];
+    let stars = [];
+    let spawnTimer = 0;
+    let frameCount = 0;
 
-    function initForestLevel() {
-        spirit = { x: 4, y: 4 };
-        trees = [];
-        herbs = [];
-        shadows = [];
-
-        // Place trees
-        const treeCount = Math.min(18, 8 + level);
-        while (trees.length < treeCount) {
-            let tx = Math.floor(Math.random() * GRID);
-            let ty = Math.floor(Math.random() * GRID);
-            if ((tx === 4 && ty === 4) || isOccupied(tx, ty)) continue;
-            trees.push({ x: tx, y: ty });
-        }
-
-        // Place glowing healing herbs
-        const herbCount = 5 + Math.min(4, level);
-        while (herbs.length < herbCount) {
-            let hx = Math.floor(Math.random() * GRID);
-            let hy = Math.floor(Math.random() * GRID);
-            if ((hx === 4 && hy === 4) || isOccupied(hx, hy)) continue;
-            herbs.push({ x: hx, y: hy });
-        }
-
-        // Place forest soot shadows
-        const shadowCount = Math.min(4, 1 + Math.floor(level / 2));
-        while (shadows.length < shadowCount) {
-            let sx = Math.floor(Math.random() * GRID);
-            let sy = Math.floor(Math.random() * GRID);
-            if (Math.hypot(sx - 4, sy - 4) < 3 || isOccupied(sx, sy)) continue;
-            shadows.push({ x: sx, y: sy });
-        }
-
-        document.getElementById('forestLevel').textContent = level;
-        document.getElementById('herbsScore').textContent = herbsCollected;
+    for (let i = 0; i < 25; i++) {
+        stars.push({ x: Math.random() * 420, y: Math.random() * 140, s: Math.random() > 0.5 ? 2 : 1 });
     }
 
-    function isOccupied(x, y) {
-        return trees.some(t => t.x === x && t.y === y) ||
-               herbs.some(h => h.x === x && h.y === y) ||
-               shadows.some(s => s.x === x && s.y === y);
-    }
-
-    function useLanternLight() {
-        if (state.dew < 20 || lanternActive) return;
-        state.dew -= 20;
-        lanternActive = true;
+    function activateShield() {
+        if (state.scrolls < 1 || hasShield) return;
+        state.scrolls--;
+        hasShield = true;
+        document.getElementById('shieldStatus').textContent = 'פעיל!';
         saveState();
-        showToast('🏮 העששית מאירה! הצללים נעלמו ל-8 שניות');
-        drawForest();
-        setTimeout(() => {
-            lanternActive = false;
-            updateUI();
-            drawForest();
-        }, 8000);
+        showToast('📜 מגן עשן הופעל לברבר!');
     }
 
-    function moveSpirit(dx, dy) {
-        if (!inGame) return;
-        const nx = spirit.x + dx;
-        const ny = spirit.y + dy;
-
-        if (nx < 0 || nx >= GRID || ny < 0 || ny >= GRID) return;
-        if (trees.some(t => t.x === nx && t.y === ny)) return;
-
-        spirit.x = nx;
-        spirit.y = ny;
-
-        // Collect herb
-        const hIdx = herbs.findIndex(h => h.x === nx && h.y === ny);
-        if (hIdx !== -1) {
-            herbs.splice(hIdx, 1);
-            herbsCollected++;
-            document.getElementById('herbsScore').textContent = herbsCollected;
-            if (herbs.length === 0) {
-                level++;
-                showToast(`🌿 כל עשבי המרפא נאספו! עוברים ליער ${level}`);
-                initForestLevel();
-                drawForest();
-                return;
-            }
-        }
-
-        // Move shadows slightly toward spirit if lantern is off
-        if (!lanternActive) {
-            shadows.forEach(s => {
-                if (Math.random() > 0.45) {
-                    const sdx = Math.sign(spirit.x - s.x);
-                    const sdy = Math.sign(spirit.y - s.y);
-                    const tryX = s.x + (Math.random() > 0.5 ? sdx : 0);
-                    const tryY = s.y + (tryX === s.x ? sdy : 0);
-                    if (!trees.some(t => t.x === tryX && t.y === tryY)) {
-                        s.x = tryX;
-                        s.y = tryY;
-                    }
-                }
-            });
-
-            // Check shadow touch
-            if (shadows.some(s => s.x === spirit.x && s.y === spirit.y)) {
-                showToast('💨 צל היער תפס אותך! מתחילים את היער מחדש');
-                initForestLevel();
-            }
-        }
-
-        drawForest();
+    function startGame() {
+        running = true;
+        score = 0;
+        speed = 4.2;
+        ninja = { x: 55, y: GROUND_Y, vy: 0, jumps: 0 };
+        shurikens = [];
+        obstacles = [];
+        spawnTimer = 0;
+        document.getElementById('startBtn').style.display = 'none';
+        document.getElementById('playControls').style.display = 'grid';
+        requestAnimationFrame(loop);
     }
 
-    // Keyboard & Swipe support
+    function jumpNinja() {
+        if (!running) return;
+        if (ninja.jumps < 2) {
+            ninja.vy = -10.5;
+            ninja.jumps++;
+        }
+    }
+
+    function throwShuriken() {
+        if (!running) return;
+        if (shurikens.length < 3) {
+            shurikens.push({ x: ninja.x + 22, y: ninja.y - 18 });
+        }
+    }
+
     window.addEventListener('keydown', e => {
-        if (!inGame) return;
-        if (e.key === 'ArrowUp') moveSpirit(0, -1);
-        if (e.key === 'ArrowDown') moveSpirit(0, 1);
-        if (e.key === 'ArrowRight') moveSpirit(1, 0);
-        if (e.key === 'ArrowLeft') moveSpirit(-1, 0);
+        if (!running) return;
+        if (e.code === 'Space' || e.code === 'ArrowUp') jumpNinja();
+        if (e.code === 'KeyZ' || e.code === 'ArrowRight') throwShuriken();
     });
 
-    let touchStartX = 0, touchStartY = 0;
-    canvas.addEventListener('touchstart', e => {
-        touchStartX = e.touches[0].clientX;
-        touchStartY = e.touches[0].clientY;
-    }, { passive: true });
+    // Draw Barbar in Pixel Art (Chubby body, curly hair, freckles)
+    function drawPixelBarbar(x, y, frame) {
+        // Chubby Blue Tunic Body
+        ctx.fillStyle = '#2563eb';
+        ctx.fillRect(x - 11, y - 27, 22, 19);
+        // Gold Belt
+        ctx.fillStyle = '#fee761';
+        ctx.fillRect(x - 11, y - 14, 22, 3);
 
-    canvas.addEventListener('touchend', e => {
-        const dx = e.changedTouches[0].clientX - touchStartX;
-        const dy = e.changedTouches[0].clientY - touchStartY;
-        if (Math.abs(dx) < 15 && Math.abs(dy) < 15) return;
-        if (Math.abs(dx) > Math.abs(dy)) moveSpirit(dx > 0 ? 1 : -1, 0);
-        else moveSpirit(0, dy > 0 ? 1 : -1);
-    });
+        // Legs running
+        ctx.fillStyle = '#1e293b';
+        if (ninja.y < GROUND_Y) {
+            ctx.fillRect(x - 9, y - 8, 7, 8);
+            ctx.fillRect(x + 2, y - 10, 7, 8);
+        } else {
+            const step = Math.floor(frame / 5) % 2 === 0;
+            ctx.fillRect(step ? x - 9 : x - 2, y - 8, 7, 8);
+            ctx.fillRect(step ? x + 2 : x - 7, y - 8, 7, 8);
+        }
 
-    function drawForest() {
+        // Round Chubby Head
+        ctx.fillStyle = '#ffdbac';
+        ctx.fillRect(x - 10, y - 41, 20, 15);
+
+        // Freckles
+        ctx.fillStyle = '#9a3412';
+        ctx.fillRect(x - 7, y - 32, 2, 2);
+        ctx.fillRect(x + 4, y - 32, 2, 2);
+
+        // Eyes
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(x - 2, y - 36, 3, 4);
+        ctx.fillRect(x + 5, y - 36, 3, 4);
+
+        // Red Headband
+        ctx.fillStyle = '#e43b44';
+        ctx.fillRect(x - 11, y - 40, 22, 3);
+
+        // Fluffy Curly Hair (Brown puffs)
+        ctx.fillStyle = '#5c2e16';
+        const bounce = Math.sin(frame * 0.4) * 1.5;
+        ctx.beginPath();
+        ctx.arc(x - 9, y - 42 + bounce, 5, 0, Math.PI * 2);
+        ctx.arc(x - 2, y - 45 + bounce, 6, 0, Math.PI * 2);
+        ctx.arc(x + 6, y - 43 + bounce, 5, 0, Math.PI * 2);
+        ctx.arc(x - 12, y - 36 + bounce, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Shield aura
+        if (hasShield) {
+            ctx.strokeStyle = '#2ce8f5';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x - 16, y - 50, 32, 52);
+        }
+    }
+
+    function drawTitleScreen() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#fee761';
+        ctx.beginPath();
+        ctx.arc(340, 55, 24, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#262b44';
+        ctx.fillRect(0, GROUND_Y, 420, 45);
+        ctx.fillStyle = '#5a6988';
+        ctx.fillRect(0, GROUND_Y, 420, 4);
+
+        drawPixelBarbar(70, GROUND_Y, 0);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 18px Rubik';
+        ctx.textAlign = 'center';
+        ctx.fillText('עזור לברבר לקפוץ ולחסל שדים!', 210, 115);
+    }
+
+    function loop() {
+        if (!running) return;
+        frameCount++;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-        // Soft forest floor grid
-        for (let r = 0; r < GRID; r++) {
-            for (let c = 0; c < GRID; c++) {
-                ctx.fillStyle = (r + c) % 2 === 0 ? '#141d1a' : '#111916';
-                ctx.fillRect(c * TILE, r * TILE, TILE, TILE);
+        ctx.fillStyle = '#fee761';
+        ctx.beginPath();
+        ctx.arc(345, 50, 22, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#8b9bb4';
+        stars.forEach(st => {
+            st.x -= 0.4;
+            if (st.x < 0) st.x = 420;
+            ctx.fillRect(st.x, st.y, st.s, st.s);
+        });
+
+        ctx.fillStyle = '#262b44';
+        ctx.fillRect(0, GROUND_Y, 420, 45);
+        ctx.fillStyle = '#5a6988';
+        ctx.fillRect(0, GROUND_Y, 420, 4);
+        ctx.fillStyle = '#181425';
+        for (let i = -(frameCount * speed) % 30; i < 420; i += 30) {
+            ctx.fillRect(i, GROUND_Y + 4, 3, 41);
+        }
+
+        ninja.y += ninja.vy;
+        if (ninja.y < GROUND_Y) {
+            ninja.vy += 0.55;
+        } else {
+            ninja.y = GROUND_Y;
+            ninja.vy = 0;
+            ninja.jumps = 0;
+        }
+        drawPixelBarbar(ninja.x, ninja.y, frameCount);
+
+        for (let i = shurikens.length - 1; i >= 0; i--) {
+            let s = shurikens[i];
+            s.x += 9;
+            ctx.fillStyle = '#2ce8f5';
+            ctx.fillRect(s.x - 6, s.y - 2, 12, 4);
+            ctx.fillRect(s.x - 2, s.y - 6, 4, 12);
+            if (s.x > 430) shurikens.splice(i, 1);
+        }
+
+        spawnTimer--;
+        if (spawnTimer <= 0) {
+            const isDemon = Math.random() > 0.45;
+            obstacles.push({
+                x: 430,
+                y: isDemon ? GROUND_Y - 18 : GROUND_Y,
+                type: isDemon ? 'demon' : 'spike',
+                w: 22,
+                h: isDemon ? 28 : 18
+            });
+            spawnTimer = Math.max(48, 95 - Math.floor(score / 15));
+        }
+
+        for (let i = obstacles.length - 1; i >= 0; i--) {
+            let o = obstacles[i];
+            o.x -= speed;
+
+            if (o.type === 'spike') {
+                ctx.fillStyle = '#c0cbdc';
+                ctx.beginPath();
+                ctx.moveTo(o.x - 10, GROUND_Y);
+                ctx.lineTo(o.x, GROUND_Y - 20);
+                ctx.lineTo(o.x + 10, GROUND_Y);
+                ctx.fill();
+            } else {
+                ctx.fillStyle = '#b55088';
+                ctx.fillRect(o.x - 11, o.y - 26, 22, 24);
+                ctx.fillStyle = '#fee761';
+                ctx.fillRect(o.x - 7, o.y - 20, 4, 4);
+                ctx.fillRect(o.x + 3, o.y - 20, 4, 4);
+                ctx.fillStyle = '#fff';
+                ctx.fillRect(o.x - 9, o.y - 31, 3, 5);
+                ctx.fillRect(o.x + 6, o.y - 31, 3, 5);
+            }
+
+            if (o.type === 'demon') {
+                for (let j = shurikens.length - 1; j >= 0; j--) {
+                    let s = shurikens[j];
+                    if (Math.abs(s.x - o.x) < 16 && Math.abs(s.y - (o.y - 12)) < 18) {
+                        obstacles.splice(i, 1);
+                        shurikens.splice(j, 1);
+                        score += 15;
+                        break;
+                    }
+                }
+            }
+
+            if (!obstacles[i]) continue;
+
+            if (Math.abs(ninja.x - o.x) < 14 && ninja.y > o.y - o.h + 4) {
+                if (hasShield) {
+                    hasShield = false;
+                    document.getElementById('shieldStatus').textContent = 'כבוי';
+                    updateUI();
+                    obstacles.splice(i, 1);
+                    showToast('💨 מגן העשן הציל את ברבר!');
+                    continue;
+                } else {
+                    running = false;
+                    if (score > state.highScore) {
+                        state.highScore = score;
+                        saveState();
+                    }
+                    ctx.fillStyle = 'rgba(18, 15, 29, 0.88)';
+                    ctx.fillRect(0, 0, 420, 260);
+                    ctx.fillStyle = '#e43b44';
+                    ctx.font = 'bold 26px Rubik';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('GAME OVER', 210, 115);
+                    ctx.fillStyle = '#fee761';
+                    ctx.font = 'bold 18px Rubik';
+                    ctx.fillText(`הניקוד של ברבר: ${score}`, 210, 150);
+
+                    document.getElementById('playControls').style.display = 'none';
+                    document.getElementById('startBtn').style.display = 'block';
+                    document.getElementById('startBtn').textContent = '🔄 שחק שוב עם ברבר';
+                    return;
+                }
+            }
+
+            if (o.x < -30) {
+                obstacles.splice(i, 1);
+                score += 5;
+                speed = Math.min(8.5, 4.2 + score * 0.008);
             }
         }
 
-        // Lantern warm aura around spirit
-        const grad = ctx.createRadialGradient(
-            spirit.x * TILE + TILE / 2, spirit.y * TILE + TILE / 2, 5,
-            spirit.x * TILE + TILE / 2, spirit.y * TILE + TILE / 2, lanternActive ? 220 : 95
-        );
-        grad.addColorStop(0, lanternActive ? 'rgba(253, 224, 71, 0.28)' : 'rgba(234, 179, 8, 0.14)');
-        grad.addColorStop(1, 'transparent');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        // Draw Trees
-        ctx.font = '26px system-ui';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        trees.forEach(t => {
-            ctx.fillText('🌲', t.x * TILE + TILE / 2, t.y * TILE + TILE / 2);
-        });
-
-        // Draw Glowing Herbs
-        herbs.forEach(h => {
-            ctx.shadowBlur = 10;
-            ctx.shadowColor = '#6ee7b7';
-            ctx.fillText('🌿', h.x * TILE + TILE / 2, h.y * TILE + TILE / 2);
-            ctx.shadowBlur = 0;
-        });
-
-        // Draw Soot Shadows (if lantern not active)
-        if (!lanternActive) {
-            shadows.forEach(s => {
-                ctx.fillText('⚫', s.x * TILE + TILE / 2, s.y * TILE + TILE / 2);
-            });
-        }
-
-        // Draw Classic Anime Spirit
-        const cx = spirit.x * TILE + TILE / 2;
-        const cy = spirit.y * TILE + TILE / 2;
-        ctx.fillStyle = '#f3f4f6';
-        ctx.beginPath();
-        ctx.arc(cx, cy + 2, 13, 0, Math.PI * 2);
-        ctx.fill();
-        // Ears
-        ctx.beginPath();
-        ctx.moveTo(cx - 8, cy - 8); ctx.lineTo(cx - 10, cy - 17); ctx.lineTo(cx - 3, cy - 10);
-        ctx.moveTo(cx + 8, cy - 8); ctx.lineTo(cx + 10, cy - 17); ctx.lineTo(cx + 3, cy - 10);
-        ctx.fill();
-        // Eyes
-        ctx.fillStyle = '#1f2937';
-        ctx.beginPath();
-        ctx.arc(cx - 4, cy, 2, 0, Math.PI * 2);
-        ctx.arc(cx + 4, cy, 2, 0, Math.PI * 2);
-        ctx.fill();
+        document.getElementById('scoreVal').textContent = score;
+        requestAnimationFrame(loop);
     }
 
     loadState();
-    initForestLevel();
     updateUI();
 </script>
 </body>
