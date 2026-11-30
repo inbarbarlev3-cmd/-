@@ -3,20 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>ברבר - תזכורת תרופות ומשחק אנימה</title>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
+    <title>ברבר נגד המחלה - יומן תרופות אנימה</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #181425;
-            --bg-box: #262b44;
-            --bg-inner: #3a4466;
-            --retro-teal: #2ce8f5;
-            --retro-green: #63c74d;
-            --retro-gold: #fee761;
-            --retro-red: #e43b44;
-            --text-light: #ffffff;
-            --text-dim: #8b9bb4;
-            --border-light: #c0cbdc;
+            --bg-night: #151922;
+            --bg-panel: #1f2533;
+            --bg-card: #283042;
+            --anime-orange: #ff6b2b;
+            --anime-gold: #ffd13b;
+            --anime-blue: #29a8ff;
+            --anime-green: #2ecc71;
+            --anime-red: #ff3b5c;
+            --ink-black: #0c0e14;
+            --text-white: #f8fafc;
+            --text-muted: #94a3b8;
         }
 
         * {
@@ -24,32 +25,27 @@
             margin: 0;
             padding: 0;
             font-family: 'Rubik', sans-serif;
-            image-rendering: pixelated;
         }
 
         body {
-            background-color: var(--bg-dark);
-            background-image: 
-                linear-gradient(rgba(38, 43, 68, 0.3) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(38, 43, 68, 0.3) 1px, transparent 1px);
-            background-size: 16px 16px;
-            color: var(--text-light);
+            background-color: var(--bg-night);
+            background-image: radial-gradient(circle at 50% 0%, #242d40 0%, #151922 75%);
+            color: var(--text-white);
             padding-bottom: 90px;
             min-height: 100vh;
         }
 
-        .retro-box {
-            background: var(--bg-box);
-            border: 3px solid var(--border-light);
-            box-shadow: 
-                inset -3px -3px 0px #121521,
-                inset 3px 3px 0px #5a6988,
-                0 4px 0 #0d0b14;
+        /* 90s Shonen Anime Cel-Shaded Box */
+        .anime-box {
+            background: var(--bg-panel);
+            border: 3px solid var(--ink-black);
+            border-radius: 14px;
+            box-shadow: 4px 4px 0px var(--ink-black);
         }
 
         header {
-            background: #120f1d;
-            border-bottom: 3px solid var(--border-light);
+            background: #10141c;
+            border-bottom: 3px solid var(--ink-black);
             padding: 12px 16px;
             position: sticky;
             top: 0;
@@ -64,31 +60,32 @@
             align-items: center;
         }
 
-        .pixel-title {
-            font-family: 'Press Start 2P', monospace;
-            font-size: 0.85rem;
-            color: var(--retro-gold);
-            text-shadow: 2px 2px 0 #000;
-        }
-
-        .sub-date {
-            font-size: 0.75rem;
-            color: var(--text-dim);
-            margin-top: 4px;
-        }
-
-        .scroll-badge {
-            background: var(--bg-box);
-            border: 2px solid var(--retro-gold);
-            padding: 5px 10px;
+        .title-wrap h1 {
+            font-size: 1.25rem;
             font-weight: 900;
-            font-size: 0.85rem;
-            color: var(--retro-gold);
-            box-shadow: 2px 2px 0 #000;
+            color: var(--anime-gold);
+            text-shadow: 2px 2px 0 var(--ink-black);
+            letter-spacing: 0.5px;
         }
 
-        /* Barbar Anime Companion Box */
-        .barbar-dialogue-box {
+        .title-wrap p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .chakra-badge {
+            background: var(--anime-orange);
+            color: #fff;
+            border: 2.5px solid var(--ink-black);
+            box-shadow: 2px 2px 0 var(--ink-black);
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-weight: 900;
+            font-size: 0.9rem;
+        }
+
+        /* Barbar Shonen Anime Companion Card */
+        .barbar-card {
             max-width: 568px;
             margin: 14px auto 0;
             padding: 12px 14px;
@@ -96,63 +93,44 @@
             align-items: center;
             gap: 14px;
             cursor: pointer;
-            position: relative;
+            background: linear-gradient(135deg, #232a3b 0%, #1b212e 100%);
         }
 
-        .barbar-dialogue-box:active {
-            transform: translateY(2px);
-        }
-
-        .barbar-portrait {
-            width: 76px;
-            height: 76px;
-            background: #141824;
-            border: 3px solid var(--retro-gold);
+        .barbar-avatar {
+            width: 82px;
+            height: 82px;
+            border-radius: 14px;
+            border: 3px solid var(--ink-black);
+            background: #38bdf8;
             flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             overflow: hidden;
-            box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+            box-shadow: 3px 3px 0 var(--ink-black);
         }
 
-        .barbar-speech {
+        .speech-area {
             flex: 1;
         }
 
-        .barbar-name-tag {
+        .name-plate {
             display: inline-block;
-            background: var(--retro-red);
+            background: var(--anime-orange);
             color: #fff;
-            font-size: 0.72rem;
             font-weight: 900;
-            padding: 2px 8px;
-            border: 1px solid #fff;
+            font-size: 0.75rem;
+            padding: 2px 10px;
+            border-radius: 8px;
+            border: 2px solid var(--ink-black);
             margin-bottom: 6px;
         }
 
-        .barbar-text {
-            font-size: 0.92rem;
-            line-height: 1.4;
+        .speech-text {
+            font-size: 0.94rem;
+            font-weight: 700;
+            line-height: 1.38;
             color: #fff;
-            font-weight: 500;
         }
 
-        .next-arrow {
-            position: absolute;
-            bottom: 8px;
-            left: 10px;
-            color: var(--retro-gold);
-            font-size: 0.75rem;
-            animation: blink 1s infinite;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.2; }
-        }
-
-        /* Tabs */
+        /* Navigation Tabs */
         .tabs {
             display: flex;
             max-width: 600px;
@@ -163,21 +141,22 @@
 
         .tab-btn {
             flex: 1;
-            padding: 12px 8px;
-            background: var(--bg-box);
-            border: 3px solid #5a6988;
-            color: var(--text-dim);
-            font-weight: 800;
+            padding: 12px;
+            background: var(--bg-panel);
+            border: 3px solid var(--ink-black);
+            border-radius: 12px;
+            color: var(--text-muted);
+            font-weight: 900;
             font-size: 0.95rem;
             cursor: pointer;
-            box-shadow: 0 3px 0 #0d0b14;
+            box-shadow: 3px 3px 0 var(--ink-black);
+            transition: transform 0.1s;
         }
 
         .tab-btn.active {
-            background: var(--bg-inner);
-            border-color: var(--retro-gold);
-            color: var(--retro-gold);
-            transform: translateY(-2px);
+            background: var(--anime-blue);
+            color: var(--ink-black);
+            transform: translate(-1px, -1px);
         }
 
         .container {
@@ -189,7 +168,7 @@
         .view { display: none; }
         .view.active { display: block; }
 
-        /* Retro Column Bar Chart */
+        /* Column Bar Chart */
         .chart-panel {
             padding: 16px;
             margin-bottom: 18px;
@@ -200,23 +179,22 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 14px;
-            border-bottom: 2px dashed #5a6988;
-            padding-bottom: 8px;
         }
 
         .chart-top h2 {
-            font-size: 0.95rem;
-            color: var(--retro-teal);
-            text-shadow: 1px 1px 0 #000;
+            font-size: 1rem;
+            font-weight: 900;
+            color: var(--anime-gold);
         }
 
-        .status-tag {
+        .chart-pill {
             font-size: 0.78rem;
-            background: #181425;
-            border: 1px solid var(--retro-green);
-            color: var(--retro-green);
-            padding: 2px 8px;
-            font-weight: 700;
+            background: var(--anime-green);
+            color: var(--ink-black);
+            border: 2px solid var(--ink-black);
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-weight: 900;
         }
 
         .bars-grid {
@@ -226,7 +204,7 @@
             height: 125px;
             align-items: end;
             padding-bottom: 8px;
-            border-bottom: 2px solid var(--border-light);
+            border-bottom: 3px solid var(--ink-black);
         }
 
         .bar-col {
@@ -237,19 +215,20 @@
             justify-content: flex-end;
         }
 
-        .bar-val {
-            font-family: 'Press Start 2P', monospace;
-            font-size: 0.6rem;
-            color: var(--text-light);
-            margin-bottom: 6px;
+        .bar-num {
+            font-size: 0.78rem;
+            font-weight: 900;
+            margin-bottom: 5px;
         }
 
         .bar-slot {
-            width: 34px;
+            width: 36px;
             height: 85px;
-            background: #141824;
-            border: 2px solid #5a6988;
+            background: #131720;
+            border: 2.5px solid var(--ink-black);
+            border-radius: 8px;
             position: relative;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
@@ -257,23 +236,17 @@
 
         .bar-plan {
             width: 100%;
-            background: rgba(139, 155, 180, 0.25);
+            background: rgba(148, 163, 184, 0.25);
             position: absolute;
             bottom: 0;
         }
 
         .bar-fill {
             width: 100%;
-            background: repeating-linear-gradient(
-                0deg,
-                var(--retro-green),
-                var(--retro-green) 6px,
-                #3e8948 6px,
-                #3e8948 10px
-            );
+            background: linear-gradient(180deg, var(--anime-gold), var(--anime-orange));
             position: relative;
             z-index: 2;
-            transition: height 0.3s steps(6);
+            transition: height 0.35s ease;
         }
 
         .bar-names {
@@ -282,48 +255,49 @@
             gap: 12px;
             text-align: center;
             margin-top: 8px;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--text-dim);
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--text-muted);
         }
 
         /* Medication Cards */
         .med-list {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
         }
 
         .med-card {
-            background: var(--bg-box);
-            border: 3px solid #5a6988;
+            background: var(--bg-card);
+            border: 3px solid var(--ink-black);
+            border-radius: 14px;
             padding: 12px;
             display: flex;
             align-items: center;
             gap: 10px;
-            box-shadow: 0 3px 0 #0d0b14;
+            box-shadow: 3px 3px 0 var(--ink-black);
         }
 
         .med-card.taken {
             opacity: 0.6;
-            border-color: var(--retro-green);
-            background: #1c2233;
+            background: #1b2230;
         }
 
         .med-card.taken .med-name {
             text-decoration: line-through;
-            color: var(--text-dim);
+            color: var(--text-muted);
         }
 
-        .time-tag {
-            font-family: 'Press Start 2P', monospace;
-            font-size: 0.68rem;
-            background: #141824;
-            border: 2px solid var(--retro-teal);
-            color: var(--retro-teal);
-            padding: 8px 6px;
+        .time-badge {
+            background: var(--anime-gold);
+            color: var(--ink-black);
+            border: 2px solid var(--ink-black);
+            font-weight: 900;
+            font-size: 0.92rem;
+            padding: 7px 10px;
+            border-radius: 10px;
+            min-width: 62px;
             text-align: center;
-            min-width: 64px;
         }
 
         .med-info {
@@ -332,29 +306,30 @@
         }
 
         .med-name {
-            font-weight: 800;
-            font-size: 1.02rem;
+            font-weight: 900;
+            font-size: 1.05rem;
             margin-bottom: 2px;
         }
 
         .med-notes {
-            font-size: 0.8rem;
-            color: var(--text-dim);
+            font-size: 0.82rem;
+            color: var(--text-muted);
         }
 
         .stock-lbl {
             display: inline-block;
-            font-size: 0.7rem;
-            background: #141824;
-            padding: 2px 6px;
-            margin-top: 4px;
-            color: var(--text-dim);
+            font-size: 0.72rem;
+            background: #151922;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-top: 5px;
+            color: var(--text-muted);
+            font-weight: 700;
         }
 
         .stock-lbl.low {
-            color: var(--retro-red);
-            border: 1px solid var(--retro-red);
-            font-weight: 700;
+            color: #fff;
+            background: var(--anime-red);
         }
 
         .actions {
@@ -366,8 +341,9 @@
         .btn-act {
             width: 34px;
             height: 34px;
-            background: var(--bg-inner);
-            border: 2px solid var(--border-light);
+            background: var(--bg-panel);
+            border: 2px solid var(--ink-black);
+            border-radius: 8px;
             color: #fff;
             cursor: pointer;
             font-size: 0.9rem;
@@ -377,12 +353,13 @@
         }
 
         .btn-check {
-            width: 38px;
-            height: 38px;
-            border: 3px solid var(--retro-gold);
-            background: #141824;
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--ink-black);
+            border-radius: 10px;
+            background: #151922;
             color: transparent;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             font-weight: 900;
             cursor: pointer;
             display: flex;
@@ -391,102 +368,108 @@
         }
 
         .med-card.taken .btn-check {
-            background: var(--retro-green);
-            border-color: #fff;
-            color: #141824;
+            background: var(--anime-green);
+            color: var(--ink-black);
         }
 
         .fab-add {
             position: fixed;
             bottom: 22px;
             left: 22px;
-            background: var(--retro-red);
+            background: var(--anime-orange);
             color: #fff;
-            border: 3px solid #fff;
-            padding: 12px 18px;
+            border: 3px solid var(--ink-black);
+            border-radius: 14px;
+            padding: 13px 20px;
             font-size: 0.95rem;
             font-weight: 900;
-            box-shadow: 0 4px 0 #000;
+            box-shadow: 4px 4px 0 var(--ink-black);
             cursor: pointer;
             z-index: 90;
         }
 
-        /* 90s Barbar Runner Game */
-        .game-wrapper {
-            padding: 12px;
+        /* Disease Boss Battle Arena */
+        .arena-box {
+            padding: 14px;
             text-align: center;
         }
 
-        .hud-bar {
+        .boss-hud {
+            background: #12161f;
+            border: 2.5px solid var(--ink-black);
+            border-radius: 12px;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+        }
+
+        .boss-top {
             display: flex;
             justify-content: space-between;
-            background: #120f1d;
-            border: 2px solid #5a6988;
-            padding: 8px 12px;
-            margin-bottom: 10px;
             font-size: 0.85rem;
-            font-weight: 700;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .hp-bar-bg {
+            width: 100%;
+            height: 12px;
+            background: #283042;
+            border: 2px solid var(--ink-black);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .hp-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--anime-red), #ff7675);
+            width: 100%;
+            transition: width 0.2s;
         }
 
         canvas {
-            background: #120f1d;
-            border: 3px solid var(--border-light);
+            background: linear-gradient(180deg, #1a2436 0%, #2a3954 65%, #2d4a3e 65%, #1e332a 100%);
+            border: 3px solid var(--ink-black);
+            border-radius: 12px;
             width: 100%;
-            max-width: 420px;
-            height: 260px;
+            max-width: 400px;
+            height: 340px;
             display: block;
             margin: 0 auto;
             touch-action: none;
         }
 
-        .controls-row {
+        .battle-actions {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
             margin-top: 12px;
         }
 
-        .arcade-btn {
-            padding: 16px 10px;
-            font-size: 1rem;
+        .shonen-btn {
+            padding: 13px 10px;
+            font-size: 0.92rem;
             font-weight: 900;
-            border: 3px solid #fff;
-            color: #fff;
-            cursor: pointer;
-            box-shadow: 0 4px 0 #000;
-            user-select: none;
-        }
-
-        .arcade-btn:active {
-            transform: translateY(3px);
-            box-shadow: 0 1px 0 #000;
-        }
-
-        .btn-jump { background: var(--retro-teal); color: #120f1d; }
-        .btn-throw { background: var(--retro-red); }
-
-        .shield-btn {
-            width: 100%;
-            margin-top: 10px;
-            padding: 10px;
-            background: var(--bg-inner);
-            border: 2px solid var(--retro-gold);
-            color: var(--retro-gold);
-            font-weight: 800;
+            border: 3px solid var(--ink-black);
+            border-radius: 12px;
+            box-shadow: 3px 3px 0 var(--ink-black);
             cursor: pointer;
         }
 
-        .shield-btn:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
+        .shonen-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0 var(--ink-black);
         }
+
+        .btn-start { background: var(--anime-green); color: var(--ink-black); width: 100%; margin-top: 10px; }
+        .btn-ult { background: var(--anime-gold); color: var(--ink-black); grid-column: span 2; }
+        .btn-ult:disabled { opacity: 0.45; cursor: not-allowed; }
 
         /* Modal */
         .modal {
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(10, 8, 18, 0.85);
+            background: rgba(12, 14, 20, 0.85);
             z-index: 200;
             align-items: center;
             justify-content: center;
@@ -503,23 +486,26 @@
 
         .modal-content h2 {
             margin-bottom: 14px;
-            color: var(--retro-gold);
-            font-size: 1.1rem;
+            color: var(--anime-gold);
+            font-size: 1.15rem;
+            font-weight: 900;
         }
 
         .form-group { margin-bottom: 12px; }
         .form-group label {
             display: block;
-            font-size: 0.8rem;
-            color: var(--text-dim);
+            font-size: 0.82rem;
+            color: var(--text-muted);
             margin-bottom: 4px;
+            font-weight: 700;
         }
 
         .form-group input {
             width: 100%;
             padding: 10px;
-            background: #141824;
-            border: 2px solid #5a6988;
+            background: #131720;
+            border: 2.5px solid var(--ink-black);
+            border-radius: 8px;
             color: #fff;
             font-size: 0.95rem;
         }
@@ -533,8 +519,9 @@
         .btn-m {
             flex: 1;
             padding: 11px;
-            border: 2px solid #fff;
-            font-weight: 800;
+            border: 2.5px solid var(--ink-black);
+            border-radius: 10px;
+            font-weight: 900;
             cursor: pointer;
         }
 
@@ -543,16 +530,18 @@
             top: 75px;
             left: 50%;
             transform: translateX(-50%);
-            background: #120f1d;
-            border: 2px solid var(--retro-gold);
-            color: var(--retro-gold);
-            padding: 8px 16px;
-            font-size: 0.85rem;
-            font-weight: 800;
+            background: var(--anime-gold);
+            border: 3px solid var(--ink-black);
+            color: var(--ink-black);
+            padding: 8px 18px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            font-weight: 900;
             z-index: 300;
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.2s;
+            box-shadow: 3px 3px 0 var(--ink-black);
         }
 
         .toast.show { opacity: 1; }
@@ -562,96 +551,96 @@
 
 <header>
     <div class="header-inner">
-        <div>
-            <div class="pixel-title">BARBAR MED 94</div>
-            <div class="sub-date" id="dateDisplay"></div>
+        <div class="title-wrap">
+            <h1>ברבר נגד המחלה!</h1>
+            <p id="dateDisplay"></p>
         </div>
-        <div class="scroll-badge" title="מגילות כוח שברבר אסף">
-            📜 <span id="scrollsDisplay">2</span>
+        <div class="chakra-badge" title="מכות מחץ שנצברו מנטילת תרופות">
+            🔥 <span id="powerDisplay">2</span>
         </div>
     </div>
 </header>
 
 <div style="padding: 0 16px;">
-    <!-- 90s Anime Companion Dialogue Box: BARBAR -->
-    <div class="retro-box barbar-dialogue-box" onclick="barbarSpeakRandom()">
-        <div class="barbar-portrait" id="barbarPortrait">
-            <!-- Classic 90s Anime Illustration of Barbar (Chubby boy, curly hair, freckles) -->
-            <svg width="72" height="72" viewBox="0 0 80 80">
-                <!-- Background sky -->
-                <rect width="80" height="80" fill="#1d243b"/>
-                <!-- Chubby Shoulders & Anime Tunic -->
-                <path d="M12 80 C12 62, 68 62, 68 80 Z" fill="#2563eb" stroke="#0f172a" stroke-width="2.5"/>
-                <path d="M30 63 L40 73 L50 63" fill="#fee761" stroke="#0f172a" stroke-width="2"/>
+    <!-- 90s Shonen Anime Companion: BARBAR -->
+    <div class="anime-box barbar-card" onclick="barbarSpeakRandom()">
+        <div class="barbar-avatar">
+            <!-- Hand-drawn 90s Shonen Anime Style SVG of Barbar -->
+            <svg width="76" height="76" viewBox="0 0 100 100">
+                <!-- Sky & Speed Lines -->
+                <rect width="100" height="100" fill="#38bdf8"/>
+                <path d="M0 20 L100 0 L100 35 Z" fill="#7dd3fc" opacity="0.5"/>
                 
-                <!-- Curly Hair Back Volume -->
-                <circle cx="20" cy="34" r="11" fill="#4a2511" stroke="#0f172a" stroke-width="2"/>
-                <circle cx="60" cy="34" r="11" fill="#4a2511" stroke="#0f172a" stroke-width="2"/>
-                <circle cx="24" cy="20" r="11" fill="#4a2511" stroke="#0f172a" stroke-width="2"/>
-                <circle cx="56" cy="20" r="11" fill="#4a2511" stroke="#0f172a" stroke-width="2"/>
+                <!-- Chubby Shonen Hero Jacket (Orange & Blue like early Naruto/Goku) -->
+                <path d="M12 100 C12 74, 88 74, 88 100 Z" fill="#ff6b2b" stroke="#0c0e14" stroke-width="3.5"/>
+                <path d="M35 76 L50 92 L65 76" fill="#1e293b" stroke="#0c0e14" stroke-width="3"/>
+                <!-- High Anime Collar -->
+                <path d="M26 74 L34 64 L44 76 Z" fill="#ffffff" stroke="#0c0e14" stroke-width="3"/>
+                <path d="M74 74 L66 64 L56 76 Z" fill="#ffffff" stroke="#0c0e14" stroke-width="3"/>
 
-                <!-- Chubby Round Anime Face -->
-                <path d="M22 32 C20 50, 26 62, 40 62 C54 62, 60 50, 58 32 C58 20, 22 20, 22 32 Z" fill="#ffdbac" stroke="#0f172a" stroke-width="2.5"/>
-                <!-- Chubby Cheeks Highlight -->
-                <ellipse cx="27" cy="47" rx="4.5" ry="2.5" fill="#fca5a5" opacity="0.75"/>
-                <ellipse cx="53" cy="47" rx="4.5" ry="2.5" fill="#fca5a5" opacity="0.75"/>
+                <!-- Fluffy Brown Curly Hair (Back) -->
+                <circle cx="22" cy="40" r="14" fill="#5c2e16" stroke="#0c0e14" stroke-width="3"/>
+                <circle cx="78" cy="40" r="14" fill="#5c2e16" stroke="#0c0e14" stroke-width="3"/>
+                <circle cx="28" cy="22" r="14" fill="#5c2e16" stroke="#0c0e14" stroke-width="3"/>
+                <circle cx="72" cy="22" r="14" fill="#5c2e16" stroke="#0c0e14" stroke-width="3"/>
+
+                <!-- Chubby Round Face -->
+                <path d="M25 36 C22 58, 30 74, 50 74 C70 74, 78 58, 75 36 C75 20, 25 20, 25 36 Z" fill="#ffdbac" stroke="#0c0e14" stroke-width="3.5"/>
+                <!-- Cel-shaded chin shadow -->
+                <path d="M32 68 Q50 75 68 68 Q50 71 32 68 Z" fill="#e0ac69"/>
 
                 <!-- Freckles (נמשים) -->
-                <circle cx="26" cy="44" r="1.2" fill="#9a3412"/>
-                <circle cx="29" cy="46" r="1.2" fill="#9a3412"/>
-                <circle cx="25" cy="47" r="1.2" fill="#9a3412"/>
-                <circle cx="54" cy="44" r="1.2" fill="#9a3412"/>
-                <circle cx="51" cy="46" r="1.2" fill="#9a3412"/>
-                <circle cx="55" cy="47" r="1.2" fill="#9a3412"/>
+                <circle cx="31" cy="53" r="1.6" fill="#7c2d12"/>
+                <circle cx="35" cy="55" r="1.6" fill="#7c2d12"/>
+                <circle cx="30" cy="57" r="1.6" fill="#7c2d12"/>
+                <circle cx="69" cy="53" r="1.6" fill="#7c2d12"/>
+                <circle cx="65" cy="55" r="1.6" fill="#7c2d12"/>
+                <circle cx="70" cy="57" r="1.6" fill="#7c2d12"/>
 
-                <!-- Classic 90s Big Anime Eyes -->
-                <ellipse cx="32" cy="38" rx="4" ry="5" fill="#0f172a"/>
-                <circle cx="30.8" cy="36" r="1.8" fill="#ffffff"/>
-                <circle cx="33" cy="40" r="0.9" fill="#ffffff"/>
+                <!-- Determined 90s Shonen Eyes (Hunter x Hunter / One Piece style) -->
+                <path d="M31 43 Q39 39 44 44 Q39 49 31 46 Z" fill="#ffffff" stroke="#0c0e14" stroke-width="2.5"/>
+                <circle cx="38" cy="44" r="3.2" fill="#0c0e14"/>
+                <circle cx="37" cy="42.8" r="1.2" fill="#ffffff"/>
 
-                <ellipse cx="48" cy="38" rx="4" ry="5" fill="#0f172a"/>
-                <circle cx="46.8" cy="36" r="1.8" fill="#ffffff"/>
-                <circle cx="49" cy="40" r="0.9" fill="#ffffff"/>
+                <path d="M69 43 Q61 39 56 44 Q61 49 69 46 Z" fill="#ffffff" stroke="#0c0e14" stroke-width="2.5"/>
+                <circle cx="62" cy="44" r="3.2" fill="#0c0e14"/>
+                <circle cx="61" cy="42.8" r="1.2" fill="#ffffff"/>
 
-                <!-- Eyebrows -->
-                <path d="M27 31 Q32 29 36 31" stroke="#3b1d0e" stroke-width="2" fill="none" stroke-linecap="round"/>
-                <path d="M44 31 Q48 29 53 31" stroke="#3b1d0e" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <!-- Bold Shonen Eyebrows -->
+                <path d="M30 37 L44 40" stroke="#0c0e14" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M70 37 L56 40" stroke="#0c0e14" stroke-width="3.2" stroke-linecap="round"/>
 
-                <!-- Cute Nose & Cheerful Anime Mouth -->
-                <path d="M39 42 L41 44 L39 45" stroke="#b45309" stroke-width="1.5" fill="none"/>
-                <path id="barbarMouth" d="M33 50 Q40 57 47 50 Z" fill="#e11d48" stroke="#0f172a" stroke-width="1.8"/>
+                <!-- Big Confident Grin (Luffy / Naruto grin) -->
+                <path d="M38 57 Q50 67 62 57 Z" fill="#ffffff" stroke="#0c0e14" stroke-width="2.5"/>
+                <line x1="40" y1="60" x2="60" y2="60" stroke="#0c0e14" stroke-width="1.5"/>
 
-                <!-- Red Anime Headband -->
-                <path d="M21 25 Q40 22 59 25 L59 29 Q40 26 21 29 Z" fill="#e43b44" stroke="#0f172a" stroke-width="1.8"/>
-
-                <!-- Curly Hair Bangs (תלתלים מקדימה) -->
-                <circle cx="24" cy="21" r="7.5" fill="#5c2e16" stroke="#0f172a" stroke-width="2"/>
-                <circle cx="34" cy="17" r="8" fill="#5c2e16" stroke="#0f172a" stroke-width="2"/>
-                <circle cx="46" cy="17" r="8" fill="#5c2e16" stroke="#0f172a" stroke-width="2"/>
-                <circle cx="56" cy="21" r="7.5" fill="#5c2e16" stroke="#0f172a" stroke-width="2"/>
-                <circle cx="40" cy="12" r="7" fill="#5c2e16" stroke="#0f172a" stroke-width="2"/>
+                <!-- Curly Hair Bangs (Front Curls) -->
+                <circle cx="28" cy="24" r="9.5" fill="#6f371b" stroke="#0c0e14" stroke-width="3"/>
+                <circle cx="42" cy="19" r="10.5" fill="#6f371b" stroke="#0c0e14" stroke-width="3"/>
+                <circle cx="58" cy="19" r="10.5" fill="#6f371b" stroke="#0c0e14" stroke-width="3"/>
+                <circle cx="72" cy="24" r="9.5" fill="#6f371b" stroke="#0c0e14" stroke-width="3"/>
+                <circle cx="50" cy="13" r="9" fill="#6f371b" stroke="#0c0e14" stroke-width="3"/>
             </svg>
         </div>
-        <div class="barbar-speech">
-            <span class="barbar-name-tag">ברבר (Barbar)</span>
-            <div class="barbar-text" id="barbarMessage">היי! אני ברבר! בוא נבדוק איזו תרופה צריך לקחת עכשיו.</div>
+        <div class="speech-area">
+            <span class="name-plate">ברבר</span>
+            <div class="speech-text" id="barbarSpeech">היי! אני ברבר! בוא ניקח את התרופות ונחסל את מפלצת המחלה!</div>
         </div>
-        <span class="next-arrow">▼</span>
     </div>
 </div>
 
 <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('meds')">💊 תרופות וגרף</button>
-    <button class="tab-btn" onclick="switchTab('game')">🏃‍♂️ הריצה של ברבר</button>
+    <button class="tab-btn" onclick="switchTab('game')">⚔️ הילחם במחלה!</button>
 </div>
 
 <div class="container">
     <!-- Medications & Bar Chart View -->
     <div id="medsView" class="view active">
-        <div class="retro-box chart-panel">
+        <div class="anime-box chart-panel">
             <div class="chart-top">
-                <h2>📊 מדד תרופות יומי</h2>
-                <span id="summaryTag" class="status-tag">0/0 הושלמו</span>
+                <h2>📊 גרף תרופות יומי</h2>
+                <span id="summaryTag" class="chart-pill">0/0 הושלמו</span>
             </div>
             <div class="bars-grid" id="barsGrid"></div>
             <div class="bar-names">
@@ -666,36 +655,39 @@
         <button class="fab-add" onclick="openModal()">+ הוסף תרופה</button>
     </div>
 
-    <!-- 90s Barbar Rooftop Runner Game -->
+    <!-- Fight the Disease Boss Game -->
     <div id="gameView" class="view">
-        <div class="retro-box game-wrapper">
-            <div class="hud-bar">
-                <span>ניקוד: <strong id="scoreVal" style="color:var(--retro-teal)">0</strong></span>
-                <span>שיא: <strong id="highScoreVal" style="color:var(--retro-gold)">0</strong></span>
-                <span>מגן: <strong id="shieldStatus" style="color:var(--retro-green)">כבוי</strong></span>
+        <div class="anime-box arena-box">
+            <div class="boss-hud">
+                <div class="boss-top">
+                    <span id="bossName" style="color:var(--anime-red)">👹 שד הווירוס (שלב 1)</span>
+                    <span id="bossHpLabel">100 / 100 HP</span>
+                </div>
+                <div class="hp-bar-bg">
+                    <div id="bossHpBar" class="hp-bar-fill"></div>
+                </div>
             </div>
 
-            <canvas id="ninjaCanvas" width="420" height="260"></canvas>
+            <canvas id="battleCanvas" width="400" height="340"></canvas>
 
-            <button id="startBtn" class="arcade-btn btn-jump" style="width:100%; margin-top:10px; padding:12px;" onclick="startGame()">
-                ▶ רוץ עם ברבר! (Start)
+            <button id="startBattleBtn" class="shonen-btn btn-start" onclick="startBattle()">
+                ⚔️ התחל קרב נגד המחלה!
             </button>
 
-            <div id="playControls" class="controls-row" style="display:none;">
-                <button class="arcade-btn btn-jump" onpointerdown="jumpNinja()">⬆️ קפוץ</button>
-                <button class="arcade-btn btn-throw" onpointerdown="throwShuriken()">✴️ זרוק כוכב</button>
+            <div id="battleControls" class="battle-actions" style="display:none;">
+                <button class="shonen-btn" style="background:var(--anime-blue); color:#0c0e14;" onpointerdown="moveBarbar(-35)">◀ זוז שמאלה</button>
+                <button class="shonen-btn" style="background:var(--anime-blue); color:#0c0e14;" onpointerdown="moveBarbar(35)">זוז ימינה ▶</button>
+                <button id="ultBtn" class="shonen-btn btn-ult" onclick="fireUltimate()">
+                    🔥 מתקפת-על רפואית! (עלות: 1 🔥 | מוריד 50% מהמחלה!)
+                </button>
             </div>
-
-            <button id="useScrollBtn" class="shield-btn" onclick="activateShield()">
-                📜 הפעל מגן לברבר (עלות: 1 מגילה | מציל מפגיעה!)
-            </button>
         </div>
     </div>
 </div>
 
 <!-- Modal -->
 <div id="medModal" class="modal">
-    <div class="retro-box modal-content">
+    <div class="anime-box modal-content">
         <h2 id="modalTitle">הוספת תרופה</h2>
         <input type="hidden" id="editId">
         <div class="form-group">
@@ -716,7 +708,7 @@
         </div>
         <div class="modal-btns">
             <button class="btn-m" style="background:#3a4466; color:#fff;" onclick="closeModal()">ביטול</button>
-            <button class="btn-m" style="background:var(--retro-green); color:#120f1d;" onclick="saveMed()">שמור</button>
+            <button class="btn-m" style="background:var(--anime-green); color:#0c0e14;" onclick="saveMed()">שמור</button>
         </div>
     </div>
 </div>
@@ -726,13 +718,13 @@
 <script>
     let state = {
         meds: [],
-        scrolls: 2,
-        highScore: 0,
+        power: 2,
+        stage: 1,
         lastDate: new Date().toDateString()
     };
 
     function loadState() {
-        const saved = localStorage.getItem('barbarMed94');
+        const saved = localStorage.getItem('barbarShonenData');
         if (saved) {
             state = JSON.parse(saved);
         } else {
@@ -753,7 +745,7 @@
     }
 
     function saveState() {
-        localStorage.setItem('barbarMed94', JSON.stringify(state));
+        localStorage.setItem('barbarShonenData', JSON.stringify(state));
         updateUI();
     }
 
@@ -761,40 +753,39 @@
         const t = document.getElementById('toast');
         t.textContent = msg;
         t.classList.add('show');
-        setTimeout(() => t.classList.remove('show'), 2200);
+        setTimeout(() => t.classList.remove('show'), 2300);
     }
 
-    // --- Barbar Reminder Dialogue System ---
-    function updateBarbarReminder() {
-        const msgEl = document.getElementById('barbarMessage');
+    function updateBarbarSpeech() {
+        const el = document.getElementById('barbarSpeech');
         const sorted = [...state.meds].sort((a, b) => (a.time || '00:00').localeCompare(b.time || '00:00'));
         const pending = sorted.filter(m => !m.taken);
 
         if (sorted.length === 0) {
-            msgEl.textContent = 'היי! אני ברבר! תוסיף לי תרופות למטה ואני אדאג להזכיר לך בזמן!';
+            el.textContent = 'היי! אני ברבר! תוסיף לי תרופות למטה כדי שנטען כוח להביס את המחלה!';
         } else if (pending.length === 0) {
-            msgEl.textContent = 'יש!! סיימנו את כל התרופות להיום! אני גאה בך, בוא נשחק קצת!';
+            el.textContent = 'מעולה!! לקחנו את כל התרופות להיום! אני בשיא הכוח, בוא נביס את הבוס!';
         } else {
-            const nextMed = pending[0];
-            msgEl.innerHTML = `תזכורת מברבר: אל תשכח לקחת <strong style="color:var(--retro-gold)">${nextMed.name}</strong> בשעה <strong style="color:var(--retro-teal)">${nextMed.time}</strong>!`;
+            const next = pending[0];
+            el.innerHTML = `הגיע הזמן ל-<strong style="color:var(--anime-gold)">${next.name}</strong> (${next.time})! קח אותה כדי לטעון לי מתקפת-על!`;
         }
     }
 
     function barbarSpeakRandom() {
         const sorted = [...state.meds].sort((a, b) => (a.time || '00:00').localeCompare(b.time || '00:00'));
         const pending = sorted.filter(m => !m.taken);
-        const msgEl = document.getElementById('barbarMessage');
+        const el = document.getElementById('barbarSpeech');
 
         if (pending.length > 0) {
             const m = pending[Math.floor(Math.random() * pending.length)];
-            const quotes = [
-                `הלו! ברבר מזכיר: מחכה לך "${m.name}" של שעה ${m.time}!`,
-                `אל תיתן לי לחכות סתם – בוא ניקח את "${m.name}" (${m.time}) ונקבל מגילת כוח!`,
-                `בריאות זה כוח! קח את "${m.name}" של ${m.time} ונעלה שלב!`
+            const lines = [
+                `אני לא מוותר למחלה! בוא ניקח את "${m.name}" של שעה ${m.time}!`,
+                `התלתלים שלי מרגישים שהגיע הזמן ל-"${m.name}" (${m.time})!`,
+                `כל כדור של "${m.name}" מחליש את שד המחלה! קדימה!`
             ];
-            msgEl.textContent = quotes[Math.floor(Math.random() * quotes.length)];
+            el.textContent = lines[Math.floor(Math.random() * lines.length)];
         } else {
-            msgEl.textContent = 'הכל נלקח להיום! התלתלים שלי קופצים מרוב שמחה!';
+            el.textContent = 'אנחנו בלתי מנוצחים היום! כל התרופות נלקחו!';
         }
     }
 
@@ -825,7 +816,7 @@
             const dH = (s.done / max) * 100;
             grid.innerHTML += `
                 <div class="bar-col">
-                    <span class="bar-val">${s.done}/${s.plan}</span>
+                    <span class="bar-num">${s.done}/${s.plan}</span>
                     <div class="bar-slot">
                         <div class="bar-plan" style="height:${pH}%"></div>
                         <div class="bar-fill" style="height:${dH}%"></div>
@@ -840,13 +831,12 @@
 
     function updateUI() {
         document.getElementById('dateDisplay').textContent = new Date().toLocaleDateString('he-IL', {
-            weekday: 'short', day: 'numeric', month: 'short'
+            weekday: 'long', day: 'numeric', month: 'short'
         });
-        document.getElementById('scrollsDisplay').textContent = state.scrolls;
-        document.getElementById('highScoreVal').textContent = state.highScore;
-        document.getElementById('useScrollBtn').disabled = state.scrolls < 1 || hasShield;
+        document.getElementById('powerDisplay').textContent = state.power;
+        document.getElementById('ultBtn').disabled = state.power < 1;
 
-        updateBarbarReminder();
+        updateBarbarSpeech();
         renderChart();
 
         const sorted = [...state.meds].sort((a, b) => (a.time || '00:00').localeCompare(b.time || '00:00'));
@@ -854,13 +844,13 @@
         list.innerHTML = '';
 
         if (sorted.length === 0) {
-            list.innerHTML = `<div style="text-align:center; padding:30px; color:var(--text-dim);">אין תרופות. לחץ על "+ הוסף תרופה"</div>`;
+            list.innerHTML = `<div style="text-align:center; padding:30px; color:var(--text-muted);">אין תרופות ברשימה. לחץ על "+ הוסף תרופה"</div>`;
         } else {
             sorted.forEach(m => {
                 const low = m.stock <= 5;
                 list.innerHTML += `
                     <div class="med-card ${m.taken ? 'taken' : ''}">
-                        <div class="time-tag">${m.time || '08:00'}</div>
+                        <div class="time-badge">${m.time || '08:00'}</div>
                         <div class="med-info">
                             <div class="med-name">${m.name}</div>
                             <div class="med-notes">${m.notes || ''}</div>
@@ -883,12 +873,12 @@
         if (!m.taken) {
             m.taken = true;
             if (m.stock > 0) m.stock--;
-            state.scrolls++;
-            showToast('ברבר שמח! קיבלת +1 📜 מגילת כוח!');
+            state.power++;
+            showToast('ברבר התחזק! +1 🔥 מתקפת-על לקרב!');
         } else {
             m.taken = false;
             m.stock++;
-            state.scrolls = Math.max(0, state.scrolls - 1);
+            state.power = Math.max(0, state.power - 1);
         }
         saveState();
     }
@@ -949,287 +939,325 @@
         if (tab === 'meds') {
             document.querySelectorAll('.tab-btn')[0].classList.add('active');
             document.getElementById('medsView').classList.add('active');
-            running = false;
+            inBattle = false;
         } else {
             document.querySelectorAll('.tab-btn')[1].classList.add('active');
             document.getElementById('gameView').classList.add('active');
-            drawTitleScreen();
+            setupBossUI();
+            drawIdleArena();
         }
     }
 
-    // --- 90s Barbar Rooftop Runner Game ---
-    const canvas = document.getElementById('ninjaCanvas');
+    // --- Shonen Battle vs Disease Boss ---
+    const canvas = document.getElementById('battleCanvas');
     const ctx = canvas.getContext('2d');
-    const GROUND_Y = 215;
 
-    let running = false;
-    let score = 0;
-    let speed = 4.2;
-    let hasShield = false;
-    let ninja = { x: 55, y: GROUND_Y, vy: 0, jumps: 0 };
-    let shurikens = [];
-    let obstacles = [];
-    let stars = [];
-    let spawnTimer = 0;
-    let frameCount = 0;
+    const diseaseBosses = [
+        { name: 'שד הצינון', color: '#8b5cf6', eye: '#fde047' },
+        { name: 'מפלצת החום', color: '#ef4444', eye: '#ffffff' },
+        { name: 'אדון הדלקת', color: '#ec4899', eye: '#38bdf8' },
+        { name: 'מלך הווירוסים', color: '#10b981', eye: '#facc15' }
+    ];
 
-    for (let i = 0; i < 25; i++) {
-        stars.push({ x: Math.random() * 420, y: Math.random() * 140, s: Math.random() > 0.5 ? 2 : 1 });
+    let inBattle = false;
+    let barbarX = 200;
+    let barbarHp = 100;
+    let boss = { x: 200, dir: 2.2, hp: 100, maxHp: 100 };
+    let medShots = [];
+    let germShots = [];
+    let explosions = [];
+    let shootTimer = 0;
+    let bossAttackTimer = 0;
+
+    function setupBossUI() {
+        const bData = diseaseBosses[(state.stage - 1) % diseaseBosses.length];
+        boss.maxHp = 100 + (state.stage - 1) * 40;
+        boss.hp = boss.maxHp;
+        document.getElementById('bossName').textContent = `👹 ${bData.name} (שלב ${state.stage})`;
+        updateBossHpBar();
     }
 
-    function activateShield() {
-        if (state.scrolls < 1 || hasShield) return;
-        state.scrolls--;
-        hasShield = true;
-        document.getElementById('shieldStatus').textContent = 'פעיל!';
-        saveState();
-        showToast('📜 מגן עשן הופעל לברבר!');
+    function updateBossHpBar() {
+        const pct = Math.max(0, (boss.hp / boss.maxHp) * 100);
+        document.getElementById('bossHpBar').style.width = pct + '%';
+        document.getElementById('bossHpLabel').textContent = `${Math.max(0, Math.round(boss.hp))} / ${boss.maxHp} HP`;
     }
 
-    function startGame() {
-        running = true;
-        score = 0;
-        speed = 4.2;
-        ninja = { x: 55, y: GROUND_Y, vy: 0, jumps: 0 };
-        shurikens = [];
-        obstacles = [];
-        spawnTimer = 0;
-        document.getElementById('startBtn').style.display = 'none';
-        document.getElementById('playControls').style.display = 'grid';
-        requestAnimationFrame(loop);
+    function moveBarbar(dx) {
+        if (!inBattle) return;
+        barbarX = Math.max(35, Math.min(canvas.width - 35, barbarX + dx));
     }
 
-    function jumpNinja() {
-        if (!running) return;
-        if (ninja.jumps < 2) {
-            ninja.vy = -10.5;
-            ninja.jumps++;
-        }
-    }
+    canvas.addEventListener('touchmove', e => {
+        if (!inBattle) return;
+        e.preventDefault();
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.touches[0].clientX - rect.left) * (canvas.width / rect.width);
+        barbarX = Math.max(35, Math.min(canvas.width - 35, x));
+    }, { passive: false });
 
-    function throwShuriken() {
-        if (!running) return;
-        if (shurikens.length < 3) {
-            shurikens.push({ x: ninja.x + 22, y: ninja.y - 18 });
-        }
-    }
-
-    window.addEventListener('keydown', e => {
-        if (!running) return;
-        if (e.code === 'Space' || e.code === 'ArrowUp') jumpNinja();
-        if (e.code === 'KeyZ' || e.code === 'ArrowRight') throwShuriken();
+    canvas.addEventListener('mousemove', e => {
+        if (!inBattle) return;
+        const rect = canvas.getBoundingClientRect();
+        const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+        barbarX = Math.max(35, Math.min(canvas.width - 35, x));
     });
 
-    // Draw Barbar in Pixel Art (Chubby body, curly hair, freckles)
-    function drawPixelBarbar(x, y, frame) {
-        // Chubby Blue Tunic Body
-        ctx.fillStyle = '#2563eb';
-        ctx.fillRect(x - 11, y - 27, 22, 19);
-        // Gold Belt
-        ctx.fillStyle = '#fee761';
-        ctx.fillRect(x - 11, y - 14, 22, 3);
+    function fireUltimate() {
+        if (!inBattle || state.power < 1) return;
+        state.power--;
+        saveState();
+        const dmg = Math.round(boss.maxHp * 0.5);
+        boss.hp -= dmg;
+        updateBossHpBar();
+        createBurst(boss.x, 75, '#ffd13b', 22);
+        showToast(`🔥 מתקפת-על! הורדת ${dmg} נזק למחלה!`);
+    }
 
-        // Legs running
-        ctx.fillStyle = '#1e293b';
-        if (ninja.y < GROUND_Y) {
-            ctx.fillRect(x - 9, y - 8, 7, 8);
-            ctx.fillRect(x + 2, y - 10, 7, 8);
-        } else {
-            const step = Math.floor(frame / 5) % 2 === 0;
-            ctx.fillRect(step ? x - 9 : x - 2, y - 8, 7, 8);
-            ctx.fillRect(step ? x + 2 : x - 7, y - 8, 7, 8);
+    function startBattle() {
+        inBattle = true;
+        barbarX = 200;
+        barbarHp = 100;
+        medShots = [];
+        germShots = [];
+        explosions = [];
+        setupBossUI();
+        document.getElementById('startBattleBtn').style.display = 'none';
+        document.getElementById('battleControls').style.display = 'grid';
+        requestAnimationFrame(battleLoop);
+    }
+
+    function createBurst(x, y, color, count = 10) {
+        for (let i = 0; i < count; i++) {
+            explosions.push({
+                x, y,
+                vx: (Math.random() - 0.5) * 8,
+                vy: (Math.random() - 0.5) * 8,
+                life: 20,
+                color
+            });
         }
+    }
 
-        // Round Chubby Head
+    // Draw Anime Barbar on Canvas
+    function drawBarbarHero(x, y) {
+        // Orange Shonen Jacket
+        ctx.fillStyle = '#ff6b2b';
+        ctx.strokeStyle = '#0c0e14';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(x - 16, y - 28, 32, 26, 8);
+        ctx.fill();
+        ctx.stroke();
+
+        // Round Head
         ctx.fillStyle = '#ffdbac';
-        ctx.fillRect(x - 10, y - 41, 20, 15);
+        ctx.beginPath();
+        ctx.arc(x, y - 40, 14, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
 
-        // Freckles
-        ctx.fillStyle = '#9a3412';
-        ctx.fillRect(x - 7, y - 32, 2, 2);
-        ctx.fillRect(x + 4, y - 32, 2, 2);
-
-        // Eyes
-        ctx.fillStyle = '#0f172a';
-        ctx.fillRect(x - 2, y - 36, 3, 4);
-        ctx.fillRect(x + 5, y - 36, 3, 4);
-
-        // Red Headband
-        ctx.fillStyle = '#e43b44';
-        ctx.fillRect(x - 11, y - 40, 22, 3);
-
-        // Fluffy Curly Hair (Brown puffs)
+        // Curly Hair Puffs
         ctx.fillStyle = '#5c2e16';
-        const bounce = Math.sin(frame * 0.4) * 1.5;
-        ctx.beginPath();
-        ctx.arc(x - 9, y - 42 + bounce, 5, 0, Math.PI * 2);
-        ctx.arc(x - 2, y - 45 + bounce, 6, 0, Math.PI * 2);
-        ctx.arc(x + 6, y - 43 + bounce, 5, 0, Math.PI * 2);
-        ctx.arc(x - 12, y - 36 + bounce, 4.5, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Shield aura
-        if (hasShield) {
-            ctx.strokeStyle = '#2ce8f5';
-            ctx.lineWidth = 2;
-            ctx.strokeRect(x - 16, y - 50, 32, 52);
-        }
-    }
-
-    function drawTitleScreen() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#fee761';
-        ctx.beginPath();
-        ctx.arc(340, 55, 24, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#262b44';
-        ctx.fillRect(0, GROUND_Y, 420, 45);
-        ctx.fillStyle = '#5a6988';
-        ctx.fillRect(0, GROUND_Y, 420, 4);
-
-        drawPixelBarbar(70, GROUND_Y, 0);
-
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 18px Rubik';
-        ctx.textAlign = 'center';
-        ctx.fillText('עזור לברבר לקפוץ ולחסל שדים!', 210, 115);
-    }
-
-    function loop() {
-        if (!running) return;
-        frameCount++;
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        ctx.fillStyle = '#fee761';
-        ctx.beginPath();
-        ctx.arc(345, 50, 22, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#8b9bb4';
-        stars.forEach(st => {
-            st.x -= 0.4;
-            if (st.x < 0) st.x = 420;
-            ctx.fillRect(st.x, st.y, st.s, st.s);
+        [[-12, -46], [-5, -53], [5, -53], [12, -46]].forEach(([ox, oy]) => {
+            ctx.beginPath();
+            ctx.arc(x + ox, y + oy, 6.5, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
         });
 
-        ctx.fillStyle = '#262b44';
-        ctx.fillRect(0, GROUND_Y, 420, 45);
-        ctx.fillStyle = '#5a6988';
-        ctx.fillRect(0, GROUND_Y, 420, 4);
-        ctx.fillStyle = '#181425';
-        for (let i = -(frameCount * speed) % 30; i < 420; i += 30) {
-            ctx.fillRect(i, GROUND_Y + 4, 3, 41);
+        // Freckles & Eyes
+        ctx.fillStyle = '#0c0e14';
+        ctx.fillRect(x - 6, y - 42, 3, 4);
+        ctx.fillRect(x + 3, y - 42, 3, 4);
+        ctx.fillStyle = '#9a3412';
+        ctx.fillRect(x - 9, y - 36, 2, 2);
+        ctx.fillRect(x + 7, y - 36, 2, 2);
+    }
+
+    // Draw Disease Monster Boss
+    function drawDiseaseBoss(x, y) {
+        const bData = diseaseBosses[(state.stage - 1) % diseaseBosses.length];
+        ctx.fillStyle = bData.color;
+        ctx.strokeStyle = '#0c0e14';
+        ctx.lineWidth = 3;
+
+        // Spiky Germ Body
+        ctx.beginPath();
+        for (let i = 0; i < 12; i++) {
+            const angle = (i / 12) * Math.PI * 2;
+            const r = i % 2 === 0 ? 34 : 24;
+            const px = x + Math.cos(angle) * r;
+            const py = y + Math.sin(angle) * r;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Angry Anime Monster Eyes
+        ctx.fillStyle = bData.eye;
+        ctx.beginPath();
+        ctx.arc(x - 10, y - 4, 6, 0, Math.PI * 2);
+        ctx.arc(x + 10, y - 4, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#0c0e14';
+        ctx.beginPath();
+        ctx.arc(x - 10, y - 4, 2.5, 0, Math.PI * 2);
+        ctx.arc(x + 10, y - 4, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Jagged Mouth
+        ctx.beginPath();
+        ctx.moveTo(x - 12, y + 10);
+        ctx.lineTo(x - 4, y + 6);
+        ctx.lineTo(x + 4, y + 12);
+        ctx.lineTo(x + 12, y + 7);
+        ctx.stroke();
+    }
+
+    function drawIdleArena() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        drawDiseaseBoss(200, 75);
+        drawBarbarHero(200, 320);
+
+        ctx.fillStyle = 'rgba(12, 14, 20, 0.65)';
+        ctx.fillRect(30, 145, 340, 60);
+        ctx.fillStyle = '#ffd13b';
+        ctx.font = '900 18px Rubik';
+        ctx.textAlign = 'center';
+        ctx.fillText('עזור לברבר לחסל את שדי המחלה!', 200, 182);
+    }
+
+    function battleLoop() {
+        if (!inBattle) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Boss movement
+        boss.x += boss.dir;
+        if (boss.x > canvas.width - 45 || boss.x < 45) boss.dir *= -1;
+        drawDiseaseBoss(boss.x, 70);
+
+        // Barbar auto-fires Medicine Energy Orbs
+        shootTimer++;
+        if (shootTimer % 18 === 0) {
+            medShots.push({ x: barbarX, y: 270 });
         }
 
-        ninja.y += ninja.vy;
-        if (ninja.y < GROUND_Y) {
-            ninja.vy += 0.55;
-        } else {
-            ninja.y = GROUND_Y;
-            ninja.vy = 0;
-            ninja.jumps = 0;
-        }
-        drawPixelBarbar(ninja.x, ninja.y, frameCount);
-
-        for (let i = shurikens.length - 1; i >= 0; i--) {
-            let s = shurikens[i];
-            s.x += 9;
-            ctx.fillStyle = '#2ce8f5';
-            ctx.fillRect(s.x - 6, s.y - 2, 12, 4);
-            ctx.fillRect(s.x - 2, s.y - 6, 4, 12);
-            if (s.x > 430) shurikens.splice(i, 1);
-        }
-
-        spawnTimer--;
-        if (spawnTimer <= 0) {
-            const isDemon = Math.random() > 0.45;
-            obstacles.push({
-                x: 430,
-                y: isDemon ? GROUND_Y - 18 : GROUND_Y,
-                type: isDemon ? 'demon' : 'spike',
-                w: 22,
-                h: isDemon ? 28 : 18
+        // Boss fires Disease Spores
+        bossAttackTimer++;
+        const rate = Math.max(28, 58 - state.stage * 4);
+        if (bossAttackTimer % rate === 0) {
+            germShots.push({
+                x: boss.x,
+                y: 95,
+                vx: (barbarX - boss.x) * 0.012,
+                vy: 3.4 + state.stage * 0.25
             });
-            spawnTimer = Math.max(48, 95 - Math.floor(score / 15));
         }
 
-        for (let i = obstacles.length - 1; i >= 0; i--) {
-            let o = obstacles[i];
-            o.x -= speed;
+        drawBarbarHero(barbarX, 320);
 
-            if (o.type === 'spike') {
-                ctx.fillStyle = '#c0cbdc';
-                ctx.beginPath();
-                ctx.moveTo(o.x - 10, GROUND_Y);
-                ctx.lineTo(o.x, GROUND_Y - 20);
-                ctx.lineTo(o.x + 10, GROUND_Y);
-                ctx.fill();
-            } else {
-                ctx.fillStyle = '#b55088';
-                ctx.fillRect(o.x - 11, o.y - 26, 22, 24);
-                ctx.fillStyle = '#fee761';
-                ctx.fillRect(o.x - 7, o.y - 20, 4, 4);
-                ctx.fillRect(o.x + 3, o.y - 20, 4, 4);
-                ctx.fillStyle = '#fff';
-                ctx.fillRect(o.x - 9, o.y - 31, 3, 5);
-                ctx.fillRect(o.x + 6, o.y - 31, 3, 5);
-            }
+        // Barbar Health Bar on Canvas
+        ctx.fillStyle = '#0c0e14';
+        ctx.fillRect(barbarX - 24, 326, 48, 8);
+        ctx.fillStyle = '#2ecc71';
+        ctx.fillRect(barbarX - 22, 328, 44 * (barbarHp / 100), 4);
 
-            if (o.type === 'demon') {
-                for (let j = shurikens.length - 1; j >= 0; j--) {
-                    let s = shurikens[j];
-                    if (Math.abs(s.x - o.x) < 16 && Math.abs(s.y - (o.y - 12)) < 18) {
-                        obstacles.splice(i, 1);
-                        shurikens.splice(j, 1);
-                        score += 15;
-                        break;
-                    }
-                }
-            }
+        // Update Medicine Energy Shots
+        for (let i = medShots.length - 1; i >= 0; i--) {
+            let s = medShots[i];
+            s.y -= 7;
+            ctx.fillStyle = '#29a8ff';
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
 
-            if (!obstacles[i]) continue;
-
-            if (Math.abs(ninja.x - o.x) < 14 && ninja.y > o.y - o.h + 4) {
-                if (hasShield) {
-                    hasShield = false;
-                    document.getElementById('shieldStatus').textContent = 'כבוי';
-                    updateUI();
-                    obstacles.splice(i, 1);
-                    showToast('💨 מגן העשן הציל את ברבר!');
-                    continue;
-                } else {
-                    running = false;
-                    if (score > state.highScore) {
-                        state.highScore = score;
-                        saveState();
-                    }
-                    ctx.fillStyle = 'rgba(18, 15, 29, 0.88)';
-                    ctx.fillRect(0, 0, 420, 260);
-                    ctx.fillStyle = '#e43b44';
-                    ctx.font = 'bold 26px Rubik';
-                    ctx.textAlign = 'center';
-                    ctx.fillText('GAME OVER', 210, 115);
-                    ctx.fillStyle = '#fee761';
-                    ctx.font = 'bold 18px Rubik';
-                    ctx.fillText(`הניקוד של ברבר: ${score}`, 210, 150);
-
-                    document.getElementById('playControls').style.display = 'none';
-                    document.getElementById('startBtn').style.display = 'block';
-                    document.getElementById('startBtn').textContent = '🔄 שחק שוב עם ברבר';
-                    return;
-                }
-            }
-
-            if (o.x < -30) {
-                obstacles.splice(i, 1);
-                score += 5;
-                speed = Math.min(8.5, 4.2 + score * 0.008);
+            if (Math.hypot(s.x - boss.x, s.y - 70) < 34) {
+                boss.hp -= 10;
+                updateBossHpBar();
+                createBurst(s.x, s.y, '#29a8ff', 6);
+                medShots.splice(i, 1);
+            } else if (s.y < 0) {
+                medShots.splice(i, 1);
             }
         }
 
-        document.getElementById('scoreVal').textContent = score;
-        requestAnimationFrame(loop);
+        // Update Disease Attacks
+        for (let i = germShots.length - 1; i >= 0; i--) {
+            let g = germShots[i];
+            g.x += g.vx;
+            g.y += g.vy;
+            ctx.fillStyle = '#ff3b5c';
+            ctx.beginPath();
+            ctx.arc(g.x, g.y, 7, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (Math.hypot(g.x - barbarX, g.y - 295) < 22) {
+                barbarHp -= 20;
+                createBurst(barbarX, 295, '#ff3b5c', 10);
+                germShots.splice(i, 1);
+            } else if (g.y > canvas.height) {
+                germShots.splice(i, 1);
+            }
+        }
+
+        // Explosions
+        for (let i = explosions.length - 1; i >= 0; i--) {
+            let p = explosions[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.life--;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, 4, 4);
+            if (p.life <= 0) explosions.splice(i, 1);
+        }
+
+        // Check Boss Defeated
+        if (boss.hp <= 0) {
+            inBattle = false;
+            state.stage++;
+            saveState();
+            ctx.fillStyle = 'rgba(12, 14, 20, 0.85)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#ffd13b';
+            ctx.font = '900 24px Rubik';
+            ctx.textAlign = 'center';
+            ctx.fillText('🏆 המחלה הובסה!', 200, 155);
+            ctx.fillStyle = '#fff';
+            ctx.font = '16px Rubik';
+            ctx.fillText(`ברבר מוכן לשלב ${state.stage}!`, 200, 190);
+            document.getElementById('battleControls').style.display = 'none';
+            document.getElementById('startBattleBtn').style.display = 'block';
+            document.getElementById('startBattleBtn').textContent = `▶ המשך לשלב ${state.stage}`;
+            return;
+        }
+
+        // Check Barbar Defeated
+        if (barbarHp <= 0) {
+            inBattle = false;
+            ctx.fillStyle = 'rgba(12, 14, 20, 0.85)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#ff3b5c';
+            ctx.font = '900 24px Rubik';
+            ctx.textAlign = 'center';
+            ctx.fillText('המחלה תקפה חזק מדי!', 200, 155);
+            ctx.fillStyle = '#fff';
+            ctx.font = '15px Rubik';
+            ctx.fillText('קח תרופה או נסה שוב להילחם!', 200, 190);
+            document.getElementById('battleControls').style.display = 'none';
+            document.getElementById('startBattleBtn').style.display = 'block';
+            document.getElementById('startBattleBtn').textContent = '🔄 הילחם שוב!';
+            return;
+        }
+
+        requestAnimationFrame(battleLoop);
     }
 
     loadState();
