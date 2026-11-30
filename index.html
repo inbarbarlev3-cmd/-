@@ -3,21 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>MedCyber - ניהול תרופות ומחסל החיידקים</title>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <title>יער המרפא - יומן תרופות ומשחק</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-dark: #090a11;
-            --bg-card: #121524;
-            --bg-card-hover: #181c30;
-            --neon-cyan: #00f3ff;
-            --neon-purple: #b829ea;
-            --neon-pink: #ff2a85;
-            --neon-green: #00ff88;
-            --warning: #ffb800;
-            --text-main: #f1f5f9;
-            --text-muted: #8b95b5;
-            --border-glow: rgba(0, 243, 255, 0.25);
+            --bg-night: #14191f;
+            --bg-wood: #1d242b;
+            --bg-card: #242d36;
+            --lantern-gold: #eab308;
+            --lantern-warm: #f59e0b;
+            --forest-sage: #6ee7b7;
+            --forest-moss: #34d399;
+            --spirit-blue: #93c5fd;
+            --berry-red: #fca5a5;
+            --text-cream: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-warm: #374151;
         }
 
         * {
@@ -28,113 +29,101 @@
         }
 
         body {
-            background-color: var(--bg-dark);
-            background-image: 
-                radial-gradient(circle at 15% 15%, rgba(184, 41, 234, 0.12) 0%, transparent 40%),
-                radial-gradient(circle at 85% 85%, rgba(0, 243, 255, 0.1) 0%, transparent 40%);
-            color: var(--text-main);
+            background-color: var(--bg-night);
+            background-image: radial-gradient(circle at 50% 0%, #1f2b38 0%, #14191f 70%);
+            color: var(--text-cream);
             padding-bottom: 90px;
             min-height: 100vh;
         }
 
-        /* Anime Cyber Header */
+        /* Classic Anime Warm Header */
         header {
-            background: rgba(18, 21, 36, 0.85);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-glow);
+            background: rgba(29, 36, 43, 0.92);
+            border-bottom: 2px solid #333e4a;
             padding: 14px 18px;
             position: sticky;
             top: 0;
             z-index: 100;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        .header-inner {
+            max-width: 600px;
+            margin: 0 auto;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
         }
 
-        .brand {
+        .spirit-header {
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 12px;
         }
 
-        .avatar-frame {
-            width: 42px;
-            height: 42px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, var(--neon-purple), var(--neon-cyan));
+        .spirit-portrait {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #2d3b48 0%, #1a222a 100%);
+            border: 2px solid var(--lantern-gold);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.4rem;
-            box-shadow: 0 0 12px rgba(184, 41, 234, 0.5);
-            border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: 0 0 14px rgba(234, 179, 8, 0.25);
         }
 
-        .brand-text h1 {
+        .title-box h1 {
             font-size: 1.15rem;
-            font-weight: 900;
-            letter-spacing: 0.5px;
-            background: linear-gradient(90deg, #fff, var(--neon-cyan));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            color: #fef3c7;
         }
 
-        .brand-text p {
-            font-size: 0.75rem;
+        .title-box p {
+            font-size: 0.78rem;
             color: var(--text-muted);
         }
 
-        .energy-hud {
-            background: rgba(0, 243, 255, 0.1);
-            border: 1px solid var(--neon-cyan);
+        .dew-counter {
+            background: rgba(234, 179, 8, 0.14);
+            border: 1px solid rgba(234, 179, 8, 0.45);
             padding: 6px 14px;
-            border-radius: 8px;
+            border-radius: 20px;
             font-weight: 700;
             font-size: 0.9rem;
-            color: var(--neon-cyan);
-            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
+            color: #fde68a;
             display: flex;
             align-items: center;
             gap: 6px;
         }
 
-        /* Navigation Tabs */
+        /* Tabs */
         .tabs {
             display: flex;
-            background: #0d0f1a;
-            border-bottom: 1px solid #1e233a;
-            margin-bottom: 16px;
+            max-width: 600px;
+            margin: 14px auto 18px;
+            padding: 0 16px;
+            gap: 10px;
         }
 
         .tab-btn {
             flex: 1;
-            padding: 14px;
-            border: none;
-            background: none;
-            font-size: 0.95rem;
-            font-weight: 700;
+            padding: 12px;
+            background: var(--bg-wood);
+            border: 1px solid var(--border-warm);
+            border-radius: 14px;
             color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.95rem;
             cursor: pointer;
-            position: relative;
-            transition: all 0.25s;
+            transition: all 0.2s;
         }
 
         .tab-btn.active {
-            color: var(--neon-cyan);
-            text-shadow: 0 0 8px rgba(0, 243, 255, 0.5);
-        }
-
-        .tab-btn.active::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 15%;
-            right: 15%;
-            height: 3px;
-            background: linear-gradient(90deg, var(--neon-purple), var(--neon-cyan));
-            border-radius: 3px 3px 0 0;
-            box-shadow: 0 0 10px var(--neon-cyan);
+            background: var(--bg-card);
+            border-color: var(--lantern-gold);
+            color: #fef3c7;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
         }
 
         .container {
@@ -144,1050 +133,43 @@
         }
 
         .view { display: none; }
-        .view.active { display: block; animation: fadeIn 0.25s ease; }
+        .view.active { display: block; animation: fadeIn 0.3s ease; }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
+            from { opacity: 0; transform: translateY(5px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Daily Progress Chart Card */
+        /* Column Bar Chart */
         .chart-card {
-            background: var(--bg-card);
-            border: 1px solid #232946;
-            border-radius: 16px;
-            padding: 16px;
+            background: var(--bg-wood);
+            border: 1px solid var(--border-warm);
+            border-radius: 18px;
+            padding: 18px;
             margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            gap: 18px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
-            position: relative;
-            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
         }
 
-        .chart-card::before {
-            content: '';
-            position: absolute;
-            top: 0; right: 0; width: 4px; height: 100%;
-            background: linear-gradient(180deg, var(--neon-cyan), var(--neon-purple));
-        }
-
-        .ring-wrapper {
-            position: relative;
-            width: 86px;
-            height: 86px;
-            flex-shrink: 0;
-        }
-
-        .ring-svg {
-            transform: rotate(-90deg);
-            width: 86px;
-            height: 86px;
-        }
-
-        .ring-bg {
-            fill: none;
-            stroke: #1e243d;
-            stroke-width: 8;
-        }
-
-        .ring-progress {
-            fill: none;
-            stroke: url(#cyberGrad);
-            stroke-width: 8;
-            stroke-linecap: round;
-            stroke-dasharray: 226;
-            stroke-dashoffset: 226;
-            transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-            filter: drop-shadow(0 0 4px rgba(0, 243, 255, 0.5));
-        }
-
-        .ring-text {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .ring-percent {
-            font-size: 1.15rem;
-            font-weight: 900;
-            color: #fff;
-        }
-
-        .ring-sub {
-            font-size: 0.65rem;
-            color: var(--neon-cyan);
-        }
-
-        .chart-details {
-            flex: 1;
-        }
-
-        .chart-title {
-            font-size: 0.95rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: #fff;
-        }
-
-        .timeline-bars {
-            display: flex;
-            gap: 6px;
-            height: 36px;
-            align-items: flex-end;
-            margin-bottom: 6px;
-        }
-
-        .t-bar-col {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .t-bar-bg {
-            width: 100%;
-            height: 24px;
-            background: #1b2038;
-            border-radius: 4px;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: flex-end;
-        }
-
-        .t-bar-fill {
-            width: 100%;
-            background: linear-gradient(180deg, var(--neon-green), #059669);
-            transition: height 0.4s ease;
-            border-radius: 4px;
-        }
-
-        .t-bar-label {
-            font-size: 0.65rem;
-            color: var(--text-muted);
-        }
-
-        /* Medication Cards */
-        .med-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
-        .med-card {
-            background: var(--bg-card);
-            border: 1px solid #222742;
-            border-radius: 12px;
-            padding: 12px 14px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            transition: all 0.2s;
-            position: relative;
-        }
-
-        .med-card:hover {
-            background: var(--bg-card-hover);
-            border-color: rgba(0, 243, 255, 0.35);
-        }
-
-        .med-card.taken {
-            opacity: 0.6;
-            border-color: rgba(0, 255, 136, 0.3);
-            background: #0e131f;
-        }
-
-        .med-card.taken .med-name {
-            text-decoration: line-through;
-            color: var(--text-muted);
-        }
-
-        .time-pill {
-            background: rgba(184, 41, 234, 0.15);
-            border: 1px solid var(--neon-purple);
-            color: #e9d5ff;
-            font-weight: 700;
-            font-size: 0.9rem;
-            padding: 6px 10px;
-            border-radius: 8px;
-            min-width: 62px;
-            text-align: center;
-            box-shadow: 0 0 8px rgba(184, 41, 234, 0.2);
-        }
-
-        .med-card.taken .time-pill {
-            border-color: #334155;
-            background: #1e293b;
-            color: #94a3b8;
-            box-shadow: none;
-        }
-
-        .med-info {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .med-name {
-            font-weight: 700;
-            font-size: 1rem;
-            color: #fff;
-            margin-bottom: 2px;
-        }
-
-        .med-notes {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .stock-tag {
-            display: inline-block;
-            font-size: 0.7rem;
-            padding: 2px 7px;
-            border-radius: 6px;
-            background: rgba(255,255,255,0.06);
-            color: var(--text-muted);
-            margin-top: 5px;
-        }
-
-        .stock-tag.low {
-            background: rgba(255, 42, 133, 0.18);
-            color: var(--neon-pink);
-            border: 1px solid rgba(255, 42, 133, 0.4);
-            font-weight: 700;
-        }
-
-        .actions {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .icon-btn {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid transparent;
-            color: var(--text-muted);
-            width: 32px;
-            height: 32px;
-            border-radius: 8px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.9rem;
-            transition: all 0.2s;
-        }
-
-        .icon-btn:hover {
-            color: #fff;
-            border-color: var(--neon-cyan);
-            background: rgba(0, 243, 255, 0.1);
-        }
-
-        .icon-btn.del:hover {
-            border-color: var(--neon-pink);
-            color: var(--neon-pink);
-            background: rgba(255, 42, 133, 0.1);
-        }
-
-        .check-btn {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            border: 2px solid var(--neon-cyan);
-            background: rgba(0, 243, 255, 0.08);
-            color: transparent;
-            font-size: 1.1rem;
-            font-weight: 900;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s;
-        }
-
-        .med-card.taken .check-btn {
-            background: var(--neon-green);
-            border-color: var(--neon-green);
-            color: #051b11;
-            box-shadow: 0 0 12px rgba(0, 255, 136, 0.4);
-        }
-
-        /* Floating Add Button */
-        .fab-add {
-            position: fixed;
-            bottom: 24px;
-            left: 24px;
-            background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
-            color: white;
-            border: 1px solid rgba(255,255,255,0.3);
-            border-radius: 14px;
-            padding: 13px 20px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            box-shadow: 0 4px 20px rgba(255, 42, 133, 0.45);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            z-index: 90;
-        }
-
-        /* Modal */
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(5, 6, 12, 0.8);
-            backdrop-filter: blur(6px);
-            z-index: 200;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .modal.open { display: flex; }
-
-        .modal-content {
-            background: #141829;
-            border: 1px solid var(--neon-cyan);
-            box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
-            border-radius: 16px;
-            padding: 20px;
-            width: 100%;
-            max-width: 400px;
-        }
-
-        .modal-content h2 {
-            margin-bottom: 16px;
-            font-size: 1.15rem;
-            color: var(--neon-cyan);
-        }
-
-        .form-group { margin-bottom: 12px; }
-
-        .form-group label {
-            display: block;
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: var(--text-muted);
-            margin-bottom: 5px;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 10px 12px;
-            background: #0b0d17;
-            border: 1px solid #2a3152;
-            color: #fff;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            outline: none;
-        }
-
-        .form-group input:focus {
-            border-color: var(--neon-cyan);
-        }
-
-        .modal-buttons {
-            display: flex;
-            gap: 10px;
-            margin-top: 18px;
-        }
-
-        .btn {
-            flex: 1;
-            padding: 11px;
-            border: none;
-            border-radius: 8px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .btn-primary {
-            background: linear-gradient(90deg, var(--neon-cyan), #0284c7);
-            color: #050811;
-        }
-
-        .btn-secondary {
-            background: #1e243d;
-            color: var(--text-main);
-        }
-
-        /* Game View */
-        .game-panel {
-            background: var(--bg-card);
-            border: 1px solid #262c4a;
-            border-radius: 16px;
-            padding: 14px;
-            text-align: center;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
-        }
-
-        .game-stats {
+        .chart-top {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 10px;
-            font-size: 0.85rem;
-            background: #0b0d17;
-            border: 1px solid #1e243d;
-            padding: 8px 14px;
-            border-radius: 10px;
+            align-items: center;
+            margin-bottom: 16px;
         }
 
-        canvas {
-            background: radial-gradient(circle at center, #13172b 0%, #07080f 100%);
-            border-radius: 12px;
-            width: 100%;
-            max-width: 400px;
-            height: 400px;
-            display: block;
-            margin: 0 auto;
-            touch-action: none;
-            border: 1px solid var(--neon-purple);
-            box-shadow: inset 0 0 20px rgba(184, 41, 234, 0.2);
-        }
-
-        .upgrades-bar {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-top: 12px;
-        }
-
-        .upgrade-btn {
-            background: #0e111f;
-            border: 1px solid #2a3152;
-            color: white;
-            padding: 10px 8px;
-            border-radius: 10px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            transition: all 0.2s;
-        }
-
-        .upgrade-btn:hover:not(:disabled) {
-            border-color: var(--neon-cyan);
-            box-shadow: 0 0 10px rgba(0, 243, 255, 0.2);
-        }
-
-        .upgrade-btn:disabled {
-            opacity: 0.4;
-            cursor: not-allowed;
-        }
-
-        .toast {
-            position: fixed;
-            top: 75px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: #141829;
-            border: 1px solid var(--neon-green);
-            color: var(--neon-green);
-            padding: 10px 20px;
-            border-radius: 10px;
-            font-size: 0.85rem;
+        .chart-top h2 {
+            font-size: 1rem;
             font-weight: 700;
-            z-index: 300;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s;
-            box-shadow: 0 4px 15px rgba(0, 255, 136, 0.25);
+            color: #fef3c7;
         }
 
-        .toast.show { opacity: 1; }
-    </style>
-</head>
-<body>
-
-<header>
-    <div class="brand">
-        <div class="avatar-frame">⚔️</div>
-        <div class="brand-text">
-            <h1>MED-CYBER // OS</h1>
-            <p id="currentDate"></p>
-        </div>
-    </div>
-    <div class="energy-hud" title="אנרגיה שנצברה מנטילת תרופות">
-        ⚡ <span id="energyDisplay">100</span>
-    </div>
-</header>
-
-<div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('meds')">💊 לו"ז תרופות</button>
-    <button class="tab-btn" onclick="switchTab('game')">👾 זירת החיידקים</button>
-</div>
-
-<div class="container">
-    <!-- Medications View -->
-    <div id="medsView" class="view active">
-        
-        <!-- Daily Progress & Time Graph -->
-        <div class="chart-card">
-            <div class="ring-wrapper">
-                <svg class="ring-svg" viewBox="0 0 86 86">
-                    <defs>
-                        <linearGradient id="cyberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#00f3ff"/>
-                            <stop offset="100%" stop-color="#b829ea"/>
-                        </linearGradient>
-                    </defs>
-                    <circle class="ring-bg" cx="43" cy="43" r="36"></circle>
-                    <circle id="progressRing" class="ring-progress" cx="43" cy="43" r="36"></circle>
-                </svg>
-                <div class="ring-text">
-                    <span id="percentText" class="ring-percent">0%</span>
-                    <span class="ring-sub">הושלם</span>
-                </div>
-            </div>
-
-            <div class="chart-details">
-                <div class="chart-title">התקדמות יומית לפי שעות</div>
-                <div class="timeline-bars" id="timelineBars">
-                    <!-- Bars generated by JS -->
-                </div>
-                <div id="chartSummary" style="font-size: 0.75rem; color: var(--text-muted);">
-                    נלקחו 0 מתוך 0 תרופות היום
-                </div>
-            </div>
-        </div>
-
-        <div id="medsContainer" class="med-list"></div>
-        <button class="fab-add" onclick="openModal()">+ הוסף תרופה</button>
-    </div>
-
-    <!-- Game View -->
-    <div id="gameView" class="view">
-        <div class="game-panel">
-            <div class="game-stats">
-                <span>ניקוד: <strong id="scoreDisplay" style="color:var(--neon-cyan)">0</strong></span>
-                <span>גל: <strong id="waveDisplay" style="color:var(--neon-purple)">1</strong></span>
-                <span>מגן: <strong id="hpDisplay" style="color:var(--neon-green)">100%</strong></span>
-            </div>
-            
-            <canvas id="gameCanvas" width="360" height="400"></canvas>
-            
-            <div style="margin-top: 10px;">
-                <button id="startGameBtn" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 0.95rem;" onclick="startGame()">
-                    ▶ הפעל מתקפת נגד
-                </button>
-            </div>
-
-            <div class="upgrades-bar">
-                <button class="upgrade-btn" id="upgPowerBtn" onclick="buyUpgrade('power')">
-                    ⚡ עוצמת לייזר (רמה <span id="powerLvl">1</span>)<br>
-                    <small style="color:var(--neon-cyan)">עלות: <span id="powerCost">50</span> ⚡</small>
-                </button>
-                <button class="upgrade-btn" id="upgSpeedBtn" onclick="buyUpgrade('speed')">
-                    🔥 קצב ירי (רמה <span id="speedLvl">1</span>)<br>
-                    <small style="color:var(--neon-cyan)">עלות: <span id="speedCost">50</span> ⚡</small>
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Add / Edit Medication Modal -->
-<div id="medModal" class="modal">
-    <div class="modal-content">
-        <h2 id="modalTitle">הוספת תרופה חדשה</h2>
-        <input type="hidden" id="editMedId">
-        <div class="form-group">
-            <label>שם התרופה</label>
-            <input type="text" id="medName" placeholder="לדוגמה: ויטמין D, אספירין...">
-        </div>
-        <div class="form-group">
-            <label>שעת נטילה מדויקת</label>
-            <input type="time" id="medTime" value="08:00">
-        </div>
-        <div class="form-group">
-            <label>מינון והערות</label>
-            <input type="text" id="medNotes" placeholder="לדוגמה: כדור 1 אחרי האוכל">
-        </div>
-        <div class="form-group">
-            <label>כמות כדורים במלאי</label>
-            <input type="number" id="medStock" value="30" min="0">
-        </div>
-        <div class="modal-buttons">
-            <button class="btn btn-secondary" onclick="closeModal()">ביטול</button>
-            <button class="btn btn-primary" onclick="saveMed()">שמור</button>
-        </div>
-    </div>
-</div>
-
-<div id="toast" class="toast"></div>
-
-<script>
-    let state = {
-        meds: [],
-        energy: 100,
-        lastDate: new Date().toDateString(),
-        upgrades: { power: 1, speed: 1 }
-    };
-
-    function loadState() {
-        const saved = localStorage.getItem('medCyberData');
-        if (saved) {
-            state = JSON.parse(saved);
-        } else {
-            state.meds = [
-                { id: 1, name: 'ויטמין C', time: '08:00', notes: 'כדור 1 בבוקר', stock: 25, taken: false },
-                { id: 2, name: 'מגנזיום', time: '14:00', notes: 'אחרי ארוחת צהריים', stock: 18, taken: false },
-                { id: 3, name: 'אומגה 3', time: '20:30', notes: 'קפסולה 1 בערב', stock: 5, taken: false }
-            ];
-            saveState();
+        .chart-pill {
+            font-size: 0.78rem;
+            background: rgba(110, 231, 183, 0.15);
+            color: var(--forest-sage);
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-weight: 600;
         }
 
-        const today = new Date().toDateString();
-        if (state.lastDate !== today) {
-            state.meds.forEach(m => m.taken = false);
-            state.lastDate = today;
-            saveState();
-        }
-    }
-
-    function saveState() {
-        localStorage.setItem('medCyberData', JSON.stringify(state));
-        updateUI();
-    }
-
-    function showToast(msg) {
-        const toast = document.getElementById('toast');
-        toast.textContent = msg;
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2500);
-    }
-
-    function updateChart() {
-        const total = state.meds.length;
-        const takenCount = state.meds.filter(m => m.taken).length;
-        const percent = total === 0 ? 0 : Math.round((takenCount / total) * 100);
-
-        // Update Donut Ring
-        const circumference = 226;
-        const offset = circumference - (percent / 100) * circumference;
-        document.getElementById('progressRing').style.strokeDashoffset = offset;
-        document.getElementById('percentText').textContent = percent + '%';
-        document.getElementById('chartSummary').textContent = `נלקחו ${takenCount} מתוך ${total} תרופות היום`;
-
-        // Update 4-Part Day Bars (Morning, Noon, Evening, Night)
-        const buckets = [
-            { label: 'בוקר', min: 5, max: 11, total: 0, taken: 0 },
-            { label: 'צהריים', min: 12, max: 16, total: 0, taken: 0 },
-            { label: 'ערב', min: 17, max: 20, total: 0, taken: 0 },
-            { label: 'לילה', min: 21, max: 4, total: 0, taken: 0 }
-        ];
-
-        state.meds.forEach(m => {
-            const hour = parseInt((m.time || '08:00').split(':')[0], 10);
-            let b = buckets[3]; // default night
-            if (hour >= 5 && hour <= 11) b = buckets[0];
-            else if (hour >= 12 && hour <= 16) b = buckets[1];
-            else if (hour >= 17 && hour <= 20) b = buckets[2];
-
-            b.total++;
-            if (m.taken) b.taken++;
-        });
-
-        const barsContainer = document.getElementById('timelineBars');
-        barsContainer.innerHTML = '';
-        buckets.forEach(b => {
-            const fillPct = b.total === 0 ? 0 : Math.round((b.taken / b.total) * 100);
-            barsContainer.innerHTML += `
-                <div class="t-bar-col">
-                    <div class="t-bar-bg">
-                        <div class="t-bar-fill" style="height: ${fillPct}%; opacity: ${b.total === 0 ? 0.15 : 1}"></div>
-                    </div>
-                    <span class="t-bar-label">${b.label}</span>
-                </div>
-            `;
-        });
-    }
-
-    function updateUI() {
-        document.getElementById('currentDate').textContent = new Date().toLocaleDateString('he-IL', {
-            weekday: 'long', day: 'numeric', month: 'short'
-        });
-        document.getElementById('energyDisplay').textContent = state.energy;
-
-        updateChart();
-
-        // Sort meds chronologically by time
-        const sortedMeds = [...state.meds].sort((a, b) => (a.time || '00:00').localeCompare(b.time || '00:00'));
-
-        const container = document.getElementById('medsContainer');
-        container.innerHTML = '';
-
-        if (sortedMeds.length === 0) {
-            container.innerHTML = `<div style="text-align:center; padding:40px; color:var(--text-muted);">אין תרופות ברשימה.<br>לחץ על "+ הוסף תרופה" כדי להתחיל.</div>`;
-        } else {
-            sortedMeds.forEach(med => {
-                const isLow = med.stock <= 5;
-                const card = document.createElement('div');
-                card.className = `med-card ${med.taken ? 'taken' : ''}`;
-                card.innerHTML = `
-                    <div class="time-pill">${med.time || '08:00'}</div>
-                    <div class="med-info">
-                        <div class="med-name">${med.name}</div>
-                        <div class="med-notes">${med.notes || 'ללא הערות'}</div>
-                        <span class="stock-tag ${isLow ? 'low' : ''}">
-                            ${isLow ? '⚠️ מלאי נמוך: ' : 'מלאי: '}${med.stock}
-                        </span>
-                    </div>
-                    <div class="actions">
-                        <button class="icon-btn" onclick="openModal(${med.id})" title="ערוך שם/שעה">✏️</button>
-                        <button class="icon-btn del" onclick="deleteMed(${med.id})" title="מחק">🗑️</button>
-                        <button class="check-btn" onclick="toggleMed(${med.id})" title="סמן כנלקח">✓</button>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        // Upgrades
-        const powerCost = state.upgrades.power * 50;
-        const speedCost = state.upgrades.speed * 50;
-        document.getElementById('powerLvl').textContent = state.upgrades.power;
-        document.getElementById('powerCost').textContent = powerCost;
-        document.getElementById('speedLvl').textContent = state.upgrades.speed;
-        document.getElementById('speedCost').textContent = speedCost;
-
-        document.getElementById('upgPowerBtn').disabled = state.energy < powerCost || state.upgrades.power >= 4;
-        document.getElementById('upgSpeedBtn').disabled = state.energy < speedCost || state.upgrades.speed >= 5;
-    }
-
-    function toggleMed(id) {
-        const med = state.meds.find(m => m.id === id);
-        if (!med) return;
-
-        if (!med.taken) {
-            med.taken = true;
-            if (med.stock > 0) med.stock--;
-            state.energy += 50;
-            showToast('משימה הושלמה! +50 ⚡ אנרגיה');
-        } else {
-            med.taken = false;
-            med.stock++;
-            state.energy = Math.max(0, state.energy - 50);
-        }
-        saveState();
-    }
-
-    function deleteMed(id) {
-        if (confirm('למחוק תרופה זו?')) {
-            state.meds = state.meds.filter(m => m.id !== id);
-            saveState();
-        }
-    }
-
-    // Add / Edit Modal
-    function openModal(id = null) {
-        const modal = document.getElementById('medModal');
-        const title = document.getElementById('modalTitle');
-        const editIdInput = document.getElementById('editMedId');
-
-        if (id) {
-            const med = state.meds.find(m => m.id === id);
-            if (!med) return;
-            title.textContent = 'עריכת תרופה';
-            editIdInput.value = med.id;
-            document.getElementById('medName').value = med.name;
-            document.getElementById('medTime').value = med.time || '08:00';
-            document.getElementById('medNotes').value = med.notes || '';
-            document.getElementById('medStock').value = med.stock;
-        } else {
-            title.textContent = 'הוספת תרופה חדשה';
-            editIdInput.value = '';
-            document.getElementById('medName').value = '';
-            document.getElementById('medTime').value = '08:00';
-            document.getElementById('medNotes').value = '';
-            document.getElementById('medStock').value = '30';
-        }
-
-        modal.classList.add('open');
-        document.getElementById('medName').focus();
-    }
-
-    function closeModal() {
-        document.getElementById('medModal').classList.remove('open');
-    }
-
-    function saveMed() {
-        const idVal = document.getElementById('editMedId').value;
-        const name = document.getElementById('medName').value.trim();
-        const time = document.getElementById('medTime').value || '08:00';
-        const notes = document.getElementById('medNotes').value.trim();
-        const stock = parseInt(document.getElementById('medStock').value) || 0;
-
-        if (!name) {
-            alert('נא להזין שם תרופה');
-            return;
-        }
-
-        if (idVal) {
-            const med = state.meds.find(m => m.id == idVal);
-            if (med) {
-                med.name = name;
-                med.time = time;
-                med.notes = notes;
-                med.stock = stock;
-            }
-            showToast('התרופה עודכנה!');
-        } else {
-            state.meds.push({
-                id: Date.now(),
-                name,
-                time,
-                notes,
-                stock,
-                taken: false
-            });
-            showToast('נוספה תרופה חדשה!');
-        }
-
-        saveState();
-        closeModal();
-    }
-
-    function switchTab(tab) {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-
-        if (tab === 'meds') {
-            document.querySelectorAll('.tab-btn')[0].classList.add('active');
-            document.getElementById('medsView').classList.add('active');
-            gameRunning = false;
-        } else {
-            document.querySelectorAll('.tab-btn')[1].classList.add('active');
-            document.getElementById('gameView').classList.add('active');
-            drawIdleScreen();
-        }
-    }
-
-    // --- Mini-Game: Cyber Germ Blaster ---
-    const canvas = document.getElementById('gameCanvas');
-    const ctx = canvas.getContext('2d');
-
-    let gameRunning = false;
-    let score = 0;
-    let wave = 1;
-    let hp = 100;
-    let player = { x: 180, y: 355 };
-    let bullets = [];
-    let germs = [];
-    let particles = [];
-    let lastShot = 0;
-    let spawnTimer = 0;
-
-    function buyUpgrade(type) {
-        const cost = state.upgrades[type] * 50;
-        if (state.energy >= cost) {
-            state.energy -= cost;
-            state.upgrades[type]++;
-            saveState();
-            showToast('שדרוג מערכת הותקן!');
-        }
-    }
-
-    function movePlayer(clientX) {
-        const rect = canvas.getBoundingClientRect();
-        const scaleX = canvas.width / rect.width;
-        let x = (clientX - rect.left) * scaleX;
-        player.x = Math.max(22, Math.min(canvas.width - 22, x));
-    }
-
-    canvas.addEventListener('mousemove', e => { if (gameRunning) movePlayer(e.clientX); });
-    canvas.addEventListener('touchmove', e => {
-        if (gameRunning) {
-            e.preventDefault();
-            movePlayer(e.touches[0].clientX);
-        }
-    }, { passive: false });
-
-    function startGame() {
-        score = 0;
-        wave = 1;
-        hp = 100;
-        bullets = [];
-        germs = [];
-        particles = [];
-        player.x = canvas.width / 2;
-        gameRunning = true;
-        document.getElementById('startGameBtn').style.display = 'none';
-        updateGameHUD();
-        requestAnimationFrame(gameLoop);
-    }
-
-    function updateGameHUD() {
-        document.getElementById('scoreDisplay').textContent = score;
-        document.getElementById('waveDisplay').textContent = wave;
-        document.getElementById('hpDisplay').textContent = hp + '%';
-    }
-
-    function shoot() {
-        const lvl = state.upgrades.power;
-        if (lvl === 1) {
-            bullets.push({ x: player.x, y: player.y - 18, vx: 0, vy: -8 });
-        } else if (lvl === 2) {
-            bullets.push({ x: player.x - 8, y: player.y - 16, vx: 0, vy: -8 });
-            bullets.push({ x: player.x + 8, y: player.y - 16, vx: 0, vy: -8 });
-        } else if (lvl === 3) {
-            bullets.push({ x: player.x, y: player.y - 20, vx: 0, vy: -8.5 });
-            bullets.push({ x: player.x - 11, y: player.y - 12, vx: -1, vy: -8 });
-            bullets.push({ x: player.x + 11, y: player.y - 12, vx: 1, vy: -8 });
-        } else {
-            bullets.push({ x: player.x - 6, y: player.y - 20, vx: 0, vy: -9 });
-            bullets.push({ x: player.x + 6, y: player.y - 20, vx: 0, vy: -9 });
-            bullets.push({ x: player.x - 15, y: player.y - 10, vx: -1.6, vy: -8 });
-            bullets.push({ x: player.x + 15, y: player.y - 10, vx: 1.6, vy: -8 });
-        }
-    }
-
-    function spawnGerm() {
-        const types = [
-            { emoji: '🦠', hp: 1 + Math.floor(wave / 2), speed: 1.3 + (wave * 0.15), radius: 16, pts: 10 },
-            { emoji: '👾', hp: 3 + wave, speed: 0.9 + (wave * 0.1), radius: 22, pts: 25 }
-        ];
-        const t = Math.random() > 0.72 ? types[1] : types[0];
-        germs.push({
-            x: Math.random() * (canvas.width - 50) + 25,
-            y: -25,
-            ...t
-        });
-    }
-
-    function createExplosion(x, y, color) {
-        for (let i = 0; i < 10; i++) {
-            particles.push({
-                x, y,
-                vx: (Math.random() - 0.5) * 7,
-                vy: (Math.random() - 0.5) * 7,
-                life: 22,
-                color
-            });
-        }
-    }
-
-    function drawIdleScreen() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.fillStyle = '#00f3ff';
-        ctx.font = '900 22px Rubik, system-ui';
-        ctx.textAlign = 'center';
-        ctx.fillText('⚔️ זירת מחסל החיידקים ⚔️', canvas.width / 2, 175);
-        ctx.font = '14px Rubik, system-ui';
-        ctx.fillStyle = '#8b95b5';
-        ctx.fillText('לחץ על "הפעל מתקפת נגד" כדי להתחיל', canvas.width / 2, 210);
-    }
-
-    function gameLoop(timestamp) {
-        if (!gameRunning) return;
-
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        const fireRate = Math.max(110, 340 - (state.upgrades.speed * 45));
-        if (timestamp - lastShot > fireRate) {
-            shoot();
-            lastShot = timestamp;
-        }
-
-        const spawnRate = Math.max(380, 1250 - (wave * 100));
-        if (timestamp - spawnTimer > spawnRate) {
-            spawnGerm();
-            spawnTimer = timestamp;
-        }
-
-        // Player Glow
-        ctx.shadowBlur = 15;
-        ctx.shadowColor = '#00f3ff';
-        ctx.font = '32px system-ui';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('🚀', player.x, player.y);
-        ctx.shadowBlur = 0;
-
-        // Neon Laser Bullets
-        ctx.fillStyle = '#00f3ff';
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = '#00f3ff';
-        for (let i = bullets.length - 1; i >= 0; i--) {
-            let b = bullets[i];
-            b.x += b.vx;
-            b.y += b.vy;
-            ctx.fillRect(b.x - 2, b.y - 8, 4, 14);
-            if (b.y < 0) bullets.splice(i, 1);
-        }
-        ctx.shadowBlur = 0;
-
-        // Germs
-        for (let i = germs.length - 1; i >= 0; i--) {
-            let g = germs[i];
-            g.y += g.speed;
-
-            ctx.font = `${g.radius * 1.8}px system-ui`;
-            ctx.fillText(g.emoji, g.x, g.y);
-
-            for (let j = bullets.length - 1; j >= 0; j--) {
-                let b = bullets[j];
-                if (Math.hypot(g.x - b.x, g.y - b.y) < g.radius + 6) {
-                    g.hp--;
-                    bullets.splice(j, 1);
-                    createExplosion(b.x, b.y, '#00f3ff');
-
-                    if (g.hp <= 0) {
-                        score += g.pts;
-                        if (score >= wave * 150) wave++;
-                        createExplosion(g.x, g.y, '#ff2a85');
-                        germs.splice(i, 1);
-                        updateGameHUD();
-                    }
-                    break;
-                }
-            }
-
-            if (germs[i] && g.y > canvas.height - 15) {
-                hp -= 20;
-                germs.splice(i, 1);
-                updateGameHUD();
-                if (hp <= 0) {
-                    gameRunning = false;
-                    ctx.fillStyle = 'rgba(9, 10, 17, 0.88)';
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
-                    ctx.fillStyle = '#ff2a85';
-                    ctx.font = '900 26px Rubik, system-ui';
-                    ctx.fillText('המגן נפרץ!', canvas.width / 2, 175);
-                    ctx.fillStyle = '#ffffff';
-                    ctx.font = '18px Rubik, system-ui';
-                    ctx.fillText(`ניקוד סופי: ${score}`, canvas.width / 2, 215);
-                    document.getElementById('startGameBtn').style.display = 'block';
-                    document.getElementById('startGameBtn').textContent = '🔄 נסה שוב';
-                    return;
-                }
-            }
-        }
-
-        for (let i = particles.length - 1; i >= 0; i--) {
-            let p = particles[i];
-            p.x += p.vx;
-            p.y += p.vy;
-            p.life--;
-            ctx.fillStyle = p.color;
-            ctx.fillRect(p.x, p.y, 3, 3);
-            if (p.life <= 0) particles.splice(i, 1);
-        }
-
-        requestAnimationFrame(gameLoop);
-    }
-
-    loadState();
-    updateUI();
-</script>
-</body>
-</html>
+        .columns-area {
